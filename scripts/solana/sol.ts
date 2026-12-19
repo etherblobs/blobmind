@@ -36,8 +36,10 @@ const CHUNK = Number(process.env.CHUNK ?? 4000) // bytes of data per write trans
 type Ix = Instruction<string, readonly (AccountMeta | AccountSignerMeta)[]>
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex')
 const short = (e: unknown) => {
-  const x = e as { message?: string; cause?: { message?: string } }
-  return String(x?.cause?.message ?? x?.message ?? e).split('\n')[0].slice(0, 300)
+  const x = e as { message?: string; context?: { logs?: string[] }; cause?: { message?: string; context?: { logs?: string[] } } }
+  const logs = x?.cause?.context?.logs ?? x?.context?.logs
+  const tail = Array.isArray(logs) && logs.length ? ' | program log: ' + logs.slice(-3).join(' / ').slice(0, 300) : ''
+  return String(x?.cause?.message ?? x?.message ?? e).split('\n')[0].slice(0, 300) + tail
 }
 const sol = (l: number | bigint) => (Number(l) / 1e9).toString()
 
@@ -65,14 +67,14 @@ const u64 = (n: number | bigint) => { const b = Buffer.alloc(8); b.writeBigUInt6
 const bal = async (a: Address) => (await rpc.getBalance(a, { commitment: 'confirmed' }).send()).value
 
 /** Build, sign (ML-DSA-44 fee payer, plus any other signers named in the instructions), send and wait. Returns id, size and time. */
-async function send(payer: Payer, instructions: Ix[], loadedBytes = 1024 * 1024) {
+async function send(payer: Payer, instructions: Ix[], loadedBytes = 1024 * 1024, computeUnits = 200_000) {
   const { value: blockhash } = await rpc.getLatestBlockhash({ commitment: 'confirmed' }).send()
   const message = pipe(
     createTransactionMessage({ version: 2 }),
     (m) => setTransactionMessageFeePayerSigner(payer as TransactionSigner, m),
     (m) => setTransactionMessageLifetimeUsingBlockhash(blockhash, m),
     // v2 messages carry their limits; without a loaded-accounts size limit it defaults to 0 and everything fails.
-    (m) => setTransactionMessageConfig({ computeUnitLimit: 20_000, loadedAccountsDataSizeLimit: loadedBytes }, m),
+    (m) => setTransactionMessageConfig({ computeUnitLimit: computeUnits, loadedAccountsDataSizeLimit: loadedBytes }, m),
     (m) => appendTransactionMessageInstructions(instructions, m),
   )
   const signed = await signTransactionMessageWithSigners(message)
@@ -127,7 +129,7 @@ async function memo(sizes: number[]) {
     try {
       const before = await bal(me.address)
       const ix: Ix = { programAddress: MEMO, accounts: [{ address: me.address, role: AccountRole.READONLY_SIGNER, signer: me as TransactionSigner }], data: text }
-      const r = await send(me, [ix])
+      const r = await send(me, [ix], 1024 * 1024, 1_400_000) // the Memo program logs the text, which costs a lot of compute
       // Read it back from the chain, by transaction id, and look for the memo text inside the stored transaction.
       const fetched = await rpc.getTransaction(r.id as never, { commitment: 'confirmed', encoding: 'base64', maxSupportedTransactionVersion: 2 as never }).send()
       const stored = fetched ? Buffer.from((fetched.transaction as unknown as [string, string])[0], 'base64') : Buffer.alloc(0)
