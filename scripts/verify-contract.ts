@@ -1,5 +1,5 @@
 // Check that the code deployed at an address was built from contracts/BlobModelRegistry.sol.
-//   npm run verify-contract -- [0xAddress]      (default: REGISTRY_ADDRESS from .env)
+//   npm run verify-contract -- [0xAddress]      (default: REGISTRY from .env)
 // It compiles the source with the same settings as `npm run compile`, then compares the result with the
 // bytecode on chain. The two immutables (GENESIS_TIME, SECONDS_PER_SLOT) are masked and printed separately.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -38,9 +38,9 @@ if (!built) {
 }
 
 const rpc = process.env.RPC_URL
-const address = (process.argv[2] ?? process.env.REGISTRY_ADDRESS) as Address | undefined
+const address = (process.argv[2] ?? process.env.REGISTRY) as Address | undefined
 if (!rpc || !address) {
-  console.error('set RPC_URL and REGISTRY_ADDRESS (source .env first), or pass the address as an argument')
+  console.error('set RPC_URL and REGISTRY (source .env first), or pass the address as an argument')
   process.exit(1)
 }
 const client = createPublicClient({ transport: http(rpc, { timeout: 120_000, retryCount: 5, retryDelay: 1500 }) })
