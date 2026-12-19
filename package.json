@@ -23,6 +23,7 @@
     "newl1": "tsx scripts/bnb/newl1.ts",
     "bsc-blob": "tsx scripts/bnb/bsc-blob.ts",
     "sol": "tsx scripts/solana/sol.ts",
+    "changelog": "node scripts/changelog.mjs",
     "postinstall": "tsx scripts/compile.ts"
   },
   "keywords": [
