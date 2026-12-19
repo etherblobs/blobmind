@@ -25,6 +25,7 @@
     "changelog": "node scripts/changelog.mjs",
     "sol-upload": "tsx scripts/solana/upload.ts",
     "sol-fetch": "tsx scripts/solana/fetch.ts",
+    "hegota-manifest": "tsx scripts/hegota-manifest.ts",
     "postinstall": "tsx scripts/compile.ts"
   },
   "keywords": [

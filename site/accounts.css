@@ -1,0 +1,30 @@
+/* Solana accounts page. Loaded after blobmind.css, home.css and changelog.css. */
+.ac-stats{display:flex;flex-wrap:wrap;gap:10px 14px}
+.ac-stat{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;box-sizing:border-box}
+.ac-stat span{font:500 13px Inter,sans-serif;color:var(--mut)}
+.ac-stat b{font:700 18px 'Space Grotesk',Inter,sans-serif;color:var(--ink)}
+.ac-stat.wide{flex:1 1 100%}
+.ac-stat.wide b{font:500 13px 'JetBrains Mono',monospace;word-break:break-all}
+.ac-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.ac-find{flex:1 1 260px;max-width:420px;border:2px solid var(--ink);border-radius:999px;padding:10px 16px;font:500 15px Inter,sans-serif;background:#fff;color:var(--ink);box-sizing:border-box}
+.ac-find:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.ac-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 16px;box-sizing:border-box}
+.ac-n{flex:none;min-width:52px;font:700 15px 'Space Grotesk',Inter,sans-serif;color:var(--ink)}
+.ac-addr{flex:1 1 360px;font:500 14px 'JetBrains Mono',monospace;color:var(--ind);word-break:break-all;text-decoration:underline;text-underline-offset:3px}
+.ac-meta{flex:none;font:500 13px Inter,sans-serif;color:var(--mut)}
+.ac-cmd{background:#ECE9FF;color:#1E1B4B;border-radius:12px;padding:12px 16px;font:500 14px 'JetBrains Mono',monospace;overflow-x:auto;white-space:nowrap}
+.ac-sw{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.ac-tab{border:0;background:transparent;padding:8px 16px;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.ac-tab.on{background:var(--ink);color:#fff}
+.ac-tab:focus-visible{outline:3px solid var(--ind);outline-offset:-3px}
+.ac-dots{position:relative;margin:16px auto 0}
+.ac-dot{position:absolute;display:block;border-radius:50%;box-sizing:border-box;transition:transform .12s,opacity .2s}
+.ac-dot:hover,.ac-dot:focus-visible{transform:scale(1.5);z-index:2;outline:2px solid var(--ink);outline-offset:1px}
+.ac-dot.off{opacity:.12}
+.ac-dot.hit{outline:3px solid #FFE98A;outline-offset:1px;transform:scale(1.35)}
+.ac-tip{position:fixed;z-index:50;display:none;flex-direction:column;gap:2px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font:500 13px Inter,sans-serif;pointer-events:none;box-shadow:0 6px 20px rgba(30,22,80,.25)}
+.ac-tip b{font:700 15px 'Space Grotesk',Inter,sans-serif}
+.ac-tip span{font:500 12px 'JetBrains Mono',monospace}
+.ac-tip em{font-style:normal;color:#FFE98A;font-size:12px;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.ac-dot{transition:none}}
+@media (max-width:560px){.ac-row{padding:10px 12px}.ac-meta{flex-basis:100%}}

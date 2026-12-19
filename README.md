@@ -30,8 +30,10 @@
 | Network | Status | Open it on an explorer |
 |---|---|---|
 | Hegotá devnet-0 | Live: Qwen3.5-0.8B, model #2, `Ready` | [Registry contract `0xd34a…47ea`](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) · [Model uploader](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0x61A6A33e0E34D8226E9E82b9a62DFCf475aF130e) |
-| BNB New L1 devnet | Tested: up to about 126 KB per transaction as calldata | [newL1Trace explorer](https://3c88a668d99f13eb2b89.com/) (by NodeReal, linked from the [BNB Chain docs](https://docs.bnbchain.org/newl1/get-started/network-info/)) |
+| BNB New L1 devnet | Tested: up to about 126 KB per transaction as calldata | [Test wallet `0x1407…6Ef2` on newL1Trace](https://3c88a668d99f13eb2b89.com/address/0x1407229355dC0BC1852d2CDD9f39154537716Ef2) (by NodeReal, linked from the [BNB Chain docs](https://docs.bnbchain.org/newl1/get-started/network-info/)) |
 | Solana Edgenet | Whole model uploading; 1 MB test verified | [Test wallet `9eLP…D7ap`](https://explorer.solana.com/address/9eLP5RC4Pe1ZLT1oX5yKC3RbBxfBarch2ezCMomrD7ap?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com) on Solana Explorer, custom cluster `https://edgenet.solana.com` |
+
+The website also shows the model as dots on the home page (one per blob on Hegotá, one per account on Solana), each linking to its explorer page. The lists behind them are `site/manifests/hegota-*.json` and `site/manifests/solana-*.json`; a chain's tab appears once its list is published. The full Solana list is on `solana-accounts.html`.
 
 ## How it works
 
@@ -61,6 +63,7 @@ contracts/BlobModelRegistry.sol   manifest, attestations, prompt queue
 src/lib/    codec, kzg (cell proofs), blobtx (EIP-7594 wrapper), beacon client, assembler, poster, inference
 scripts/    deploy upload fetch keepalive serve attest probe plan   (Hegota devnet tools)
 scripts/bnb/     newl1 (BNB New L1 devnet calldata test)
+scripts/hegota-manifest.ts  writes site/manifests/hegota-*.json, the blob to transaction list behind the home page dots
 scripts/solana/  sol (storage tests), upload and fetch (whole model on Solana Edgenet), post-quantum ML-DSA-44
 test/       codec, contract (in-process EVM), pipeline (blob tx + mock beacon node)
 site/       static website (served on ENS and GitHub Pages)
@@ -91,7 +94,8 @@ Other chains (test networks, throwaway wallets only):
 ```bash
 npm run sol -- wallet && npm run sol -- airdrop 10                  # Solana Edgenet, post-quantum ML-DSA-44 key in .env.sol
 npm run sol-upload -- model.gguf --name qwen3.5-0.8b                # whole file into accounts (hours; can be resumed)
-npm run sol-fetch -- manifests/solana-qwen3.5-0.8b.json --out m.gguf  # rebuild and compare the sha-256 (no wallet needed)
+npm run sol-fetch -- site/manifests/solana-qwen3.5-0.8b.json --out m.gguf  # rebuild and compare the sha-256 (no wallet needed)
+npm run hegota-manifest -- --model-id 2                                # list the transactions that carry the blobs (feeds the dots on the home page)
 npm run newl1 -- test                                               # calldata on BNB New L1 devnet, read back
 ```
 
