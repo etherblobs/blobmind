@@ -65,7 +65,7 @@ const u64 = (n: number | bigint) => { const b = Buffer.alloc(8); b.writeBigUInt6
 const bal = async (a: Address) => (await rpc.getBalance(a, { commitment: 'confirmed' }).send()).value
 
 /** Build, sign (ML-DSA-44 fee payer, plus any other signers named in the instructions), send and wait. Returns id, size and time. */
-async function send(payer: Payer, instructions: Ix[], loadedBytes = 64 * 1024) {
+async function send(payer: Payer, instructions: Ix[], loadedBytes = 1024 * 1024) {
   const { value: blockhash } = await rpc.getLatestBlockhash({ commitment: 'confirmed' }).send()
   const message = pipe(
     createTransactionMessage({ version: 2 }),
