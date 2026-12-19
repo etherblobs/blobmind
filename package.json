@@ -20,8 +20,9 @@
     "balance": "tsx scripts/balance.ts",
     "check": "tsx scripts/check.ts",
     "new-wallet": "tsx scripts/new-wallet.ts",
-    "newl1": "tsx scripts/newl1.ts",
-    "bsc-blob": "tsx scripts/bsc-blob.ts",
+    "newl1": "tsx scripts/bnb/newl1.ts",
+    "bsc-blob": "tsx scripts/bnb/bsc-blob.ts",
+    "sol": "tsx scripts/solana/sol.ts",
     "postinstall": "tsx scripts/compile.ts"
   },
   "keywords": [
@@ -42,6 +43,8 @@
     "@ethereumjs/tx": "^10.2.0",
     "@ethereumjs/util": "^10.2.0",
     "@ethereumjs/vm": "^10.2.0",
+    "@noble/post-quantum": "^0.8.0",
+    "@solana/kit": "^8.7.0-experimental-20261218140548",
     "@types/node": "^26.6.12",
     "kzg-wasm": "^1.0.0",
     "solc": "^0.8.39",

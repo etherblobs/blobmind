@@ -51,7 +51,9 @@ Follow Hegotá from devnet to devnet, then testnet and mainnet if the upgrade sh
 ```
 contracts/BlobModelRegistry.sol   manifest, attestations, prompt queue
 src/lib/    codec, kzg (cell proofs), blobtx (EIP-7594 wrapper), beacon client, assembler, poster, inference
-scripts/    deploy upload fetch keepalive serve attest probe plan
+scripts/    deploy upload fetch keepalive serve attest probe plan   (Hegota devnet tools)
+scripts/bnb/     newl1 (BNB New L1 devnet calldata test), bsc-blob (BSC Testnet blob test)
+scripts/solana/  sol (Solana Edgenet storage test, post-quantum ML-DSA-44)
 test/       codec, contract (in-process EVM), pipeline (blob tx + mock beacon node)
 site/       static website (served on ENS and GitHub Pages)
 docs/       architecture
