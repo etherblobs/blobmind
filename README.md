@@ -5,8 +5,9 @@
 Store an open-weight language model on Ethereum as EIP-4844 blobs, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.
 
 - Site: https://blobmind.eth.limo (mirror: https://etherblobs.github.io/blobmind)
+- Explorer: [registry contract on Dora](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) (devnet beacon explorer; it does not verify Solidity source, see the [audits page](https://blobmind.eth.limo/audits.html) to check the code yourself). Endpoints: [RPC](https://rpc.hegota-devnet-0.ethpandaops.io), [beacon](https://beacon.hegota-devnet-0.ethpandaops.io), [devnet page](https://hegota-devnet-0.ethpandaops.io)
 - Model: [Qwen3.5-35B-A3B](https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b) as a GGUF file
-- Status: **live on hegota-devnet-0.** Qwen3.5-0.8B (Q4_K_M, 532,517,120 bytes, 4,194 blobs) is uploaded and `Ready` in the registry `0xd34a521163e68e3d55347046c21588775c7d47ea` (model id 2, sha-256 `bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517`). Cost was about 0.0078 ETH at ~231k gas per blob. Full read-back verification is in progress.
+- Status: **live on hegota-devnet-0.** Qwen3.5-0.8B (Q4_K_M, 532,517,120 bytes, 4,194 blobs) is uploaded and `Ready` in the registry `0xd34a521163e68e3d55347046c21588775c7d47ea` (model id 2, sha-256 `bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517`). Cost was about 0.0078 ETH at ~231k gas per blob. Read back from a beacon node, the rebuilt file's SHA-256 matches the one stored on-chain, and the model answers on an 8 GB laptop. The 35B upload is in progress.
 
 ## How it works
 
