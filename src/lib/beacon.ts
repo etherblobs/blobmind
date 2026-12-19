@@ -54,17 +54,27 @@ export class BeaconClient implements BlobSource {
   private async get(path: string): Promise<{ status: number; json?: any }> {
     let lastErr: unknown
     for (let attempt = 0; attempt <= this.retries; attempt++) {
+      // A normal (ref'd) timer, not AbortSignal.timeout(): that one is unref'd, so a stalled connection could leave
+      // nothing alive in the event loop and Node would quit with "unsettled top-level await". The timer also covers
+      // reading the body, not only the response headers.
+      const ctl = new AbortController()
+      const timer = setTimeout(() => ctl.abort(new Error(`timeout after ${this.timeoutMs} ms`)), this.timeoutMs)
       try {
-        const res = await fetch(this.base + path, { headers: this.headers, signal: AbortSignal.timeout(this.timeoutMs) })
+        const res = await fetch(this.base + path, { headers: this.headers, signal: ctl.signal })
         if ([429, 502, 504].includes(res.status) && attempt < this.retries) {
+          await res.body?.cancel().catch(() => {})
+          clearTimeout(timer)
           await new Promise((r) => setTimeout(r, 500 * 2 ** attempt))
           continue
         }
         if (res.status === 200) return { status: 200, json: await res.json() }
+        await res.body?.cancel().catch(() => {})
         return { status: res.status }
       } catch (e) {
         lastErr = e
         if (attempt < this.retries) await new Promise((r) => setTimeout(r, 500 * 2 ** attempt))
+      } finally {
+        clearTimeout(timer)
       }
     }
     throw new BeaconError(`GET ${path} failed: ${(lastErr as Error)?.message ?? lastErr}`)
