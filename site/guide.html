@@ -35,6 +35,53 @@ html{scroll-behavior:smooth}
 [hidden]{display:none !important}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
+<style>.tw{display:flex;flex-direction:column;gap:18px;max-width:860px}
+.lead{margin:0;font-family:Inter,sans-serif;font-size:18px;line-height:1.6;color:#4A4E5A}
+.card{background:#fff;border:2px solid #1E1650;border-radius:18px;box-shadow:4px 4px 0 #1E1650;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-size:24px}
+.sm{font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#565A66}
+.stp{display:flex;align-items:center;gap:12px}
+.stp .n{width:30px;height:30px;border:2px solid #1E1650;border-radius:8px;background:#ECE9FF;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10',sans-serif;font-weight:700;color:#1E1650}
+.stp.done .n{background:#3B2FC9;color:#fff}
+.cmd{display:flex;gap:10px;align-items:stretch;background:#1E1650;border-radius:12px;padding:10px 12px}
+.cmd code{flex:1;min-width:0;color:#E8E6F5;font-family:'JetBrains Mono',monospace;font-size:13px;overflow-x:auto;white-space:nowrap;align-self:center}
+.cp{border:2px solid #1E1650;background:#fff;border-radius:999px;padding:3px 12px;font:600 12px Inter,sans-serif;cursor:pointer;color:#1E1650}
+.cmd .cp{border-color:#fff}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:2px dashed #3B2FC9;border-radius:16px;padding:22px 16px;background:#F4F1FF;cursor:pointer;font-family:Inter,sans-serif;color:#1E1650}
+.drop:hover,.drop.over,.drop:focus-visible{background:#ECE9FF;outline:none;border-style:solid}
+.drop b{font-size:17px}
+.opt summary{cursor:pointer;font:600 14px Inter,sans-serif;color:#3B2FC9}
+.pill{background:#1E1650;color:#fff;border:2px solid #1E1650;border-radius:999px;padding:11px 22px;font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:3px 3px 0 #1E1650;width:fit-content}
+.pill.ghost{background:#fff;color:#1E1650}
+.pill:disabled{opacity:.45;cursor:default}
+.warn{background:#FFE3E0;border:2px solid #1E1650;border-radius:12px;padding:10px 14px;color:#6B1A12;font:15px/1.5 Inter,sans-serif}
+.okk{background:#DFF5E4;border:2px solid #1E1650;border-radius:12px;padding:10px 14px;color:#1B4D2E;font:600 15px Inter,sans-serif}
+.badge{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#DFF5E4;border:2px solid #1E1650;border-radius:14px;padding:10px 16px;font:14px Inter,sans-serif;color:#1B4D2E;margin-bottom:12px}
+.badge b{font-family:'JetBrains Mono',monospace;font-weight:500}
+.badge button{margin-left:auto;background:none;border:0;font:600 14px Inter,sans-serif;color:#3B2FC9;cursor:pointer;padding:0}
+#proof{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;border-top:1px solid #E4E2DA;padding-top:10px;font:15px Inter,sans-serif}
+.row .k{color:#565A66}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;word-break:break-all}
+.hash{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+a.ext{color:#3B2FC9;font-weight:600}
+#log{display:flex;flex-direction:column;gap:12px;min-height:200px;margin-bottom:12px}
+.msg{max-width:84%;padding:12px 16px;border-radius:16px;font:16px/1.55 Inter,sans-serif;white-space:pre-wrap;border:2px solid #1E1650;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:#1E1650;color:#fff;border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.ai i{color:#565A66}
+#f{display:flex;gap:10px;flex-wrap:wrap}
+#in{flex:1 1 220px;min-width:0;border:2px solid #1E1650;border-radius:999px;padding:12px 18px;font:16px Inter,sans-serif;background:#fff;outline:none}
+#in:focus{border-color:#3B2FC9}
+.lim{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:15px/1.55 Inter,sans-serif;color:#4A4E5A}
+.lim b{color:#1E1650}
+.card .bar.px{margin-top:44px}
+[hidden]{display:none !important}
+@media (max-width:640px){.card{padding:18px 16px}.msg{max-width:94%}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tb{font:600 15px Inter,sans-serif;color:#1E1650;background:#fff;border:2px solid #1E1650;border-radius:999px;padding:9px 20px;cursor:pointer}
+.tb[aria-selected=true]{background:#1E1650;color:#fff}
+[hidden]{display:none !important}</style>
 </head>
 <body>
 
@@ -46,6 +93,11 @@ html{scroll-behavior:smooth}
 
 <!-- TRY IT -->
 <div style="width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 88px;box-sizing:border-box;display:flex;flex-direction:column;gap:36px">
+  <div class="tabs" role="tablist" aria-label="How to try it">
+    <button class="tb" role="tab" id="tb-cli" aria-selected="true" aria-controls="tab-cli" type="button">On your computer</button>
+    <button class="tb" role="tab" id="tb-web" aria-selected="false" aria-controls="tab-web" type="button">In your browser</button>
+  </div>
+  <div id="tab-cli" role="tabpanel" aria-labelledby="tb-cli" style="display:flex;flex-direction:column;gap:36px">
   <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
     <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.025em;font-size:clamp(32px,4vw,48px)">Run an AI model that lives on Ethereum</h1>
     <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4E5A">Download Qwen3.5-0.8B straight from the blockchain, check that it is exactly what we stored, and chat with it on your own computer. Free, no account and no wallet. About 15 minutes, and you only copy and paste.</p>
@@ -53,6 +105,69 @@ html{scroll-behavior:smooth}
   <div style="background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px;padding:28px;max-width:860px"><ol style="margin:0;padding:0;display:flex;flex-direction:column;gap:26px"><li style="display:flex;gap:16px;align-items:flex-start;list-style:none;scroll-margin-top:24px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:#14161C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">1</div><div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1"><div style="font-weight:600;font-size:19px;color:#14161C;padding-top:5px">Open the Terminal</div><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">This is the window where you paste the commands below. On a Mac: press the Command key and the space bar, type Terminal, press Enter. On Linux, open your terminal app. On Windows, first install Ubuntu from the Microsoft Store (search "Ubuntu"), open it, and use that window.</p></div></li><li style="display:flex;gap:16px;align-items:flex-start;list-style:none;scroll-margin-top:24px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:#14161C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">2</div><div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1"><div style="font-weight:600;font-size:19px;color:#14161C;padding-top:5px">Install Node.js (one time)</div><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">Node.js is the free tool that runs Blobmind. Download the "LTS" version from nodejs.org and install it like any app. Then close the Terminal, open a new one, and check it worked. It should print a number that starts with 20, 22 or higher.</p><div class="cmd" style="display:flex;align-items:center;gap:10px;background:#ECE9FF;color:#2E2A66;border-radius:10px;padding:10px 12px 10px 16px;font-family:'JetBrains Mono',monospace;font-size:14px"><code style="flex:1;overflow-x:auto;white-space:nowrap">node --version</code><button type="button" data-copy style="flex:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid #2E2A66;background:transparent;color:#2E2A66">Copy</button></div></div></li><li style="display:flex;gap:16px;align-items:flex-start;list-style:none;scroll-margin-top:24px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:#14161C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">3</div><div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1"><div style="font-weight:600;font-size:19px;color:#14161C;padding-top:5px">Get Blobmind (one time)</div><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">This copies the project to your computer and installs what it needs. If your Mac offers to install developer tools, click Install and wait, then run the line again. The last line takes a minute or two.</p><div class="cmd" style="display:flex;align-items:center;gap:10px;background:#ECE9FF;color:#2E2A66;border-radius:10px;padding:10px 12px 10px 16px;font-family:'JetBrains Mono',monospace;font-size:14px"><code style="flex:1;overflow-x:auto;white-space:nowrap">git clone https://github.com/etherblobs/blobmind</code><button type="button" data-copy style="flex:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid #2E2A66;background:transparent;color:#2E2A66">Copy</button></div><div class="cmd" style="display:flex;align-items:center;gap:10px;background:#ECE9FF;color:#2E2A66;border-radius:10px;padding:10px 12px 10px 16px;font-family:'JetBrains Mono',monospace;font-size:14px"><code style="flex:1;overflow-x:auto;white-space:nowrap">cd blobmind</code><button type="button" data-copy style="flex:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid #2E2A66;background:transparent;color:#2E2A66">Copy</button></div><div class="cmd" style="display:flex;align-items:center;gap:10px;background:#ECE9FF;color:#2E2A66;border-radius:10px;padding:10px 12px 10px 16px;font-family:'JetBrains Mono',monospace;font-size:14px"><code style="flex:1;overflow-x:auto;white-space:nowrap">npm install</code><button type="button" data-copy style="flex:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid #2E2A66;background:transparent;color:#2E2A66">Copy</button></div><p style="margin:0;font-size:14px;line-height:1.5;color:#6A6E7A">Run the three lines one at a time: paste a line, press Enter, wait until the prompt comes back, then the next.</p></div></li><li id="download" style="display:flex;gap:16px;align-items:flex-start;list-style:none;scroll-margin-top:24px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:#14161C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">4</div><div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1"><div style="font-weight:600;font-size:19px;color:#14161C;padding-top:5px">Download the model from Ethereum</div><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">This reads the model back out of the blockchain, piece by piece, and puts it together. It prints progress up to 4194 and takes a few minutes. You may see a short warning about a slot: that is normal, it tries again by itself. If it stops with an error, run the same line again.</p><div class="cmd" style="display:flex;align-items:center;gap:10px;background:#ECE9FF;color:#2E2A66;border-radius:10px;padding:10px 12px 10px 16px;font-family:'JetBrains Mono',monospace;font-size:14px"><code style="flex:1;overflow-x:auto;white-space:nowrap">npm run fetch</code><button type="button" data-copy style="flex:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid #2E2A66;background:transparent;color:#2E2A66">Copy</button></div><div style="background:#DDF3E8;color:#0B4F33;border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.5">Success looks like this: the last lines say <b>DONE</b> and <b>VERIFIED</b>. That means the file is byte-for-byte the one stored on-chain, and nobody changed it on the way. You now have a file called qwen3.5-0.8b.gguf.</div></div></li><li style="display:flex;gap:16px;align-items:flex-start;list-style:none;scroll-margin-top:24px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:#14161C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">5</div><div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1"><div style="font-weight:600;font-size:19px;color:#14161C;padding-top:5px">Install the program that runs it</div><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">The model file needs a small program to run it. On a Mac this installs it (if the line says brew is missing, install Homebrew first from brew.sh, it is one line). On Linux, use your package manager or the releases at github.com/ggml-org/llama.cpp.</p><div class="cmd" style="display:flex;align-items:center;gap:10px;background:#ECE9FF;color:#2E2A66;border-radius:10px;padding:10px 12px 10px 16px;font-family:'JetBrains Mono',monospace;font-size:14px"><code style="flex:1;overflow-x:auto;white-space:nowrap">brew install llama.cpp</code><button type="button" data-copy style="flex:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid #2E2A66;background:transparent;color:#2E2A66">Copy</button></div></div></li><li style="display:flex;gap:16px;align-items:flex-start;list-style:none;scroll-margin-top:24px"><div style="flex:0 0 36px;height:36px;border-radius:50%;background:#14161C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">6</div><div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1"><div style="font-weight:600;font-size:19px;color:#14161C;padding-top:5px">Talk to it</div><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">This starts a chat. Type a message and press Enter. To stop, hold the Control key and press C. The model is small (about half a gigabyte), so it runs fine on a normal laptop. Answers are simple, this is a tiny model, but every byte of it came from the chain.</p><div class="cmd" style="display:flex;align-items:center;gap:10px;background:#ECE9FF;color:#2E2A66;border-radius:10px;padding:10px 12px 10px 16px;font-family:'JetBrains Mono',monospace;font-size:14px"><code style="flex:1;overflow-x:auto;white-space:nowrap">llama-cli -m qwen3.5-0.8b.gguf -cnv</code><button type="button" data-copy style="flex:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid #2E2A66;background:transparent;color:#2E2A66">Copy</button></div><p style="margin:0;font-size:14px;line-height:1.5;color:#6A6E7A">Prefer a single answer instead of a chat? Use: llama-cli -m qwen3.5-0.8b.gguf -p "Say hello in one sentence." -n 40</p></div></li></ol></div>
   <div style="display:flex;flex-direction:column;gap:14px;max-width:860px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.025em;font-size:clamp(24px,3vw,32px)">If something goes wrong</h2><div style="background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px;overflow:hidden"><table style="width:100%;border-collapse:collapse"><tbody><tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C;width:36%">The command says "command not found"</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">The Terminal was opened before installing. Close it, open a new Terminal window and try again. For "npm" or "node", redo step 2.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C;width:36%">The numbers stopped moving for more than 3 minutes</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">One request is stuck. Hold the Control key and press C to stop it, then run the same line again. It continues from where it stopped. If it keeps happening, wait a few minutes and try again, the free public server is shared.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C;width:36%">It stops with "took too long to respond" or "HTTP 404"</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">The public network server was busy. Nothing is lost: run the same line again and it continues from where it stopped, it does not start over.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C;width:36%">It never says VERIFIED</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Do not use that file. Delete it and run the download line again.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C;width:36%">"No such file or directory"</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">You are not inside the blobmind folder. Type cd blobmind and press Enter, then try again.</td></tr></tbody></table></div></div>
   <div style="background:#ECE9FF;border-radius:20px;padding:28px;max-width:860px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.025em;font-size:clamp(22px,2.6vw,28px)">Want to help keep it alive?</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">Blobs are deleted by the network after about 18 days, so someone has to re-post them. You can do that in a few minutes, or upload a model of your own.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="contribute.html#keeper" style="align-self:flex-start;display:inline-flex;gap:8px;background:#14161C;color:#FFFFFF;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px">Become a keeper <span aria-hidden="true">&rarr;</span></a><a class="btn" href="how.html" style="align-self:flex-start;display:inline-flex;gap:8px;background:transparent;color:#14161C;border:1.5px solid #14161C;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px">How does this work? <span aria-hidden="true">&rarr;</span></a></div></div>
+</div>
+  <div id="tab-web" role="tabpanel" aria-labelledby="tb-web" class="tw" hidden>
+<h1 style="margin:0;font-size:clamp(34px,5vw,52px)">Chat with it in your browser</h1>
+<p class="lead">Rebuild the model from Ethereum with one command, drop the file here, and talk to it in this tab. The page checks the file against the fingerprint stored on-chain before it starts. Nothing you type leaves your device.</p>
+
+<div class="card" id="c1">
+  <div class="stp"><span class="n">1</span><h2>Get the file</h2></div>
+  <p class="sm">A browser cannot read the public devnet endpoints directly, so the file is rebuilt with one command on your computer. It reads the blobs from Ethereum and checks them as it goes.</p>
+  <div class="cmd"><code id="cmdtxt">npm run fetch -- --model-id 2 --out qwen.gguf</code><button class="cp" type="button" data-c="cmdtxt">Copy</button></div>
+  <label class="drop" id="drop" for="file" tabindex="0">
+    <span class="bm" data-kind="happy" data-s="3" aria-hidden="true"></span>
+    <b>Drop your .gguf file here</b>
+    <span class="sm">or click to choose it. The file stays on your computer.</span>
+    <input type="file" id="file" accept=".gguf" hidden>
+  </label>
+  <details class="opt"><summary>No terminal? Optional relay</summary>
+    <p class="sm" style="margin:8px 0 0">A small relay can pass blob requests to the devnet so a browser could download the model itself. It would be one extra server between you and Ethereum. It cannot fake data, because every blob is checked against its on-chain hash, but it is a server. It is not set up yet, so this stays off for now.</p>
+    <button class="pill ghost" type="button" disabled style="margin-top:10px">Download through a relay (not available yet)</button>
+  </details>
+</div>
+
+<div class="card" id="c2" hidden>
+  <div class="stp"><span class="n">2</span><h2>Check the fingerprint</h2></div>
+  <div id="fname" class="sm"></div>
+  <div class="bar"><i id="b2"></i></div>
+  <div id="vres" class="sm" style="min-height:20px"></div>
+</div>
+
+<div class="card" id="c3" hidden>
+  <div class="stp"><span class="n">3</span><h2>Start the model</h2></div>
+  <div id="gpurow" class="sm" hidden><label><input type="checkbox" id="gpu"> Use the graphics chip (WebGPU). Faster, but experimental, and it can use a lot of memory.</label></div>
+  <button class="pill" id="start" type="button">Start the model</button>
+  <div id="eng" class="sm" style="min-height:20px;margin-top:6px"></div>
+</div>
+
+<div id="chat" hidden>
+  <div class="badge"><span id="bname">&#10003; Model</span><span>sha256 <b id="bh"></b> matches Ethereum</span><button type="button" id="pt">See the proof</button></div>
+  <div class="card" id="proof" hidden>
+    <h2 style="font-size:22px">How you know this is the model that was posted</h2>
+    <div class="row"><span class="k">Fingerprint computed in your browser</span><span class="hash"><span class="mono" id="h1"></span><button class="cp" type="button" data-c="h1">Copy</button></span></div>
+    <div class="row"><span class="k">Fingerprint stored on Ethereum</span><span class="hash"><span class="mono" id="h2"></span><button class="cp" type="button" data-c="h2">Copy</button></span></div>
+    <div class="row"><span class="k">Registry contract</span><span><span class="mono" id="reg"></span> &nbsp;<a class="ext" id="regl" target="_blank" rel="noopener noreferrer" href="#">Open in explorer &#8599;</a></span></div>
+    <div class="row"><span class="k">Model entry</span><span id="ment"></span></div>
+    <div class="row"><span class="k">Manifest root</span><span class="mono" id="mroot"></span></div>
+    <div class="row"><span class="k">Audits on this exact file</span><span>None yet &middot; <a class="ext" href="audits.html">How audits work</a></span></div>
+    <p class="sm" style="margin:0">This proves the file you are running is byte for byte the one that was uploaded. It does not prove the model is safe or correct. That is what audits are for. The stored fingerprint comes from the model list this site refreshes every hour. To check it against Ethereum yourself, run <span class="mono">npm run list-models</span>.</p>
+  </div>
+  <div id="log"></div>
+  <form id="f"><input id="in" placeholder="Ask something" autocomplete="off"><button class="pill" id="send" type="submit">Send</button><button class="pill ghost" id="stop" type="button" hidden>Stop</button></form>
+  <div class="sm" id="stat">Small models make mistakes. Check anything important.</div>
+</div>
+
+<div class="card" style="background:#FFF4D6">
+  <h2 style="font-size:20px">Good to know</h2>
+  <ul class="lim">
+    <li><b>It is slower than your terminal.</b> GitHub Pages cannot send the headers that allow multi-threading, so the model runs on one thread. Expect a few words per second, not a stream.</li>
+    <li><b>Only small models fit in a tab.</b> The 0.8B model (532 MB) works on a normal laptop. The 35B model (10.7 GB) needs a computer with 16 GB of RAM or more and is meant for the command line, not for this page.</li>
+    <li><b>It needs about twice the file size in free memory</b> while loading, and the page refuses files over 3 GB.</li>
+    <li><b>The model downloads from Ethereum on your computer, not in the browser.</b> The public devnet endpoints do not allow browser requests, so step 1 runs in a terminal.</li>
+    <li><b>The check proves identity, not safety.</b> A matching fingerprint means it is the file that was uploaded. Small models make mistakes.</li>
+  </ul>
+</div>
+</div>
 </div>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('code').textContent;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}})});
@@ -63,6 +178,15 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 
 </div>
 
+<script>
+(function(){var c=document.getElementById('tab-cli'),w=document.getElementById('tab-web'),bc=document.getElementById('tb-cli'),bw=document.getElementById('tb-web');
+function show(web,push){c.hidden=web;w.hidden=!web;bc.setAttribute('aria-selected',String(!web));bw.setAttribute('aria-selected',String(web));if(push&&history.replaceState)history.replaceState(null,'',web?'#browser':location.pathname+location.search)}
+bc.onclick=function(){show(false,true)};bw.onclick=function(){show(true,true)};
+if(location.hash==='#browser')show(true,false);
+window.addEventListener('hashchange',function(){if(location.hash==='#browser')show(true,false)});})();
+</script>
+<script src="pxbar.js"></script>
 <script src="mascot.js"></script>
+<script type="module" src="chat.js"></script>
 </body>
 </html>
