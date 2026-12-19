@@ -44,7 +44,9 @@ export class BlobPoster {
   async send(modelId: bigint, startIndex: number, blobs: PreparedBlob[], nonce: number, fees?: Awaited<ReturnType<BlobPoster['fees']>>): Promise<Hex> {
     const f = fees ?? (await this.fees())
     const data = encodeFunctionData({ abi: registryAbi(), functionName: 'postBlobs', args: [modelId, startIndex, BigInt(blobs.length)] })
-    const gas = (this.cfg.baseGas ?? 120_000n) + (this.cfg.gasPerBlob ?? 110_000n) * BigInt(blobs.length)
+    const baseGas = this.cfg.baseGas ?? BigInt(process.env.BASE_GAS ?? 120_000)
+    const perBlob = this.cfg.gasPerBlob ?? BigInt(process.env.GAS_PER_BLOB ?? 110_000)
+    const gas = baseGas + perBlob * BigInt(blobs.length)
     const { raw } = await buildBlobTx(this.cfg.account, {
       chainId: this.cfg.chainId,
       nonce,
