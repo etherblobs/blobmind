@@ -16,6 +16,7 @@ function flagsOf(script: string): Set<string> {
   const out = new Set<string>()
   for (const m of src.matchAll(/\ba\[['"]([a-z-]+)['"]\]/g)) out.add(m[1])
   for (const m of src.matchAll(/\ba\.([a-z]+)\b/g)) out.add(m[1])
+  for (const m of src.matchAll(/['"]--([a-z-]+)['"]/g)) out.add(m[1]) // flags read straight from argv, e.g. args.indexOf('--out')
   return out
 }
 
@@ -24,7 +25,7 @@ for (const f of readdirSync(join(root, 'site')).filter((x) => x.endsWith('.html'
     const html = readFileSync(join(root, 'site', f), 'utf8')
     const codes = [...html.matchAll(/<code[^>]*>(.*?)<\/code>|<div[^>]*>(npm run [^<]*)<\/div>/gs)].map((m) => decode(m[1] ?? m[2]).trim())
     for (const c of codes.filter((c) => /(^|\s)npm run /.test(c))) {
-      const m = c.match(/npm run ([a-z-]+)(?: -- (.*))?$/)
+      const m = c.match(/npm run ([a-z0-9-]+)(?: -- (.*))?$/)
       assert.ok(m, `cannot parse: ${c}`)
       assert.ok(pkg.scripts[m![1]], `${f}: no npm script "${m![1]}" in: ${c}`)
       const given = [...(m![2] ?? '').matchAll(/--([a-z-]+)/g)].map((x) => x[1])

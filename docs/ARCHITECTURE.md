@@ -33,6 +33,9 @@ Two consequences drive the design:
 1. **Blob chains and the EVM:** `BLOBHASH` returns only the 32-byte versioned hash, so a contract cannot read blob bytes. Weights are fetched off-chain through the Beacon API. The chain is the integrity anchor and availability ledger, not the compute.
 2. **Nothing on a test network is permanent.** Blobs expire, devnets are replaced and Edgenet resets. Keep the `.gguf` elsewhere; posting it again takes the same bytes.
 
+**Check it on an explorer:** [Hegotá registry contract](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) (Dora, a beacon explorer that does not verify Solidity source) · [BNB New L1 devnet, newL1Trace](https://3c88a668d99f13eb2b89.com/) · [Solana Edgenet test wallet](https://explorer.solana.com/address/9eLP5RC4Pe1ZLT1oX5yKC3RbBxfBarch2ezCMomrD7ap?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com) (Solana Explorer, custom cluster `https://edgenet.solana.com`).
+
+
 # Part 2. Ethereum: Hegotá devnet-0
 
 ### 2.1 Layers and lifetimes

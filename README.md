@@ -25,6 +25,14 @@
 - Model: [Qwen3.5-35B-A3B](https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b) as a GGUF file
 - Status: **live on hegota-devnet-0.** Qwen3.5-0.8B (Q4_K_M, 532,517,120 bytes, 4,194 blobs) is uploaded and `Ready` in the registry `0xd34a521163e68e3d55347046c21588775c7d47ea` (model id 2, sha-256 `bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517`). Cost was about 0.0078 ETH at ~231k gas per blob. Read back from a beacon node, the rebuilt file's SHA-256 matches the one stored on-chain, and the model answers on an 8 GB laptop. The 35B upload is in progress.
 
+## Proof on the explorers
+
+| Network | Status | Open it on an explorer |
+|---|---|---|
+| Hegotá devnet-0 | Live: Qwen3.5-0.8B, model #2, `Ready` | [Registry contract `0xd34a…47ea`](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) · [Model uploader](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0x61A6A33e0E34D8226E9E82b9a62DFCf475aF130e) |
+| BNB New L1 devnet | Tested: up to about 126 KB per transaction as calldata | [newL1Trace explorer](https://3c88a668d99f13eb2b89.com/) (by NodeReal, linked from the [BNB Chain docs](https://docs.bnbchain.org/newl1/get-started/network-info/)) |
+| Solana Edgenet | Whole model uploading; 1 MB test verified | [Test wallet `9eLP…D7ap`](https://explorer.solana.com/address/9eLP5RC4Pe1ZLT1oX5yKC3RbBxfBarch2ezCMomrD7ap?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com) on Solana Explorer, custom cluster `https://edgenet.solana.com` |
+
 ## How it works
 
 1. **Split** the `.gguf` into blobs of 126,976 payload bytes (31 bytes per field element).
