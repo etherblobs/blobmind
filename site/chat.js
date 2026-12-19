@@ -291,6 +291,20 @@ function show(el, raw) {
   } else el.textContent = txt
 }
 let ctl = null
+let restarts = 0
+function cliHint(el) {
+  const d = document.createElement('div')
+  d.className = 'sm'
+  d.style.marginTop = '8px'
+  d.append('Getting stuck again and again? The browser is the slow, fragile way to run it. Chat in your terminal instead: ')
+  const a = document.createElement('a')
+  a.href = '#'
+  a.className = 'ext'
+  a.textContent = 'open the “On your computer” steps'
+  a.addEventListener('click', (e) => { e.preventDefault(); $('tb-cli').click(); window.scrollTo(0, 0) })
+  d.append(a, '.')
+  el.appendChild(d)
+}
 $('stop').addEventListener('click', () => ctl && ctl.abort())
 $('f').addEventListener('submit', async (e) => {
   e.preventDefault()
@@ -310,7 +324,7 @@ $('f').addEventListener('submit', async (e) => {
   const t0 = performance.now()
   ctl = new AbortController()
   try {
-    const stream = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 320, temperature: 0.7, abortSignal: ctl.signal })
+    const stream = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 320, temperature: 0.7, cache_prompt: false, abortSignal: ctl.signal })
     for await (const ch of stream) {
       const d = ch.choices && ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content
       if (d) {
@@ -329,6 +343,7 @@ $('f').addEventListener('submit', async (e) => {
   if (!raw && !(ctl && ctl.signal.aborted)) {
     // The engine produced nothing. Restart it (on the processor) and ask once more with just this question.
     a.textContent = 'The engine got stuck, so it is restarting. One moment…'
+    restarts++
     try {
       await wllama.exit()
       $('gpu').checked = false
@@ -339,7 +354,7 @@ $('f').addEventListener('submit', async (e) => {
       n = 0
       const t1 = performance.now()
       ctl = new AbortController()
-      const stream2 = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 320, temperature: 0.7, abortSignal: ctl.signal })
+      const stream2 = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 320, temperature: 0.7, cache_prompt: false, abortSignal: ctl.signal })
       for await (const ch of stream2) {
         const d = ch.choices && ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content
         if (d) { raw += d; n++; show(a, raw); toEnd(a); $('stat').textContent = (n / ((performance.now() - t1) / 1000)).toFixed(1) + ' tokens per second on this device' }
@@ -347,7 +362,8 @@ $('f').addEventListener('submit', async (e) => {
     } catch (err) {
       a.textContent = 'Could not restart the engine (' + (err && err.message ? err.message : err) + '). Reload the page and start again.'
     }
-    if (!raw && !a.textContent.startsWith('Could not')) a.textContent = 'The model returned no text. Reload the page and try again, or use the command line version.'
+    if (!raw && !a.textContent.startsWith('Could not')) a.textContent = 'The model returned no text. Reload the page and try again.'
+    if (!raw || restarts >= 2) cliHint(a)
   }
   const final = raw.replace(THINK, '').trim()
   if (!final && !a.textContent) a.textContent = '(no answer)'
