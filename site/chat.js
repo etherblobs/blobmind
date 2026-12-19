@@ -108,7 +108,8 @@ function go(n) {
     li.className = i === n ? 'on' : i < n ? 'ok' : ''
   })
   if (n === 3) $('start').textContent = loaded ? 'Open the chat' : 'Start the model'
-  if (n === 4) $('in').focus()
+  fit()
+  if (n === 4 && window.innerWidth > 640) $('in').focus({ preventScroll: true })
 }
 document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))))
 document.querySelectorAll('#wzc li').forEach((li) => li.addEventListener('click', () => { if (Number(li.dataset.s) < cur) go(Number(li.dataset.s)) }))
@@ -117,10 +118,17 @@ function fit() {
   if (!wz || wz.offsetParent === null) return
   const top = wz.getBoundingClientRect().top + window.scrollY
   const avail = window.innerHeight - top - 16
-  // One fixed screen when it fits. On phones and short windows the page scrolls normally instead.
-  const flow = window.innerWidth <= 640 || avail < 520
-  wz.classList.toggle('flow', flow)
-  wz.style.height = flow ? '' : avail + 'px'
+  const small = window.innerWidth <= 640 || avail < 520
+  const chatFix = small && cur === 4
+  // Desktop: one fixed screen. Phones and short windows: the page scrolls, except the chat, which fills the screen and scrolls only its messages.
+  wz.classList.toggle('flow', small && !chatFix)
+  wz.classList.toggle('chatfix', chatFix)
+  if (chatFix) {
+    const nav = document.querySelector('.nv')
+    const navH = nav ? nav.offsetHeight : 0
+    wz.style.height = Math.max(360, window.innerHeight - navH - 12) + 'px'
+    window.scrollTo(0, Math.max(0, wz.getBoundingClientRect().top + window.scrollY - navH - 6))
+  } else wz.style.height = small ? '' : avail + 'px'
 }
 function toEnd(el) {
   if ($('wz').classList.contains('flow')) el.scrollIntoView({ block: 'nearest' })
@@ -128,6 +136,7 @@ function toEnd(el) {
 }
 window.addEventListener('resize', fit)
 window.addEventListener('wz-fit', () => { fit(); window.scrollTo(0, 0); fit() })
+window.wzGo = go
 go(1)
 fit()
 async function resetEngine() {
@@ -346,5 +355,5 @@ $('f').addEventListener('submit', async (e) => {
   ctl = null
   $('send').hidden = false
   $('stop').hidden = true
-  $('in').focus()
+  if (window.innerWidth > 640) $('in').focus({ preventScroll: true })
 })
