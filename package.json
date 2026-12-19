@@ -24,6 +24,8 @@
     "bsc-blob": "tsx scripts/bnb/bsc-blob.ts",
     "sol": "tsx scripts/solana/sol.ts",
     "changelog": "node scripts/changelog.mjs",
+    "sol-upload": "tsx scripts/solana/upload.ts",
+    "sol-fetch": "tsx scripts/solana/fetch.ts",
     "postinstall": "tsx scripts/compile.ts"
   },
   "keywords": [
