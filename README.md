@@ -1,8 +1,24 @@
-<p align="center"><img src="site/logo.svg" width="72" alt="Blobmind"></p>
+<p align="center"><img src="docs/banner.png" alt="Blobmind: an AI model that lives on Ethereum" width="100%"></p>
 
-# Blobmind
+<p align="center">
+  <a href="https://github.com/etherblobs/blobmind/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/etherblobs/blobmind/ci.yml?branch=main&label=CI&labelColor=1E1650" alt="CI"></a>
+  <a href="https://github.com/etherblobs/blobmind/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/etherblobs/blobmind/pages.yml?branch=main&label=site&labelColor=1E1650" alt="Site deploy"></a>
+  <img src="https://img.shields.io/badge/Hegot%C3%A1-devnet--0%20live-3B2FC9?labelColor=1E1650" alt="Hegotá devnet-0 live">
+  <img src="https://img.shields.io/badge/EIP-4844%20blobs-3B2FC9?labelColor=1E1650" alt="EIP-4844 blobs">
+  <img src="https://img.shields.io/badge/model-Qwen3.5%20GGUF-3B2FC9?labelColor=1E1650" alt="Qwen3.5 GGUF">
+  <img src="https://img.shields.io/badge/Solidity-%5E0.8.24-3B2FC9?labelColor=1E1650" alt="Solidity">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/etherblobs/blobmind?color=3B2FC9&labelColor=1E1650" alt="MIT license"></a>
+</p>
 
-Store an open-weight language model on Ethereum as EIP-4844 blobs, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.
+<p align="center">
+  <a href="https://blobmind.eth.limo"><b>Website</b></a> ·
+  <a href="https://blobmind.eth.limo/guide.html"><b>Try it</b></a> ·
+  <a href="https://blobmind.eth.limo/models.html"><b>Models</b></a> ·
+  <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
+  <a href="https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea"><b>Registry on Dora</b></a>
+</p>
+
+**Store an open-weight language model on Ethereum as EIP-4844 blobs, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.**
 
 - Site: https://blobmind.eth.limo (mirror: https://etherblobs.github.io/blobmind)
 - Explorer: [registry contract on Dora](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) (devnet beacon explorer; it does not verify Solidity source, see the [audits page](https://blobmind.eth.limo/audits.html) to check the code yourself). Endpoints: [RPC](https://rpc.hegota-devnet-0.ethpandaops.io), [beacon](https://beacon.hegota-devnet-0.ethpandaops.io), [devnet page](https://hegota-devnet-0.ethpandaops.io)
