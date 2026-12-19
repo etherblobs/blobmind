@@ -32,6 +32,8 @@ a.btn:hover{opacity:.88}
 a.nav:hover{background:#ECE9FF}
 html{scroll-behavior:smooth}
 [hidden]{display:none !important}
+.vbg{position:absolute;top:0;bottom:0;right:0;aspect-ratio:335/597;background:url(img/vitalik-bg.jpg) center/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 55%);mask-image:linear-gradient(to right,transparent 0%,#000 55%)}
+@media (max-width:760px){.vbg{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:340px;aspect-ratio:auto;opacity:1;background-position:center 40%;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}#local{padding-top:8px !important}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -184,7 +186,9 @@ html{scroll-behavior:smooth}
 </div>
 
 <!-- LOCAL AI -->
-<div id="local" style="width:100%;max-width:1120px;margin:0 auto;padding:0 32px 88px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="position:relative;overflow:hidden">
+<div class="vbg" aria-hidden="true"></div>
+<div id="local" style="position:relative;width:100%;max-width:1120px;margin:0 auto;padding:88px 32px 88px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
   <div style="flex:1 1 480px;display:flex;flex-direction:column;gap:20px">
     <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-0.03em">Local AI needs weights you can trust.</h2>
     <p style="margin:0;font-size:18px;line-height:1.6;color:#4A4E5A">In April 2026, Vitalik Buterin described the private, local LLM setup he runs day to day, built around <a href="https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b" target="_blank" rel="noopener noreferrer" style="color:#3B2FC9;text-decoration:underline;text-underline-offset:3px">Qwen3.5 35B</a> on his own laptops. Same model family Blobmind stores.</p>
@@ -201,6 +205,8 @@ html{scroll-behavior:smooth}
     </a>
     <div style="font-size:13px;line-height:1.5;color:#565A66">Blobmind is an independent project. It is not affiliated with or endorsed by the post's author.</div>
   </div>
+</div>
+
 </div>
 
 <!-- WHY HEGOTA -->
