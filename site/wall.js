@@ -14,39 +14,38 @@
     var cv = document.createElement('canvas'); cv.className = img.className; cv.setAttribute('role', 'img');
     cv.setAttribute('aria-label', img.alt); cv.style.cssText = img.style.cssText + ';touch-action:pan-y;cursor:crosshair';
     img.parentNode.replaceChild(cv, img);
-    var ctx = cv.getContext('2d'), w = 0, h = 0, u = 1, dpr = 1, ripples = [], raf = 0, lastAdd = 0, lx = -1, ly = -1;
+    var ctx = cv.getContext('2d'), w = 0, h = 0, u = 1, dpr = 1, raf = 0, last = 0, lx = -1, ly = -1, hot = 0;
+    var grid = {}, heat = new Float32Array(cells.length);
+    cells.forEach(function (c, i) { grid[c.x + ',' + c.y] = i; });
     function size() {
       var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width; h = w * H / W; cv.style.height = h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); u = w / GX; draw(performance.now());
     }
+    /* Squares near the pointer hop up in three hard steps and drop back, like pixels being poked. */
     function draw(now) {
+      var dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      ripples = ripples.filter(function (r) { return now - r.t < 2600; });
-      var side = u * 0.82, off = (u - side) / 2;
+      var side = u * 0.82, off = (u - side) / 2, any = false;
       for (var k = 0; k < cells.length; k++) {
-        var c = cells[k], cx = c.x + .5, cy = c.y + .5, ox = 0, oy = 0, sc = 1;
-        for (var j = 0; j < ripples.length; j++) {
-          var r = ripples[j], age = (now - r.t) / 1000, dx = cx - r.x, dy = cy - r.y, dist = Math.sqrt(dx * dx + dy * dy) || .001;
-          var front = age * 16, env = Math.exp(-age * 1.5) * Math.exp(-Math.pow((dist - front) / 7, 2)) * r.a;
-          var wv = Math.sin((dist - front) * .9) * env;
-          ox += dx / dist * wv * .9; oy += dy / dist * wv * .9; sc += wv * .55;
-        }
-        var s = side * Math.max(.35, sc);
-        ctx.fillStyle = c.c; ctx.fillRect((cx + ox) * u - s / 2, (cy + oy) * u - s / 2, s, s);
+        var c = cells[k], hk = heat[k];
+        if (hk > 0) { hk -= dt / .55; heat[k] = hk < 0 ? 0 : hk; any = true; }
+        var lift = Math.ceil(Math.max(0, hk) * 3) / 3 * u * .9;
+        ctx.fillStyle = c.c; ctx.fillRect(c.x * u + off, c.y * u + off - lift, side, side);
       }
-      if (ripples.length) raf = requestAnimationFrame(draw); else raf = 0;
+      if (any) raf = requestAnimationFrame(draw); else { raf = 0; last = 0; }
     }
-    function add(e, a) {
-      var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / u, y = (e.clientY - r.top) / u;
-      ripples.push({ x: x, y: y, t: performance.now(), a: a }); if (ripples.length > 8) ripples.shift();
+    function poke(e, R) {
+      var r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / u, py = (e.clientY - r.top) / u;
+      var x0 = Math.floor(px - R), x1 = Math.ceil(px + R), y0 = Math.floor(py - R), y1 = Math.ceil(py + R);
+      for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+        var i = grid[x + ',' + y]; if (i === undefined) continue;
+        var d = Math.hypot(x + .5 - px, y + .5 - py); if (d <= R) heat[i] = Math.max(heat[i], 1 - d / (R * 1.6));
+      }
       if (!raf) raf = requestAnimationFrame(draw);
     }
     if (!reduce) {
-      cv.addEventListener('pointermove', function (e) {
-        var now = performance.now(), moved = Math.hypot(e.clientX - lx, e.clientY - ly);
-        if (now - lastAdd > 140 && moved > 14) { lastAdd = now; lx = e.clientX; ly = e.clientY; add(e, 1); }
-      });
-      cv.addEventListener('pointerdown', function (e) { add(e, 2.2); });
+      cv.addEventListener('pointermove', function (e) { poke(e, 4); });
+      cv.addEventListener('pointerdown', function (e) { poke(e, 10); });
     }
     window.addEventListener('resize', size); size();
   }
