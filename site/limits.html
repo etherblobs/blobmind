@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F6F5F1">
+<meta name="theme-color" content="#FBFAF4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blobmind">
 <meta property="og:title" content="Blobmind: honest limits">
@@ -25,6 +25,7 @@
 <meta name="twitter:description" content="Blobmind stores an open-weight language model as EIP-4844 blobs on Ethereum's Hegota devnet, with an on-chain manifest anyone can verify.">
 <meta name="twitter:image" content="https://etherblobs.github.io/blobmind/og-image.png">
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="blobmind.css">
 <style>
 body{margin:0;background:#F6F5F1;font-family:Inter,system-ui,sans-serif;color:#14161C}
 a{color:inherit;text-decoration:none}
@@ -41,22 +42,8 @@ html{scroll-behavior:smooth}
 
 <div style="width:100%;background:#F6F5F1;display:flex;flex-direction:column">
 <!-- NAV -->
-<div style="width:100%;max-width:1120px;margin:0 auto;padding:24px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-  <a href="index.html" style="display:flex;align-items:center;gap:10px">
-    <img src="logo.svg" width="30" height="30" alt="" style="display:block">
-    <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Blobmind</span>
-  </a>
-  <div style="display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:15px">
-    <a class="nav" href="index.html" style="font-weight:500;padding:7px 14px;border-radius:999px">Home</a>
-    <a class="nav" href="guide.html" style="font-weight:500;padding:7px 14px;border-radius:999px">Try it</a>
-    <a class="nav" href="how.html" style="font-weight:500;padding:7px 14px;border-radius:999px">How it works</a>
-    <a class="nav" href="why.html" style="font-weight:500;padding:7px 14px;border-radius:999px">Why Hegotá</a>
-    <a class="nav" href="audits.html" style="font-weight:500;padding:7px 14px;border-radius:999px">Audits</a>
-    <a class="nav" href="limits.html" aria-current="page" style="font-weight:600;color:#14161C;background:#ECE9FF;padding:7px 14px;border-radius:999px">Limits</a>
-    <a class="nav" href="roadmap.html" style="font-weight:500;padding:7px 14px;border-radius:999px">Roadmap</a>
-    <a class="btn" href="contribute.html" style="background:#14161C;color:#FFFFFF;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px">Contribute</a>
-  </div>
-</div>
+<div class="nv"><a class="brand" href="index.html"><img src="logo.svg" width="32" height="32" alt="" style="display:block">Blobmind</a><div class="links"><a href="index.html">Home</a><a href="guide.html">Try it</a><a href="how.html">How it works</a><a href="why.html">Why Hegotá</a><a href="audits.html">Audits</a><a href="limits.html" aria-current="page">Limits</a><a href="roadmap.html">Roadmap</a><a class="cta" href="contribute.html">Contribute</a></div></div>
+<div class="bm-zero"><span class="bm bm-deco" data-kind="shy" data-s="5" aria-label="Blobmind mascot"></span></div>
 <div style="width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
   <h1 style="margin:0;max-width:900px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-0.03em">Honest limits</h1>
   <p style="margin:0;max-width:760px;font-size:19px;line-height:1.6;color:#4A4E5A">What the design guarantees, what it depends on, and what is still unproven.</p>
@@ -96,13 +83,10 @@ html{scroll-behavior:smooth}
 </table></div>
 <div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);letter-spacing:-0.025em">What the live run showed</h2><p style="margin:0;max-width:760px;font-size:17px;line-height:1.6;color:#4A4E5A">The first model is uploaded to hegota-devnet-0. Real numbers: about 231,000 gas per blob (more than our first estimate, so the default gas limit was raised), roughly 0.6 blobs per second from one wallet, and about 0.0078 ETH for a 532 MB model. The public beacon endpoint sometimes answers 404 for slots that do have data, so reads retry. Reading the whole model back and checking its hash is still being verified.</p></div>
 </div>
-<div style="width:100%;border-top:1px solid #D9D6CC;margin-top:24px">
-  <div style="width:100%;max-width:1120px;margin:0 auto;padding:28px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#565A66">
-    <span>Blobmind is a prototype on Hegotá devnet-0. Model: Qwen3.5-35B-A3B.</span>
-    <span>Models live as blobs while keepers re-post them. Hashes live on-chain as long as the devnet does.</span>
-  </div>
-</div>
+<!-- FOOTER -->
+<div class="ft"><div><a class="brand" href="index.html"><img src="logo.svg" width="26" height="26" alt="" style="display:block">Blobmind</a><div style="max-width:640px">Blobmind is a prototype on Hegotá devnet-0. Models live as blobs while keepers re-post them. Hashes live on-chain as long as the devnet does. Model family: <a href="https://unsloth.ai/docs/models/qwen3.5" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">Qwen3.5</a>.</div></div></div>
 </div>
 
+<script src="mascot.js"></script>
 </body>
 </html>
