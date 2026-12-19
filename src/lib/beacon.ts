@@ -91,7 +91,13 @@ export class BeaconClient implements BlobSource {
     const wanted = new Set(versionedHashes.map((h) => h.toLowerCase() as Hex))
     // No server-side filter: some nodes reject repeated versioned_hashes. We recompute and filter client-side below.
     let blobsHex: Hex[] | undefined
-    const r1 = await this.get(`/eth/v1/beacon/blobs/${slot}`)
+    // A load-balanced public endpoint can answer 404 from a backend that has not got the data yet: retry before giving up.
+    const retries404 = Number(process.env.BEACON_404_RETRIES ?? 5)
+    let r1 = await this.get(`/eth/v1/beacon/blobs/${slot}`)
+    for (let i = 1; r1.status === 404 && i <= retries404; i++) {
+      await new Promise((r) => setTimeout(r, 250 * i))
+      r1 = await this.get(`/eth/v1/beacon/blobs/${slot}`)
+    }
     if (r1.status === 200) {
       blobsHex = r1.json.data as Hex[]
     } else if ([404, 405, 501].includes(r1.status)) {
