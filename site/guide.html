@@ -81,6 +81,23 @@ a.ext{color:#3B2FC9;font-weight:600}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tb{font:600 15px Inter,sans-serif;color:#1E1650;background:#fff;border:2px solid #1E1650;border-radius:999px;padding:9px 20px;cursor:pointer}
 .tb[aria-selected=true]{background:#1E1650;color:#fff}
+
+.desk{position:absolute;right:24px;top:84px;width:400px;height:250px;display:none;transform:scale(.78);transform-origin:100% 0}
+@media (min-width:1080px){.desk{display:block}#tab-cli>div:first-child,#tab-web>h1,#tab-web>.lead{max-width:600px !important}}
+.desk .dk{position:absolute;left:0;right:0;bottom:0;height:36px;background:#8B80F2;border:4px solid #1E1650;box-shadow:4px 4px 0 #1E1650;z-index:5}
+.desk .mon{position:absolute;left:12px;bottom:36px;width:196px;height:132px;background:#fff;border:6px solid #1E1650;box-shadow:4px 4px 0 #1E1650;z-index:3;box-sizing:border-box}
+.desk .stand{position:absolute;left:82px;bottom:36px;width:56px;height:10px;background:#1E1650;z-index:4}
+.desk .scr{position:absolute;inset:6px;background:#F4F1FF;padding:8px 8px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.desk .scr i{display:block;height:9px;width:0;background:#CFC8FF;animation:ln 4.8s steps(8) infinite;animation-delay:var(--d)}
+.desk .cur{display:block;width:8px;height:12px;background:#1E1650;animation:blink 1s steps(1) infinite;margin-top:2px}
+.desk .who{position:absolute !important;left:222px;bottom:26px;z-index:2}
+.desk .kb{position:absolute;left:226px;bottom:36px;width:148px;height:14px;background:#fff;border:4px solid #1E1650;box-sizing:border-box;z-index:6;background-image:repeating-linear-gradient(90deg,#CFC8FF 0 6px,#fff 6px 10px)}
+.desk .who div[style*="5B4DE8"]{animation:tp .36s steps(2) infinite}
+.desk .who div[style*="5B4DE8"]+div[style*="5B4DE8"]{animation-delay:.18s}
+@keyframes tp{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes ln{0%{width:0}55%,100%{width:var(--w)}}
+@media (prefers-reduced-motion: reduce){.desk *{animation:none !important}.desk .scr i{width:var(--w)}}
 [hidden]{display:none !important}</style>
 </head>
 <body>
@@ -89,10 +106,16 @@ a.ext{color:#3B2FC9;font-weight:600}
 
 <!-- NAV -->
 <div class="nv"><a class="brand" href="index.html"><img src="logo.svg" width="32" height="32" alt="" style="display:block">Blobmind</a><div class="links"><a href="index.html">Home</a><a href="guide.html" aria-current="page">Try it</a><a href="models.html">Models</a><a href="how.html">How it works</a><a href="why.html">Why Hegotá</a><a href="audits.html">Audits</a><a href="limits.html">Limits</a><a href="roadmap.html">Roadmap</a><a class="cta" href="contribute.html">Contribute</a></div></div>
-<div class="bm-zero"><span class="bm bm-deco" data-kind="happy" data-s="5" aria-label="Blobmind mascot"></span></div>
 
 <!-- TRY IT -->
-<div style="width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 88px;box-sizing:border-box;display:flex;flex-direction:column;gap:36px">
+<div style="position:relative;width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 88px;box-sizing:border-box;display:flex;flex-direction:column;gap:36px">
+  <div class="desk" aria-hidden="true">
+    <div class="mon"><div class="scr"><i style="--w:70%;--d:0s"></i><i style="--w:92%;--d:.9s;background:#3B2FC9"></i><i style="--w:55%;--d:1.8s"></i><i style="--w:80%;--d:2.7s;background:#3B2FC9"></i><b class="cur"></b></div></div>
+    <div class="stand"></div>
+    <span class="bm who" data-kind="happy" data-s="5"></span>
+    <div class="kb"></div>
+    <div class="dk"></div>
+  </div>
   <div class="tabs" role="tablist" aria-label="How to try it">
     <button class="tb" role="tab" id="tb-cli" aria-selected="true" aria-controls="tab-cli" type="button">On your computer</button>
     <button class="tb" role="tab" id="tb-web" aria-selected="false" aria-controls="tab-web" type="button">In your browser</button>
