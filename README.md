@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Blobmind: an AI model that lives on Ethereum" width="100%"></p>
+<p align="center"><img src="docs/banner.png" alt="Blobmind: an AI model that lives on post-quantum-ready chains" width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/etherblobs/blobmind/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/etherblobs/blobmind/ci.yml?branch=main&label=CI&labelColor=1E1650" alt="CI"></a>
@@ -18,7 +18,7 @@
   <a href="https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea"><b>Registry on Dora</b></a>
 </p>
 
-**Store an open-weight language model on Ethereum as EIP-4844 blobs, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.**
+**Store an open-weight language model on public blockchains, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.** Live on Ethereum's Hegotá devnet-0 as EIP-4844 blobs, with BNB Chain and Solana (post-quantum signatures, ML-DSA-44) tested.
 
 - Site: https://blobmind.eth.limo (mirror: https://etherblobs.github.io/blobmind)
 - Explorer: [registry contract on Dora](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) (devnet beacon explorer; it does not verify Solidity source, see the [audits page](https://blobmind.eth.limo/audits.html) to check the code yourself). Endpoints: [RPC](https://rpc.hegota-devnet-0.ethpandaops.io), [beacon](https://beacon.hegota-devnet-0.ethpandaops.io), [devnet page](https://hegota-devnet-0.ethpandaops.io)
@@ -44,7 +44,7 @@ Details, capacity math and open risks: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.
 
 ## Roadmap
 
-Follow Hegotá from devnet to devnet, then testnet and mainnet if the upgrade ships. The mainnet goal is a permanent copy stored as contract code, with blobs as the fast way to go live. See the [roadmap page](https://blobmind.eth.limo/roadmap.html).
+Follow Hegotá from devnet to devnet, keep testing other chains (BNB Chain, Solana), then testnet and mainnet if the upgrade ships. The mainnet goal is a permanent copy stored as contract code, with blobs as the fast way to go live. See the [roadmap page](https://blobmind.eth.limo/roadmap.html).
 
 ## Layout
 
@@ -53,7 +53,7 @@ contracts/BlobModelRegistry.sol   manifest, attestations, prompt queue
 src/lib/    codec, kzg (cell proofs), blobtx (EIP-7594 wrapper), beacon client, assembler, poster, inference
 scripts/    deploy upload fetch keepalive serve attest probe plan   (Hegota devnet tools)
 scripts/bnb/     newl1 (BNB New L1 devnet calldata test), bsc-blob (BSC Testnet blob test)
-scripts/solana/  sol (Solana Edgenet storage test, post-quantum ML-DSA-44)
+scripts/solana/  sol (storage tests), upload and fetch (whole model on Solana Edgenet), post-quantum ML-DSA-44
 test/       codec, contract (in-process EVM), pipeline (blob tx + mock beacon node)
 site/       static website (served on ENS and GitHub Pages)
 docs/       architecture

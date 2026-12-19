@@ -1,4 +1,4 @@
-/* Models page: reads the registry straight from Ethereum when the browser is allowed to,
+/* Models page: reads the registry straight from the chain when the browser is allowed to,
    and otherwise shows the saved copy in models.json. */
 (function () {
   var RPC = 'https://rpc.hegota-devnet-0.ethpandaops.io', REG = '0xd34a521163e68e3d55347046c21588775c7d47ea';
@@ -41,7 +41,7 @@
     var p = el('p', '', gb(m.totalBytes) + ' · ' + m.blobCount.toLocaleString('en-US') + ' blobs · needs a computer with about ' + need + ' GB of free memory');
     p.style.cssText = 'margin:0;font-size:15px;line-height:1.5;color:#4A4E5A'; c.appendChild(p);
     if (!ready) { var g = el('div', 'pg'); g.appendChild(el('i')); g.firstChild.style.width = pct + '%'; c.appendChild(g);
-      var q = el('p', '', m.blobsRegistered.toLocaleString('en-US') + ' of ' + m.blobCount.toLocaleString('en-US') + ' blobs are on Ethereum so far. You can download it once it is ready.'); q.style.cssText = 'margin:0;font-size:14px;color:#565A66'; c.appendChild(q); }
+      var q = el('p', '', m.blobsRegistered.toLocaleString('en-US') + ' of ' + m.blobCount.toLocaleString('en-US') + ' blobs are on-chain so far. You can download it once it is ready.'); q.style.cssText = 'margin:0;font-size:14px;color:#565A66'; c.appendChild(q); }
     else { var f = el('div'); f.style.cssText = 'font-size:14px;color:#565A66'; f.textContent = 'File fingerprint (sha-256): ' + m.fileSha256.slice(0, 8) + '…' + m.fileSha256.slice(-4); c.appendChild(f);
       c.appendChild(el('code', '', 'npm run fetch -- --model-id ' + m.id + ' --out ' + m.name.replace(/[^a-zA-Z0-9._-]/g, '-') + '.gguf'));
       var a = el('a', '', 'Step-by-step guide →'); a.href = 'guide.html'; a.style.cssText = 'color:#3B2FC9;font-weight:600;font-size:15px'; c.appendChild(a); }
@@ -71,8 +71,8 @@
   tabs();
   fetch('models.json').then(function (r) { return r.json(); }).catch(function () { return { curation: cur, models: [] }; }).then(function (snap) {
     cur = snap.curation || cur;
-    live().then(function (m) { models = m; src.textContent = 'Read live from Ethereum just now.'; render(); })
+    live().then(function (m) { models = m; src.textContent = 'Read live from the chain just now.'; render(); })
       .catch(function () { models = snap.models || []; var d = snap.updatedAt ? new Date(snap.updatedAt).toUTCString().replace(' GMT', ' UTC') : 'earlier';
-        src.textContent = 'Showing a saved copy from ' + d + '. Your browser could not reach Ethereum directly.'; render(); });
+        src.textContent = 'Showing a saved copy from ' + d + '. Your browser could not reach the chain directly.'; render(); });
   });
 })();

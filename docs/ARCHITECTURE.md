@@ -1,8 +1,41 @@
-# Storing and serving a small GGUF model entirely on `hegota-devnet-0`
+# Blobmind architecture: storing and serving a model on public chains
 
-Status: prototype. Research date 2026-12-19. Everything marked **verified locally** was run in this repo's test suite; everything marked **unverified on devnet** has not been run against a live `hegota-devnet-0` node (the build sandbox cannot reach it). Run `npm run probe` first.
+Status: prototype. Research date 2026-12-19, updated 2026-12-20. Everything marked **verified locally** was run in this repo's test suite. Everything marked **unverified on devnet** has not been run against a live network (the build sandbox cannot reach the chains, so live results come from runs on the maintainer's own computer). Run `npm run probe` first.
 
-## 1. What "100% native" can and cannot mean
+Blobmind is not tied to one chain. Part 1 describes the design that is the same everywhere. Parts 2 to 4 describe each chain we tested: Ethereum (Hegotá devnet-0), BNB Chain (BSC testnet and New L1 devnet) and Solana (Edgenet).
+
+# Part 1. The design on one page
+
+A model is one file (a `.gguf`). The same steps apply on every chain:
+
+1. **Cut** the file into pieces that fit what the chain accepts in one transaction.
+2. **Store** the pieces on the chain, in whatever place that chain keeps data.
+3. **Anchor** the whole file with its sha-256, so anyone can tell if a rebuilt file is the right one.
+4. **Rebuild** by reading the pieces back, putting them in order and hashing the result. The node you read from is never trusted: only the final hash decides.
+5. **Run** the file off-chain. No chain can run the model; the chain proves which weights, not that an answer is right.
+
+Same bytes give the same hash anywhere, so a file can be posted again on the next test network, or on another chain, and checked against the same fingerprint (for the 0.8B model: sha-256 `bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517`).
+
+What differs per chain is **where the bytes live and how long they stay**:
+
+| | Ethereum (Hegotá devnet-0) | BNB Chain testnet | BNB New L1 devnet | Solana Edgenet |
+|---|---|---|---|---|
+| Where the bytes live | blobs in the consensus layer | blobs in the consensus layer | transaction calldata | data of accounts owned by the loader program |
+| Unit per transaction | up to 6 blobs of 126,976 B | one blob tested | up to about 126 KB | 1,200 B per write |
+| How long they stay | about 18.2 days, then pruned (keeper re-posts) | by spec about 18 days (not measured by us) | as long as the chain keeps history | as long as the account exists and its rent stays locked |
+| Integrity anchor | `BlobModelRegistry` contract with rolling `manifestRoot` | hash printed by the test script (no registry yet) | hash printed by the test script | `manifest.json` written by the uploader (no registry program yet) |
+| Post-quantum signing tested | no (needs EIP-8141) | no | no | yes, every transaction ML-DSA-44 |
+| What we proved | whole 0.8B model, rebuilt and hash-matched | one blob stored and read back | calldata stored and read back | 1 MiB stored, read back, hash-matched; whole 0.8B upload in progress |
+| Test network lifetime | replaced by the next devnet | testnet | devnet | reset about a week after 17 Dec 2026 |
+
+Two consequences drive the design:
+
+1. **Blob chains and the EVM:** `BLOBHASH` returns only the 32-byte versioned hash, so a contract cannot read blob bytes. Weights are fetched off-chain through the Beacon API. The chain is the integrity anchor and availability ledger, not the compute.
+2. **Nothing on a test network is permanent.** Blobs expire, devnets are replaced and Edgenet resets. Keep the `.gguf` elsewhere; posting it again takes the same bytes.
+
+# Part 2. Ethereum: Hegotá devnet-0
+
+### 2.1 Layers and lifetimes
 
 | Layer | What it holds | Lifetime |
 |---|---|---|
@@ -10,12 +43,9 @@ Status: prototype. Research date 2026-12-19. Everything marked **verified locall
 | EL block history / events | prompts and results (as logs) | permanent (as long as the chain exists) |
 | **Consensus layer blob store** | the actual weight bytes | **4096 epochs = 131,072 slots = 18.2 days**, then pruned |
 
-Two consequences drive the whole design:
+Permanence of the bytes is bought by re-posting the same bytes before expiry (section 2.5). Without a keeper the model is gone after about 18 days, unless some node operator chooses to archive.
 
-1. **The EVM cannot read blob bytes.** `BLOBHASH` returns only the 32-byte versioned hash. Weights are fetched off-chain through the Beacon API, so inference runs in an off-chain worker. The chain is the integrity anchor, the availability ledger and the request queue, not the compute.
-2. **Blob data is not permanent.** The hash is. Permanence is bought by re-posting the same bytes before expiry (section 5). Without a keeper the model is gone after about 18 days, unless some node operator chooses to archive. Also note a devnet can be reset when the next devnet launches.
-
-## 2. Network facts used (sources in section 11)
+### 2.2 Network facts used (sources in Part 6)
 
 - hegota-devnet-0: chain id **705632405**, launched 2026-12-14 11:20 UTC with 4,200 validators; Hegota rules from CL epoch 20 (EL `bogotaTime` 1797254880). Both Gloas (ePBS) and Fulu are active from epoch 0.
 - Derived beacon genesis time: `1797254880 - 20*32*12 = 1797247200` (= 2026-12-14 11:20:00 UTC, matches the announcement). `deploy.ts` reads it from `/eth/v1/beacon/genesis` instead of trusting this number.
@@ -24,13 +54,13 @@ Two consequences drive the whole design:
 - Retention: `MIN_EPOCHS_FOR_BLOB_SIDECARS_REQUESTS = MIN_EPOCHS_FOR_DATA_COLUMN_SIDECARS_REQUESTS = 4096`; slot = 12 s; `CUSTODY_REQUIREMENT = 4` of 128 columns (an ordinary non-validating node custodies only that minimum).
 - In scope on the devnet: EIP-8141 (frame tx, unaggregated leanSPHINCS), EIP-7851 (code-controlled EOA delegation), EIP-8151 (restricted `ecRecover`), EIP-8483 (PQ key registration).
 
-## 3. Data format
+### 2.3 Data format
 
 - File is cut into fixed payloads of **126,976 bytes** (4096 field elements x 31 bytes). Each 32-byte field element is `0x00 || 31 data bytes`, so it is always below the BLS12-381 modulus. 96.9% efficiency. A 127-bytes-per-4-elements packing (99.2%) would save about 2.4% blobs; not implemented.
 - Every blob is **self-contained** (index i holds bytes `[i*126976, ...)`; only the last is short). Same bytes -> same commitment -> same versioned hash. That is what makes re-posting verifiable on-chain.
 - The contract stores the declared size, `fileSha256`, `codec`, `bytesPerBlob`, and a rolling `manifestRoot = keccak(root || versionedHash_i)` in index order.
 
-### Capacity (`npm run plan`; 1 gwei base fee, 1 gwei tip, nobody else posting blobs)
+#### Capacity (`npm run plan`; 1 gwei base fee, 1 gwei tip, nobody else posting blobs)
 
 | File | Blobs | Txs (6 each) | 12 blobs/block | 18 blobs/block | 21 blobs/block |
 |---|---|---|---|---|---|
@@ -45,7 +75,7 @@ Two consequences drive the whole design:
 - Uploader CPU: about 0.5 s per blob for cell proofs (`kzg-wasm`, one core): 1 GB = about 66 min of proving, similar to the chain-limited time, so the upload script overlaps proving of the next group with confirmation of the previous.
 - Other users' blobs share the same 21-slot block budget; the table assumes an idle devnet.
 
-## 4. Upload flow
+### 2.4 Upload flow
 
 ```
  model.gguf --split--> blob_0 .. blob_{N-1}            (126,976 B payload each, self-contained)
@@ -68,7 +98,7 @@ Two consequences drive the whole design:
 - viem 2.58 only knows the v0 (single proof) wrapper, so `src/lib/blobtx.ts` signs with viem and assembles the v1 wrapper itself. **Verified locally** by parsing the result with `@ethereumjs/tx` (independent implementation): wrapper version, commitment -> hash, cell-proof batch verification, sender recovery.
 - Clients typically cap pending blob transactions per account, so keep the pipeline shallow (the script confirms each block's batch before sending the next).
 
-## 5. Beating blob pruning
+### 2.5 Beating blob pruning
 
 | Mechanism | What it does | Cost / caveat |
 |---|---|---|
@@ -83,7 +113,7 @@ Design notes:
 - The 12-day default leaves 6 days of slack against the 18.2-day window. Choose a smaller number if your keeper may be offline.
 - Not implemented, possible extension: a proof-of-retrievability spot check with the KZG point-evaluation precompile (0x0a) in the same transaction as a re-post.
 
-## 6. Smart contract (`contracts/BlobModelRegistry.sol`)
+### 2.6 Smart contract (`contracts/BlobModelRegistry.sol`)
 
 - **Model**: owner, status (`Uploading`/`Ready`), codec, blobCount, blobsRegistered, bytesPerBlob, totalBytes, fileSha256, manifestRoot, name.
 - **BlobRef** (2 slots): versionedHash, slot, blockNumber, generation. Read with `getBlobRefs(modelId, start, count)` (paged). Storage for 1 GB is about 16k slots.
@@ -92,7 +122,7 @@ Design notes:
 - **Attestations**: `attest(modelId, verdict, report)` (verdict `Endorse` or `Flag`, report 1 to 4096 bytes, only on a `Ready` model), `revokeAttestation(modelId)`, views `getAttestation`, `attesterCount`, `getAttesters` (paged), `endorseCount`, `flagCount`. One slot per (model, attester); a new statement replaces the old one. Each attestation stores the model's final `manifestRoot`, so it always refers to one exact set of weights, and `keccak256(report)`; the report text is in the `Attested` event. Authorization is `msg.sender` only, so EIP-8141 / leanSPHINCS accounts can attest unchanged.
 - 8 contract tests pass (append, ready, rolling root, every revert path, refresh, expiry views, PQ-shaped caller, prompt lifecycle, attestations, attestations from a contract account).
 
-## 7. Post-quantum: EIP-8141 frame transactions and leanSPHINCS
+### 2.7 Post-quantum: EIP-8141 frame transactions and leanSPHINCS
 
 What the spec text says (EIP-8141 as fetched 2026-12-18; draft, moving):
 
@@ -121,7 +151,7 @@ frame 2  SENDER  target Registry               data = submitPrompt(...), value =
 
 Where this prototype stops: the TypeScript scripts send ECDSA transactions through a `CallSender` interface (`src/lib/sender.ts`). A frame-transaction sender is deliberately not shipped: the encoding and the account side changed within the last week and there is no stable leanSPHINCS signer to depend on. Implementing `CallSender` with a frame signer requires no contract change. For uploads, the same applies to `BlobPoster` (frame tx + EIP-7594 wrapper). Caveat for operations: once an EOA permanently disables ECDSA (EIP-7851) it can no longer send type-3 transactions, so migrate the uploader/worker key only with a frame-capable sender ready.
 
-## 8. Retrieval: Beacon API
+### 2.8 Retrieval: Beacon API
 
 - **`GET /eth/v1/beacon/blob_sidecars/{block_id}` is deprecated since Fusaka/PeerDAS.** The replacement is `GET /eth/v1/beacon/blobs/{block_id}?versioned_hashes=...`, returning only blob bytes (hex, 131,072 B each) in block order. `BeaconClient` tries `/blobs` first and falls back to `/blob_sidecars` on 404/405/501. Both paths **verified locally** against a mock node.
 - `block_id` = the **slot** stored in the manifest (derived from `block.timestamp`, which works even when slots were skipped, and does not depend on where an ePBS payload is stored).
@@ -130,7 +160,77 @@ Where this prototype stops: the TypeScript scripts send ECDSA transactions throu
 - Assembly verifies: manifest list == contract `manifestRoot`; each blob hash; final file sha-256 == on-chain `fileSha256`.
 - Gloas (ePBS) is active from epoch 0 on this devnet. `/blobs/{slot}` behaviour under ePBS (when the data columns for a slot become servable, behaviour for a withheld payload) is **unverified on devnet**; `npm run probe` checks the endpoints you will use.
 
-## 9. Inference worker (`scripts/serve.ts`)
+# Part 3. BNB Chain
+
+Two different test networks, two different storage places. Neither test uses the registry contract: they are plain transactions plus a read-back check, to learn what each network accepts.
+
+### 3.1 BSC Testnet (chain 97): blobs
+
+- A classic v0 blob transaction (single KZG proof) was accepted. Tx `0xc09f226812de7c611188b83308af66907f9ab5fa925ceee7a85d07b94d5e1dff`.
+- Read back with `eth_getBlobSidecars` / `eth_getBlobSidecarByTxHash`, and the bytes matched.
+- Retention is the usual blob window (about 18 days by the spec). We have not measured it. Blob capacity there is shared with other users (opBNB), so a large upload needs care.
+- Script: `scripts/bnb/bsc-blob.ts` (`npm run bsc-blob`).
+
+### 3.2 BNB New L1 devnet (chain 1105): calldata
+
+- This network has no blobs, so the bytes go into transaction calldata.
+- Up to about 126 KB per transaction works; 128 KB fails.
+- Read back from the transaction input and compared with the original.
+- Script: `scripts/bnb/newl1.ts` (`npm run newl1`).
+
+### 3.3 What is not done on BNB Chain
+
+No whole model yet, no registry contract, no keeper, no post-quantum test. These are the next steps on the BNB track of the roadmap.
+
+# Part 4. Solana (Edgenet)
+
+Edgenet is a Solana test network that runs a post-quantum build of Agave (`5.0.0-alpha.2`), opened 17 Dec 2026 and planned to last about a week. The file is stored as the **data of accounts**, and every transaction is signed with the post-quantum scheme ML-DSA-44.
+
+### 4.1 Where the bytes live
+
+- Each piece of the file goes into an account owned by the upgradeable BPF loader (`BPFLoaderUpgradeab1e…`), used as a plain data buffer. Its layout is a 37-byte header (4-byte enum, 1-byte option tag, 32-byte authority) followed by the data.
+- Three loader instructions are used: `InitializeBuffer`, `Write(offset, bytes)` and `Close`.
+- The loader limits the instruction data of a `Write` to 1,232 bytes, so a write carries about 1,216 payload bytes. We use 1,200.
+- An account can hold up to 10 MiB. We use accounts of 1,000,000 bytes (the tested path was 1 MiB), so the 532,517,120-byte model becomes 533 accounts and 443,765 writes.
+- The Memo program is not a way to store a model: it works up to about 2 KB and then runs out of compute because it logs its text.
+- Account addresses come from the wallet seed and an index, so the same wallet always gets the same addresses. That makes the upload **resumable**: run it again and it writes only the pieces that are missing or different.
+- Nothing closes the accounts after the upload. Closing one returns its rent and deletes its data.
+
+### 4.2 Post-quantum signing
+
+- Transactions are version 2 (SIMD-0759) with typed signatures. ML-DSA-44 uses a 1,312-byte public key and a 2,420-byte signature; the typed signature is 3,734 bytes.
+- The transaction size limit is 8,192 bytes (SIMD-0742), so a 1,200-byte write fits with room to spare. Measured transaction sizes: 4,537 to 6,585 bytes.
+- Version 2 messages need an explicit compute limit and loaded-accounts size limit; left at their default of 0, every transaction fails.
+- The signer address is derived from the scheme and the public key. The signing library is `@noble/post-quantum`, the client library `@solana/kit` (experimental build).
+
+### 4.3 Measured results (all on Edgenet)
+
+| Test | Result |
+|---|---|
+| 20 KB in 18 transactions | 5.0 s, read back, match |
+| 1 MiB in 874 transactions, 8 at a time | 157.6 s, match |
+| 1 MiB in 874 transactions, 32 at a time | 32.8 s (about 27 transactions per second), match |
+| Fee | flat 5,000 lamports per transaction; 4,370,000 lamports for the 1 MiB test |
+| Rent | about 6.96 SOL per MB (1 MiB: 7.29923736 SOL), refunded when the account is closed (minus a 5,000-lamport fee) |
+| Whole 0.8B model (plan) | 533 accounts, 443,765 writes, rent about 3,707 SOL, fees about 2.2 SOL |
+
+The whole-model upload was running when this was written, at about 45 writes per second. The result is added to the website only after the rebuilt file's hash matches.
+
+### 4.4 Rebuild
+
+`npm run sol-fetch -- solana-manifest-<name>.json --out rebuilt.gguf` reads every account with `getAccountInfo` (data slice from byte 37), writes the file in order and compares its sha-256 with the manifest. It needs no wallet and no SOL.
+
+There is no registry program on Solana yet. The expected hash comes from the manifest file, which the uploader writes and which also lists every account address. The same fingerprint is published on the website and in the Hegotá registry, so a reader can compare them.
+
+### 4.5 Limits
+
+- Edgenet is reset about a week after it opened. The accounts, and the model in them, go with it. The same file can be posted again.
+- The rent for a model is large (about 3,700 test SOL for 0.5 GB). It is free faucet money here; real prices on a public network are not measured and we do not quote any.
+- Without a registry program, nothing on chain says which accounts make up which model. That is a possible next step.
+
+# Part 5. Running it, trust and risks
+
+### 5.1 Inference worker (`scripts/serve.ts`)
 
 1. Read manifest, assemble the model into `cache/` (re-used if its sha-256 matches).
 2. Start `llama-server` (or attach to `LLAMA_URL`).
@@ -139,7 +239,19 @@ Where this prototype stops: the TypeScript scripts send ECDSA transactions throu
 
 Trust model: the chain proves **which weights** (sha-256 + KZG-bound hashes) and **who answered**; it does not prove the answer came from those weights. Options if that matters: several workers and quorum, a bond with a dispute window, TEE attestation, zkML. Not included.
 
-## 10. Runbook
+### 5.2 What attestations do and do not do (Ethereum registry)
+
+The hash proves the file you run is the file that was posted. It cannot show the weights are free of a trained-in backdoor, because that is a property of the model's behaviour, not of its bytes. Attestations add a public, permanent place where auditors state what they tested. They do not make a model safe.
+
+- Anyone can attest, so the number of attestations means nothing. The reader chooses whom to believe: `npm run fetch -- --model-id 1 --trust 0xAuditor1,0xAuditor2 --min-endorse 1` refuses to write the file (exit code 3) unless enough trusted attesters endorse the current `manifestRoot` and none of them flags it. Without `--trust`, fetch prints a note that only the hash was checked.
+- An endorsement is only counted if its stored `manifestRoot` equals the model's current one, so a statement about other weights is ignored.
+- A statement is as long-lived as the key behind it. With leanSPHINCS accounts (EIP-8141) the authorship of an old audit stays unforgeable after quantum computers arrive; the contract itself needs no change for that.
+- `npm run attest -- --model-id 1 --verdict endorse --report-file eval.md`, `--verdict flag --text "..."`, `--revoke`, `--list`.
+- Not covered: reputation of auditors, payment for audits, dispute resolution, and verifying that the report text is true.
+
+### 5.3 Runbook
+
+**Ethereum (Hegotá devnet-0)**
 
 ```bash
 npm install && npm run compile && npm test       # 19 tests
@@ -155,17 +267,24 @@ npm run serve  -- --model-id 1                    # inference worker
 
 Node requirements: a **supernode** (or at least 64 columns) for reads; an EL that accepts type-3 transactions with the v1 wrapper; for permanence beyond 18 days either the keeper or an archive node.
 
-### 6.1 What attestations do and do not do
+**Solana (Edgenet)**
 
-The hash proves the file you run is the file that was posted. It cannot show the weights are free of a trained-in backdoor, because that is a property of the model's behaviour, not of its bytes. Attestations add a public, permanent place where auditors state what they tested. They do not make a model safe.
+```bash
+npm run sol -- wallet                      # make a throwaway post-quantum wallet (.env.sol)
+npm run sol -- airdrop 10                  # free test SOL
+npm run sol -- buffer 1024                 # 1 MB test: write, read back, check, close
+npm run sol-upload -- model.gguf --name qwen3.5-0.8b   # whole file (hours; can be stopped and resumed)
+npm run sol-fetch -- solana-manifest-qwen3.5-0.8b.json --out rebuilt.gguf
+```
 
-- Anyone can attest, so the number of attestations means nothing. The reader chooses whom to believe: `npm run fetch -- --model-id 1 --trust 0xAuditor1,0xAuditor2 --min-endorse 1` refuses to write the file (exit code 3) unless enough trusted attesters endorse the current `manifestRoot` and none of them flags it. Without `--trust`, fetch prints a note that only the hash was checked.
-- An endorsement is only counted if its stored `manifestRoot` equals the model's current one, so a statement about other weights is ignored.
-- A statement is as long-lived as the key behind it. With leanSPHINCS accounts (EIP-8141) the authorship of an old audit stays unforgeable after quantum computers arrive; the contract itself needs no change for that.
-- `npm run attest -- --model-id 1 --verdict endorse --report-file eval.md`, `--verdict flag --text "..."`, `--revoke`, `--list`.
-- Not covered: reputation of auditors, payment for audits, dispute resolution, and verifying that the report text is true.
+**BNB Chain**
 
-## 11. Open risks
+```bash
+npm run bsc-blob      # one blob on BSC Testnet, read back
+npm run newl1         # calldata on BNB New L1 devnet, read back
+```
+
+### 5.4 Open risks
 
 1. Not run against a live devnet (probe script exists for exactly this).
 2. Gloas/ePBS blob-serving behaviour and Beacon API availability on public devnet endpoints (ethpandaops protects its node APIs with auth); you probably need your own supernode.
@@ -174,8 +293,11 @@ The hash proves the file you run is the file that was posted. It cannot show the
 5. Keeper liveness is the single point of permanence; no on-chain incentive is included.
 6. The devnet itself can be reset.
 7. Attestations are only as good as the auditors the reader trusts; the registry does not verify any claim in a report.
+8. Solana: no registry program yet, so the manifest file is the only list of accounts; Edgenet resets about weekly.
+9. BNB Chain: blob retention is not measured, and no whole model has been stored there yet.
+10. Only Solana was tested with post-quantum signatures. Other chains still sign with ECDSA.
 
-## 12. Sources
+# Part 6. Sources
 
 - EIP-8141 Frame Transaction: https://eips.ethereum.org/EIPS/eip-8141
 - hegota-devnet-0 landing and spec: https://hegota-devnet-0.ethpandaops.io/ , https://notes.ethereum.org/@ethpandaops/hegota-devnet-0
@@ -186,3 +308,4 @@ The hash proves the file you run is the file that was posted. It cannot show the
 - BPO2 (target 14 / max 21): https://www.theblock.co/news/business/2026-01-07-ethereum-rolls-out-final-planned-blob-parameters-only-fork-as-final-step-in-fusaka-upgrade-384709
 - Blob retrieval after Fusaka, supernodes, retention: https://ethereum-magicians.org/t/blob-retrieval-guarantee-post-fusaka/25822 , https://ethereum.github.io/consensus-specs/fulu/validator/
 - viem cell-proof support (PR, not in the installed 2.58 release): https://github.com/wevm/viem/pull/4022
+- Solana: SIMD-0759 (version 2 transactions with typed signatures), SIMD-0742 (8,192-byte transaction limit) and the Edgenet announcement of 17 Dec 2026. The loader limits and account layout above were measured by us on Edgenet.

@@ -1,4 +1,4 @@
-// Blobmind browser chat: take a .gguf the person rebuilt from Ethereum, check its sha-256 against the
+// Blobmind browser chat: take a .gguf the person rebuilt from the chain, check its sha-256 against the
 // fingerprint stored on-chain, then run it in this tab with wllama (llama.cpp compiled to WebAssembly).
 // Nothing is uploaded: the file is read from disk by the browser and never leaves the device.
 import { Wllama } from './vendor/wllama/index.js'
@@ -255,7 +255,7 @@ async function choose(file, handle, auto) {
   theFile = file
   match = hit
   res.className = 'okk'
-  res.textContent = '✓ sha256 matches the fingerprint stored on Ethereum for ' + hit.name + ' (checked in ' + secs + ' s)'
+  res.textContent = '✓ sha256 matches the fingerprint stored on-chain for ' + hit.name + ' (checked in ' + secs + ' s)'
   $('gpurow').hidden = !('gpu' in navigator)
   $('start').disabled = false
   $('n2').disabled = false

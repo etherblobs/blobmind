@@ -1,7 +1,7 @@
 {
   "name": "blobmind",
   "version": "0.1.0",
-  "description": "Store an open-weight LLM on Ethereum as EIP-4844 blobs, with an on-chain manifest, keepers and audit attestations.",
+  "description": "Store an open-weight LLM on public blockchains (Ethereum blobs, BNB Chain, Solana), with an on-chain manifest, keepers and audit attestations.",
   "scripts": {
     "compile": "tsx scripts/compile.ts",
     "typecheck": "tsc --noEmit",
