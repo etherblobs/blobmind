@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T11:50:55.006Z",
+  "updatedAt": "2026-12-19T13:02:17.068Z",
   "registry": "0xd34a521163e68e3d55347046c21588775c7d47ea",
   "curation": {
     "featured": [
@@ -38,10 +38,10 @@
       "name": "qwen3.5-35b-a3b",
       "status": 1,
       "blobCount": 83929,
-      "blobsRegistered": 8478,
+      "blobsRegistered": 11214,
       "totalBytes": "10656955008",
       "fileSha256": "0x2a809de317cfd49ac9130b95619ee6ac039a855e467015b3e996eb61af84718b",
-      "manifestRoot": "0x54f79bd8b27137df5c262c3eda50c80e8d1926e3ccd6ad1555a449b6f12d69da",
+      "manifestRoot": "0xb0dbe74670fc862f185835f4a4e79b0c71c8e6510b35fb232f9c8aee088fc609",
       "owner": "0x4897c56D5A3b469e4De4Abe03c08029Bf0b98AAb"
     }
   ]
