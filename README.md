@@ -4,7 +4,7 @@ Store an open-weight language model on Ethereum as EIP-4844 blobs, anchor it wit
 
 - Site: https://blobmind.eth.limo (mirror: https://etherblobs.github.io/blobmind)
 - Model: [Qwen3.5-35B-A3B](https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b) as a GGUF file
-- Status: **prototype.** The contract, codec, blob-transaction encoding and assembler are tested locally. The scripts that talk to a live network are type-checked but have not run against one yet. Start with `npm run probe`.
+- Status: **live on hegota-devnet-0.** Qwen3.5-0.8B (Q4_K_M, 532,517,120 bytes, 4,194 blobs) is uploaded and `Ready` in the registry `0xd34a521163e68e3d55347046c21588775c7d47ea` (model id 2, sha-256 `bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517`). Cost was about 0.0078 ETH at ~231k gas per blob. Full read-back verification is in progress.
 
 ## How it works
 
