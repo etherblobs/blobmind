@@ -1,0 +1,62 @@
+# Blobmind
+
+Store an open-weight language model on Ethereum as EIP-4844 blobs, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.
+
+- Site: https://blobmind.eth.limo (mirror: https://etherblobs.github.io/blobmind)
+- Model: [Qwen3.5-35B-A3B](https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b) as a GGUF file
+- Status: **prototype.** The contract, codec, blob-transaction encoding and assembler are tested locally. The scripts that talk to a live network are type-checked but have not run against one yet. Start with `npm run probe`.
+
+## How it works
+
+1. **Split** the `.gguf` into blobs of 126,976 payload bytes (31 bytes per field element).
+2. **Post** them in EIP-4844 transactions (up to 6 blobs each) to `BlobModelRegistry`. The contract reads each versioned hash with `BLOBHASH`, derives the slot from the block timestamp and keeps a rolling `manifestRoot`.
+3. **Keep** them alive: consensus clients prune blobs after about 18 days, so a keeper re-posts identical bytes before then. Identical bytes give an identical hash, and the contract accepts a refresh only if the hash matches.
+4. **Rebuild** with the Beacon API. Every blob is re-hashed locally and the final SHA-256 must match the one stored on-chain. The beacon node is not trusted.
+5. **Audit**: anyone can publish an endorse or flag tied to the exact weights. Readers choose whom to trust with `fetch --trust`.
+
+Details, capacity math and open risks: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Honest limits
+
+- Blobs expire, so nothing is permanent on a devnet. A devnet can be reset when the next one launches.
+- The chain proves which weights were posted, not that they are free of a backdoor. Audits are opinions.
+- The frame-transaction (EIP-8141, leanSPHINCS) sender is not implemented. The contract authorizes with `msg.sender` only, so it needs no change.
+- KZG commitments are not post-quantum. File integrity rests on per-blob hashes and the final SHA-256.
+
+## Roadmap
+
+Follow Hegotá from devnet to devnet, then testnet and mainnet if the upgrade ships. The mainnet goal is a permanent copy stored as contract code, with blobs as the fast way to go live. See the [roadmap page](https://blobmind.eth.limo/roadmap.html).
+
+## Layout
+
+```
+contracts/BlobModelRegistry.sol   manifest, attestations, prompt queue
+src/lib/    codec, kzg (cell proofs), blobtx (EIP-7594 wrapper), beacon client, assembler, poster, inference
+scripts/    deploy upload fetch keepalive serve attest probe plan
+test/       codec, contract (in-process EVM), pipeline (blob tx + mock beacon node)
+site/       static website (served on ENS and GitHub Pages)
+docs/       architecture
+```
+
+## Quick start
+
+```bash
+npm install            # also compiles the contract into artifacts/
+npm run typecheck && npm test
+npm run plan -- 300e6 1e9   # blobs, blocks and cost for a given file size
+```
+
+Copy `.env.example` to `.env` and set `RPC_URL`, `BEACON_URL`, `PRIVATE_KEY` (use a throwaway key), `REGISTRY`; optional `CHAIN_ID`, `PRIORITY_FEE_WEI`, `LLAMA_URL`, `LLAMA_SERVER_BIN`, `TRUSTED_ATTESTERS`.
+
+```bash
+npm run probe                                   # check chain id, blob support, beacon blobs endpoint
+npm run deploy                                  # deploy the registry
+npm run upload -- --file model.gguf --name qwen # post blobs
+npm run keepalive -- --loop                     # re-post before expiry
+npm run fetch -- --model-id 1 --trust 0xAuditor # rebuild and verify
+npm run attest -- --model-id 1 --verdict endorse --report-file eval.md
+```
+
+## License
+
+MIT

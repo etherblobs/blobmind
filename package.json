@@ -1,0 +1,51 @@
+{
+  "name": "blobmind",
+  "version": "0.1.0",
+  "description": "Store an open-weight LLM on Ethereum as EIP-4844 blobs, with an on-chain manifest, keepers and audit attestations.",
+  "scripts": {
+    "compile": "tsx scripts/compile.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "plan": "tsx scripts/plan.ts",
+    "upload": "tsx scripts/upload.ts",
+    "fetch": "tsx scripts/fetch.ts",
+    "keepalive": "tsx scripts/keepalive.ts",
+    "serve": "tsx scripts/serve.ts",
+    "attest": "tsx scripts/attest.ts",
+    "probe": "tsx scripts/probe.ts",
+    "deploy": "tsx scripts/deploy.ts",
+    "postinstall": "tsx scripts/compile.ts"
+  },
+  "keywords": [
+    "ethereum",
+    "eip-4844",
+    "blobs",
+    "llm",
+    "gguf",
+    "onchain-ai",
+    "post-quantum"
+  ],
+  "author": "etherblobs",
+  "license": "MIT",
+  "dependencies": {
+    "@ethereumjs/block": "^10.2.0",
+    "@ethereumjs/common": "^10.2.0",
+    "@ethereumjs/evm": "^10.2.0",
+    "@ethereumjs/tx": "^10.2.0",
+    "@ethereumjs/util": "^10.2.0",
+    "@ethereumjs/vm": "^10.2.0",
+    "@types/node": "^26.6.12",
+    "kzg-wasm": "^1.0.0",
+    "solc": "^0.8.39",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "viem": "^2.58.14"
+  },
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/etherblobs/blobmind.git"
+  },
+  "homepage": "https://blobmind.eth.limo"
+}
