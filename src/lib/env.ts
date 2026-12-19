@@ -2,6 +2,13 @@ import { createPublicClient, defineChain, http, type Address, type Hex } from 'v
 import { privateKeyToAccount } from 'viem/accounts'
 import { HEGOTA_DEVNET_0 } from './constants.js'
 
+// Load ./.env when present (Node 20.12+). Variables already set in the shell win.
+try {
+  process.loadEnvFile()
+} catch {
+  /* no .env file: rely on the shell environment */
+}
+
 export function need(name: string): string {
   const v = process.env[name]
   if (!v) throw new Error(`missing env ${name}`)
