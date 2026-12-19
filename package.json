@@ -9,6 +9,7 @@
     "plan": "tsx scripts/plan.ts",
     "upload": "tsx scripts/upload.ts",
     "fetch": "tsx scripts/fetch.ts",
+    "verify-contract": "tsx scripts/verify-contract.ts",
     "keepalive": "tsx scripts/keepalive.ts",
     "serve": "tsx scripts/serve.ts",
     "attest": "tsx scripts/attest.ts",
