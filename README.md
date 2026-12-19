@@ -1,3 +1,5 @@
+<p align="center"><img src="site/logo.svg" width="72" alt="Blobmind"></p>
+
 # Blobmind
 
 Store an open-weight language model on Ethereum as EIP-4844 blobs, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.

@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blobmind: AI models stored on Ethereum blobs</title>
 <meta name="description" content="Blobmind stores an open-weight language model as EIP-4844 blobs on Ethereum's Hegota devnet, with an on-chain manifest anyone can verify.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#F6F5F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blobmind">
+<meta property="og:title" content="Blobmind: AI models stored on Ethereum blobs">
+<meta property="og:description" content="Blobmind stores an open-weight language model as EIP-4844 blobs on Ethereum's Hegota devnet, with an on-chain manifest anyone can verify.">
+<meta property="og:url" content="https://etherblobs.github.io/blobmind/">
+<meta property="og:image" content="https://etherblobs.github.io/blobmind/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blobmind: AI models stored on Ethereum blobs">
+<meta name="twitter:description" content="Blobmind stores an open-weight language model as EIP-4844 blobs on Ethereum's Hegota devnet, with an on-chain manifest anyone can verify.">
+<meta name="twitter:image" content="https://etherblobs.github.io/blobmind/og-image.png">
 <link rel="stylesheet" href="fonts.css">
 <style>
 body{margin:0;background:#F6F5F1;font-family:Inter,system-ui,sans-serif;color:#14161C}
@@ -23,12 +42,7 @@ html{scroll-behavior:smooth}
 <!-- NAV -->
 <div style="width:100%;max-width:1120px;margin:0 auto;padding:24px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
   <a href="index.html" style="display:flex;align-items:center;gap:10px">
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:23px">
-      <div style="height:10px;border-radius:3px;background:#5B4BFF"></div>
-      <div style="height:10px;border-radius:3px;background:#B7AFFF"></div>
-      <div style="height:10px;border-radius:3px;background:#B7AFFF"></div>
-      <div style="height:10px;border-radius:3px;background:#5B4BFF"></div>
-    </div>
+    <img src="logo.svg" width="30" height="30" alt="" style="display:block">
     <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Blobmind</span>
   </a>
   <div style="display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:15px">
@@ -50,7 +64,7 @@ html{scroll-behavior:smooth}
     Live on hegota-devnet-0: first model uploaded
   </div>
   <h1 style="margin:0;max-width:920px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-0.035em">The first AI model stored on Ethereum's post-quantum devnet.</h1>
-  <p style="margin:0;max-width:700px;font-size:20px;line-height:1.55;color:#4A4E5A">Blobmind stores <a href="https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b" target="_blank" rel="noopener noreferrer" style="color:#3B2FC9;text-decoration:underline;text-underline-offset:3px">Qwen3.5-35B-A3B</a>, an open-weight language model, as a GGUF file. It splits the file into EIP-4844 blobs, records a tamper-proof manifest in a smart contract, and lets anyone rebuild the exact file straight from the consensus layer. The model needs no IPFS, no Arweave and no server.</p>
+  <p style="margin:0;max-width:700px;font-size:20px;line-height:1.55;color:#4A4E5A">Blobmind stores open-weight language models, starting with <a href="https://unsloth.ai/docs/models/qwen3.5" target="_blank" rel="noopener noreferrer" style="color:#3B2FC9;text-decoration:underline;text-underline-offset:3px">Qwen3.5</a> (the small 0.8B model is live now, the large 35B is next), as GGUF files. It splits the file into EIP-4844 blobs, records a tamper-proof manifest in a smart contract, and lets anyone rebuild the exact file straight from the consensus layer. The model needs no IPFS, no Arweave and no server.</p>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
     <a class="btn" href="guide.html" style="background:#14161C;color:#FFFFFF;padding:16px 26px;border-radius:999px;font-weight:600;font-size:16px">Try the model</a>
     <a class="btn" href="contribute.html#keeper" style="background:transparent;color:#14161C;padding:15px 25px;border-radius:999px;font-weight:600;font-size:16px;border:1.5px solid #14161C">Help keep it alive</a>
