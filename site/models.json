@@ -1,9 +1,48 @@
 {
-  "updatedAt": "2026-12-19T11:00:00.000Z",
+  "updatedAt": "2026-12-19T11:20:15.838Z",
   "registry": "0xd34a521163e68e3d55347046c21588775c7d47ea",
-  "curation": { "featured": [2, 3], "hidden": [1] },
+  "curation": {
+    "featured": [
+      2,
+      3
+    ],
+    "hidden": [
+      1
+    ]
+  },
   "models": [
-    { "id": 2, "name": "qwen3.5-0.8b", "status": 2, "blobCount": 4194, "blobsRegistered": 4194, "totalBytes": "532517120", "fileSha256": "0xbd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517", "manifestRoot": "0x1ca41feb23b6c6c6f6355aceb5b35257b55fa410204bd8b961a1ce48f63f1bda", "owner": "0x61A6A33e0E34D8226E9E82b9a62DFCf475aF130e" },
-    { "id": 3, "name": "qwen3.5-35b-a3b", "status": 1, "blobCount": 83929, "blobsRegistered": 3888, "totalBytes": "10656955008", "fileSha256": "0x0000000000000000000000000000000000000000000000000000000000000000", "manifestRoot": "0x0000000000000000000000000000000000000000000000000000000000000000", "owner": "0x4897c56D5A3b469e4De4Abe03c08029Bf0b98AAb" }
+    {
+      "id": 1,
+      "name": "smoke-test",
+      "status": 2,
+      "blobCount": 24,
+      "blobsRegistered": 24,
+      "totalBytes": "3000000",
+      "fileSha256": "0x72baa9e9886b34e9394875f126d9d423fe97da29492758aa8b6212a36102f928",
+      "manifestRoot": "0xa6dc59bba0bd99194b4590f96fd57df9fc847a86e648fe06cd4c67791b815a2f",
+      "owner": "0x61A6A33e0E34D8226E9E82b9a62DFCf475aF130e"
+    },
+    {
+      "id": 2,
+      "name": "qwen3.5-0.8b",
+      "status": 2,
+      "blobCount": 4194,
+      "blobsRegistered": 4194,
+      "totalBytes": "532517120",
+      "fileSha256": "0xbd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+      "manifestRoot": "0x1ca41feb23b6c6c6f6355aceb5b35257b55fa410204bd8b961a1ce48f63f1bda",
+      "owner": "0x61A6A33e0E34D8226E9E82b9a62DFCf475aF130e"
+    },
+    {
+      "id": 3,
+      "name": "qwen3.5-35b-a3b",
+      "status": 1,
+      "blobCount": 83929,
+      "blobsRegistered": 7536,
+      "totalBytes": "10656955008",
+      "fileSha256": "0x2a809de317cfd49ac9130b95619ee6ac039a855e467015b3e996eb61af84718b",
+      "manifestRoot": "0x103c675d69c3a5626c44d62f112378d3a3b2a4ede64c57d3ecf0fe2f699c1c96",
+      "owner": "0x4897c56D5A3b469e4De4Abe03c08029Bf0b98AAb"
+    }
   ]
 }
