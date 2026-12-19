@@ -8,7 +8,7 @@ export interface PosterConfig {
   account: LocalAccount
   registry: Address
   chainId: number
-  /** Gas headroom. Append costs ~2 fresh SSTOREs + log per blob, about 60k; refresh is cheaper. */
+  /** Gas headroom. Measured on hegota-devnet-0: ~231k gas per appended blob. Limit is set well above that; unused gas is refunded. */
   gasPerBlob?: bigint
   baseGas?: bigint
   priorityFee?: bigint
@@ -20,6 +20,7 @@ export interface Posted {
   slot: number
   indices: number[]
   gasUsed: bigint
+  effectiveGasPrice: bigint
 }
 
 /** Sends `postBlobs` as an EIP-4844 transaction (EIP-7594 wrapper) addressed to the registry. */
@@ -46,7 +47,7 @@ export class BlobPoster {
     const f = fees ?? (await this.fees())
     const data = encodeFunctionData({ abi: registryAbi(), functionName: 'postBlobs', args: [modelId, startIndex, BigInt(blobs.length)] })
     const baseGas = this.cfg.baseGas ?? BigInt(process.env.BASE_GAS ?? 120_000)
-    const perBlob = this.cfg.gasPerBlob ?? BigInt(process.env.GAS_PER_BLOB ?? 110_000)
+    const perBlob = this.cfg.gasPerBlob ?? BigInt(process.env.GAS_PER_BLOB ?? 400_000)
     const gas = baseGas + perBlob * BigInt(blobs.length)
     const { raw } = await buildBlobTx(this.cfg.account, {
       chainId: this.cfg.chainId,
@@ -70,6 +71,6 @@ export class BlobPoster {
     }
     const logs = parseEventLogs({ abi: registryAbi(), logs: rc.logs, eventName: 'BlobPosted' }) as any[]
     if (!logs.length) throw new Error(`no BlobPosted events in ${txHash}`)
-    return { txHash, blockNumber: rc.blockNumber, slot: Number(logs[0].args.slot), indices: logs.map((l) => Number(l.args.index)), gasUsed: rc.gasUsed }
+    return { txHash, blockNumber: rc.blockNumber, slot: Number(logs[0].args.slot), indices: logs.map((l) => Number(l.args.index)), gasUsed: rc.gasUsed, effectiveGasPrice: rc.effectiveGasPrice }
   }
 }

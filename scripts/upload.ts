@@ -63,6 +63,7 @@ const prepareGroup = async (start: number): Promise<Group> => {
 }
 
 const t0 = Date.now()
+let totalWei = 0n
 let nonce = await poster.pendingNonce()
 let ready: Promise<Group> | undefined = next < blobCount ? prepareGroup(next) : undefined
 while (next < blobCount) {
@@ -80,13 +81,16 @@ while (next < blobCount) {
   for (const g of batch) hashes.push(await poster.send(modelId, g.start, g.blobs, nonce++, fees))
   // consecutive nonces => the chain includes them in order, which postBlobs relies on (append-only indices)
   let gasLine = ''
+  let spentWei = 0n
   for (const h of hashes) {
     const p = await poster.confirm(h)
     next = Math.max(next, p.indices[p.indices.length - 1] + 1)
-    gasLine = ` gas/blob ~${p.gasUsed / BigInt(p.indices.length)}`
+    spentWei += p.gasUsed * p.effectiveGasPrice
+    gasLine = ` gas/blob ~${p.gasUsed / BigInt(p.indices.length)} gwei=${Number(p.effectiveGasPrice) / 1e9}`
   }
   const rate = (next / ((Date.now() - t0) / 1000)).toFixed(2)
-  console.log(`blobs ${next}/${blobCount} (${((100 * next) / blobCount).toFixed(1)}%) ${rate} blobs/s${gasLine}`)
+  totalWei += spentWei
+  console.log(`blobs ${next}/${blobCount} (${((100 * next) / blobCount).toFixed(1)}%) ${rate} blobs/s${gasLine} spent=${(Number(totalWei) / 1e18).toFixed(6)} ETH`)
 }
 await fh.close()
 const done = await readModel(pub as any, registry, modelId)
