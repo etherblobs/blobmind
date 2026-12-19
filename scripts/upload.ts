@@ -9,7 +9,7 @@ import { blobCountFor } from '../src/lib/codec.js'
 import { account, args, chainId, publicClient, registryAddress } from '../src/lib/env.js'
 import { openRead, readPayload, sha256File } from '../src/lib/fileio.js'
 import { encodeBlob } from '../src/lib/codec.js'
-import { prepareBlob, getKzg } from '../src/lib/kzg.js'
+import { KzgPool } from '../src/lib/kzgpool.js'
 import { BlobPoster } from '../src/lib/poster.js'
 import { readModel, registryAbi } from '../src/lib/registry.js'
 import { MAX_BLOBS_PER_TX } from '../src/lib/constants.js'
@@ -29,7 +29,8 @@ const poster = new BlobPoster({ pub: pub as any, account: acct, registry, chainI
 const size = (await stat(file)).size
 const blobCount = blobCountFor(size)
 console.log(`${file}: ${size} bytes -> ${blobCount} blobs, ${Math.ceil(blobCount / MAX_BLOBS_PER_TX)} transactions`)
-await getKzg() // load trusted setup up front
+const pool = new KzgPool() // KZG proofs are the CPU bottleneck: spread them over several cores
+console.log(`kzg workers: ${pool.size}`)
 
 let modelId: bigint
 if (a['model-id']) {
@@ -54,27 +55,39 @@ let next = m.blobsRegistered
 console.log(`resuming at blob ${next}/${blobCount}`)
 
 const fh = await openRead(file)
-type Group = { start: number; blobs: Awaited<ReturnType<typeof prepareBlob>>[] }
+type Group = { start: number; blobs: Awaited<ReturnType<typeof pool.prepare>>[] }
 const prepareGroup = async (start: number): Promise<Group> => {
   const end = Math.min(start + MAX_BLOBS_PER_TX, blobCount)
-  const blobs = []
-  for (let i = start; i < end; i++) blobs.push(await prepareBlob(encodeBlob(await readPayload(fh, i, size))))
+  const idx = Array.from({ length: end - start }, (_, k) => start + k)
+  const blobs = await Promise.all(idx.map(async (i) => pool.prepare(encodeBlob(await readPayload(fh, i, size)))))
   return { start, blobs }
 }
 
 const t0 = Date.now()
 let totalWei = 0n
 let nonce = await poster.pendingNonce()
-let ready: Promise<Group> | undefined = next < blobCount ? prepareGroup(next) : undefined
+// Keep several groups in preparation so the workers never wait for the chain.
+const LOOKAHEAD = Number(process.env.LOOKAHEAD_GROUPS ?? 6)
+const queue: Promise<Group>[] = []
+let enqueueAt = next
+const fill = () => {
+  while (queue.length < LOOKAHEAD && enqueueAt < blobCount) {
+    const g = prepareGroup(enqueueAt)
+    g.catch(() => {}) // surfaced when awaited below
+    queue.push(g)
+    enqueueAt += MAX_BLOBS_PER_TX
+  }
+}
+fill()
 while (next < blobCount) {
   // 1. take the already prepared groups for this block
   const batch: Group[] = []
   let cursor = next
   for (let k = 0; k < txPerBatch && cursor < blobCount; k++) {
-    const g = await ready!
+    const g = await queue.shift()!
     batch.push(g)
     cursor = g.start + g.blobs.length
-    ready = cursor < blobCount ? prepareGroup(cursor) : undefined // 2. CPU work for the next group overlaps with network I/O
+    fill() // 2. CPU work for later groups overlaps with network I/O
   }
   const fees = await poster.fees()
   const hashes: Hex[] = []
@@ -93,5 +106,6 @@ while (next < blobCount) {
   console.log(`blobs ${next}/${blobCount} (${((100 * next) / blobCount).toFixed(1)}%) ${rate} blobs/s${gasLine} spent=${(Number(totalWei) / 1e18).toFixed(6)} ETH`)
 }
 await fh.close()
+await pool.close()
 const done = await readModel(pub as any, registry, modelId)
 console.log(`done. status=${done.status === 2 ? 'Ready' : 'Uploading'} manifestRoot=${done.manifestRoot}`)
