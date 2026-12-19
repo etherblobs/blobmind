@@ -9,7 +9,7 @@ const beacon = new BeaconClient(need('BEACON_URL'))
 const [genesis, sps] = [await beacon.genesisTime(), await beacon.secondsPerSlot()]
 console.log(`genesis_time=${genesis} secondsPerSlot=${sps}`)
 
-const wallet = createWalletClient({ account: account(), chain: chain(), transport: http(need('RPC_URL')) })
+const wallet = createWalletClient({ account: account(), chain: chain(), transport: http(need('RPC_URL'), { timeout: 120_000, retryCount: 5, retryDelay: 1500 }) })
 const art = registryArtifact()
 const hash = await wallet.deployContract({ abi: art.abi, bytecode: art.bytecode, args: [BigInt(genesis), sps] })
 const rc = await publicClient().waitForTransactionReceipt({ hash })

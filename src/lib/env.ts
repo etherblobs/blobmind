@@ -25,7 +25,7 @@ export const chain = () =>
     rpcUrls: { default: { http: [need('RPC_URL')] } },
   })
 
-export const publicClient = () => createPublicClient({ chain: chain(), transport: http(need('RPC_URL')) })
+export const publicClient = () => createPublicClient({ chain: chain(), transport: http(need('RPC_URL'), { timeout: 120_000, retryCount: 5, retryDelay: 1500 }) })
 export const account = () => privateKeyToAccount(need('PRIVATE_KEY') as Hex)
 export const registryAddress = () => need('REGISTRY') as Address
 

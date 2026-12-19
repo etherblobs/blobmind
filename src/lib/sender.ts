@@ -21,7 +21,7 @@ export interface CallSender {
 }
 
 export class EcdsaSender implements CallSender {
-  private readonly wallet = createWalletClient({ account: envAccount(), chain: chain(), transport: http(need('RPC_URL')) })
+  private readonly wallet = createWalletClient({ account: envAccount(), chain: chain(), transport: http(need('RPC_URL'), { timeout: 120_000, retryCount: 5, retryDelay: 1500 }) })
   get address() {
     return this.wallet.account.address
   }
