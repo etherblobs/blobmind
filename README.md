@@ -31,9 +31,11 @@
 |---|---|---|
 | Hegotá devnet-0 | Live: Qwen3.5-0.8B, model #2, `Ready` | [Registry contract `0xd34a…47ea`](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) · [Model uploader](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0x61A6A33e0E34D8226E9E82b9a62DFCf475aF130e) |
 | BNB New L1 devnet | Tested: up to about 126 KB per transaction as calldata | [Test wallet `0x1407…6Ef2` on newL1Trace](https://3c88a668d99f13eb2b89.com/address/0x1407229355dC0BC1852d2CDD9f39154537716Ef2) (by NodeReal, linked from the [BNB Chain docs](https://docs.bnbchain.org/newl1/get-started/network-info/)) |
-| Solana Edgenet | Whole model uploading; 1 MB test verified | [Test wallet `9eLP…D7ap`](https://explorer.solana.com/address/9eLP5RC4Pe1ZLT1oX5yKC3RbBxfBarch2ezCMomrD7ap?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com) on Solana Explorer, custom cluster `https://edgenet.solana.com` |
+| Solana Edgenet | Live: whole Qwen3.5-0.8B in 533 accounts, rebuilt from the chain, fingerprint matched | [Test wallet `9eLP…D7ap`](https://explorer.solana.com/address/9eLP5RC4Pe1ZLT1oX5yKC3RbBxfBarch2ezCMomrD7ap?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com) on Solana Explorer, custom cluster `https://edgenet.solana.com` |
 
 The website also shows the model as dots on the home page (one per blob on Hegotá, one per account on Solana), each linking to its explorer page. The lists behind them are `site/manifests/hegota-*.json` and `site/manifests/solana-*.json`; a chain's tab appears once its list is published. The full Solana list is on `solana-accounts.html`.
+
+The guide page (`guide.html`) has a chain picker under the "On your computer / In your browser" tabs. Ethereum and Solana each get their own download steps; BNB New L1 has no download guide (the whole model is not there), so it shows the storage test and the explorer link instead.
 
 ## How it works
 

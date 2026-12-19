@@ -32,7 +32,7 @@
     var N = m.accounts.length, ok = {}; view.forEach(function (a) { ok[a.i] = 1; });
     var box = el('div', 'ac-dots'); list.appendChild(box);
     BlobDots.shape(N, function (sh) {
-      var W = list.clientWidth, Dw = Math.floor(Math.min(W, Math.max(300, (window.innerHeight - 210) / sh.ar))), size = Math.max(6, Math.round(sh.spacing * Dw * 0.84));
+      var cs = getComputedStyle(list), W = list.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), Dw = Math.floor(Math.min(W, Math.max(300, (window.innerHeight - 210) / sh.ar))), size = Math.max(6, Math.round(sh.spacing * Dw * 0.84));
       box.style.width = Dw + 'px'; box.style.height = Math.round(Dw * sh.ar) + 'px';
       sh.pts.forEach(function (q, k) {
         var a = m.accounts[k], d = link('ac-dot' + (ok[a.i] ? '' : ' off') + (search && ok[a.i] ? ' hit' : ''), '', ex(a.address), true);

@@ -25,7 +25,7 @@ What differs per chain is **where the bytes live and how long they stay**:
 | How long they stay | about 18.2 days, then pruned (keeper re-posts) | as long as the chain keeps history | as long as the account exists and its rent stays locked |
 | Integrity anchor | `BlobModelRegistry` contract with rolling `manifestRoot` | hash printed by the test script | `manifest.json` written by the uploader (no registry program yet) |
 | Post-quantum signing tested | no (needs EIP-8141) | no | yes, every transaction ML-DSA-44 |
-| What we proved | whole 0.8B model, rebuilt and hash-matched | calldata stored and read back | 1 MiB stored, read back, hash-matched; whole 0.8B upload in progress |
+| What we proved | whole 0.8B model, rebuilt and hash-matched | calldata stored and read back | 1 MiB stored, read back, hash-matched; whole 0.8B stored in 533 accounts, rebuilt and hash-matched |
 | Test network lifetime | replaced by the next devnet | devnet | reset about a week after 17 Dec 2026 |
 
 Two consequences drive the design:
