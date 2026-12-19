@@ -45,6 +45,13 @@
     else { var f = el('div'); f.style.cssText = 'font-size:14px;color:#565A66'; f.textContent = 'File fingerprint (sha-256): ' + m.fileSha256.slice(0, 8) + '…' + m.fileSha256.slice(-4); c.appendChild(f);
       c.appendChild(el('code', '', 'npm run fetch -- --model-id ' + m.id + ' --out ' + m.name.replace(/[^a-zA-Z0-9._-]/g, '-') + '.gguf'));
       var a = el('a', '', 'Step-by-step guide →'); a.href = 'guide.html'; a.style.cssText = 'color:#3B2FC9;font-weight:600;font-size:15px'; c.appendChild(a); }
+    var ex = 'https://dora.hegota-devnet-0.ethpandaops.io/search?q=';
+    var pr = el('div'); pr.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center';
+    var pa = el('a', '', 'Proof on Hegotá ↗'); pa.href = ex + m.owner; pa.target = '_blank'; pa.rel = 'noopener noreferrer';
+    pa.title = 'Opens the Hegotá devnet explorer on the address that posted this model, where its blob transactions are listed.';
+    pa.style.cssText = 'border:2px solid #1E1650;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#1E1650;background:#fff;box-shadow:2px 2px 0 #1E1650';
+    var ra = el('a', '', 'Registry contract ↗'); ra.href = ex + (REG); ra.target = '_blank'; ra.rel = 'noopener noreferrer'; ra.style.cssText = 'color:#3B2FC9;font-weight:600;font-size:14px';
+    pr.appendChild(pa); pr.appendChild(ra); c.appendChild(pr);
     var by = el('div', '', 'Model #' + m.id + ' · uploaded by ' + short(m.owner)); by.style.cssText = 'font-size:13px;color:#565A66;border-top:1px solid #E4E2DA;padding-top:10px'; c.appendChild(by);
     return c;
   }

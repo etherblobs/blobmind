@@ -160,16 +160,62 @@ const copyBtns = () =>
   })
 copyBtns()
 
+// ---------- remember the last verified file (so a refresh does not start over) ----------
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('blobmind', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error) })
+async function kvGet(k) { try { const db = await idb(); return await new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error) }) } catch (e) { return undefined } }
+async function kvSet(k, v) { try { const db = await idb(); await new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error) }) } catch (e) {} }
+async function kvDel(k) { try { const db = await idb(); await new Promise((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = res; t.onerror = res }) } catch (e) {} }
+let lastHandle = null
+
 const drop = $('drop')
-drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click() } })
+const PICK = { types: [{ description: 'GGUF model', accept: { 'application/octet-stream': ['.gguf'] } }], excludeAcceptAllOption: false }
+async function pick() {
+  if (!('showOpenFilePicker' in window)) return $('file').click()
+  try {
+    const [h] = await window.showOpenFilePicker(PICK)
+    choose(await h.getFile(), h)
+  } catch (e) { /* the person closed the dialog */ }
+}
+drop.addEventListener('click', (e) => { if ('showOpenFilePicker' in window) { e.preventDefault(); pick() } })
+drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick() } })
 ;['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over') }))
 ;['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over') }))
-drop.addEventListener('drop', (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) choose(f) })
+drop.addEventListener('drop', async (e) => {
+  const f = e.dataTransfer && e.dataTransfer.files[0]
+  if (!f) return
+  const item = e.dataTransfer.items && e.dataTransfer.items[0]
+  const hp = item && item.getAsFileSystemHandle ? item.getAsFileSystemHandle().catch(() => null) : null
+  const h = hp ? await hp : null
+  choose(f, h && h.kind === 'file' ? h : null)
+})
 $('file').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) choose(f) })
+
+async function restoreLast() {
+  const last = await kvGet('last')
+  if (!last) return
+  $('againt').textContent = 'Last time: ' + last.name + ' (' + (last.size / 1048576).toFixed(0) + ' MB), verified for ' + last.model + '.'
+  lastHandle = last.handle || null
+  $('againb').hidden = !lastHandle
+  if (!lastHandle) $('againt').textContent += ' Choose it again below.'
+  $('again').hidden = false
+  go(2)
+}
+$('againb').addEventListener('click', async () => {
+  try {
+    let perm = await lastHandle.queryPermission({ mode: 'read' })
+    if (perm !== 'granted') perm = await lastHandle.requestPermission({ mode: 'read' })
+    if (perm !== 'granted') return
+    choose(await lastHandle.getFile(), lastHandle, true)
+  } catch (e) {
+    $('againt').textContent = 'That file is no longer where it was. Choose it again below.'
+    $('againb').hidden = true
+  }
+})
+$('forget').addEventListener('click', async (e) => { e.preventDefault(); await kvDel('last'); lastHandle = null; $('again').hidden = true })
 
 const fmtGB = (n) => (n >= 1024 ** 3 ? (n / 1024 ** 3).toFixed(2) + ' GB' : (n / 1024 ** 2).toFixed(0) + ' MB')
 
-async function choose(file) {
+async function choose(file, handle, auto) {
   theFile = null
   match = null
   $('n2').disabled = true
@@ -214,6 +260,9 @@ async function choose(file) {
   $('start').disabled = false
   $('n2').disabled = false
   fillProof(got, hit)
+  $('again').hidden = true
+  kvSet('last', { handle: handle || undefined, name: file.name, size: file.size, sha: got, model: hit.name, at: Date.now() })
+  if (auto) go(3)
 }
 
 function fail(msg) {
@@ -374,3 +423,5 @@ $('f').addEventListener('submit', async (e) => {
   $('stop').hidden = true
   if (window.innerWidth > 640) $('in').focus({ preventScroll: true })
 })
+
+restoreLast()

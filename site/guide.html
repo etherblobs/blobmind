@@ -116,6 +116,9 @@ a.ext{color:#3B2FC9;font-weight:600}
 #wz .wzf{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding-top:6px}
 #wz .tip{margin:0;font:13px/1.45 Inter,sans-serif;color:#6B5A1E;background:#FFF4D6;border:1.5px solid #E8D79A;border-radius:10px;padding:7px 11px}
 #wz .wp>*{flex-shrink:0}
+#wz .again{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#F4F1FF;border:2px solid #1E1650;border-radius:12px;padding:8px 12px;font:14px/1.4 Inter,sans-serif;color:#1E1650}
+#wz .again .pill.s{padding:5px 14px;font-size:14px;box-shadow:2px 2px 0 #1E1650}
+#wz #c2.picked .again{display:none}
 #wz .drop{padding:14px 12px}
 #wz #c2.picked .drop{padding:8px 12px;flex-direction:row;justify-content:center;gap:10px}
 #wz #c2.picked .drop .bm,#wz #c2.picked .drop .sm{display:none}
@@ -160,7 +163,7 @@ body.webon .desk{display:none !important}
 <div style="width:100%;background:#F6F5F1;display:flex;flex-direction:column">
 
 <!-- NAV -->
-<div class="nv"><a class="brand" href="index.html"><img src="logo.svg" width="32" height="32" alt="" style="display:block">Blobmind</a><div class="links"><a href="index.html">Home</a><a href="guide.html" aria-current="page">Try it</a><a href="models.html">Models</a><a href="how.html">How it works</a><a href="why.html">Why Hegotá</a><a href="audits.html">Audits</a><a href="limits.html">Limits</a><a href="roadmap.html">Roadmap</a><a class="cta" href="contribute.html">Contribute</a></div></div>
+<div class="nv"><a class="brand" href="index.html"><img src="logo.svg" width="32" height="32" alt="" style="display:block">Blobmind</a><div class="links"><a href="index.html">Home</a><a href="guide.html" aria-current="page">Try it</a><a href="models.html">Models</a><a href="how.html">How it works</a><a href="why.html">Why Hegotá</a><a href="roadmap.html">Roadmap</a><a class="cta" href="contribute.html">Contribute</a></div></div>
 
 <!-- TRY IT -->
 <div style="position:relative;width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 88px;box-sizing:border-box;display:flex;flex-direction:column;gap:36px">
@@ -203,6 +206,7 @@ body.webon .desk{display:none !important}
 
 <section class="wp card" id="c2" hidden>
   <div class="wph"><span class="n">2</span><h2>Check the fingerprint</h2></div>
+  <div class="again" id="again" hidden><span id="againt"></span><button class="pill s" id="againb" type="button">Use it again</button><a href="#" id="forget" class="ext">Forget</a></div>
   <label class="drop" id="drop" for="file" tabindex="0">
     <span class="bm" data-kind="happy" data-s="2" aria-hidden="true"></span>
     <b>Drop your .gguf file here</b>
@@ -295,6 +299,6 @@ window.addEventListener('hashchange',function(){if(location.hash==='#browser')sh
 </script>
 <script src="pxbar.js"></script>
 <script src="mascot.js"></script>
-<script type="module" src="chat.js?v=20261219c"></script>
+<script type="module" src="chat.js?v=20261219d"></script>
 </body>
 </html>
