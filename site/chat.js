@@ -95,6 +95,41 @@ const short = (h) => (h ? h.slice(0, 6) + '…' + h.slice(-4) : '')
 // ---------- step 1: choose the file ----------
 let theFile = null
 let match = null
+let loaded = false
+let cur = 1
+
+// ---------- wizard: one step per screen ----------
+const panels = { 1: 'c1', 2: 'c2', 3: 'c3', 4: 'chat' }
+function go(n) {
+  cur = n
+  for (const k in panels) $(panels[k]).hidden = Number(k) !== n
+  document.querySelectorAll('#wzc li').forEach((li) => {
+    const i = Number(li.dataset.s)
+    li.className = i === n ? 'on' : i < n ? 'ok' : ''
+  })
+  if (n === 3) $('start').textContent = loaded ? 'Open the chat' : 'Start the model'
+  if (n === 4) $('in').focus()
+}
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))))
+document.querySelectorAll('#wzc li').forEach((li) => li.addEventListener('click', () => { if (Number(li.dataset.s) < cur) go(Number(li.dataset.s)) }))
+function fit() {
+  const wz = $('wz')
+  if (!wz || wz.offsetParent === null) return
+  const top = wz.getBoundingClientRect().top + window.scrollY
+  wz.style.height = Math.max(500, window.innerHeight - top - 16) + 'px'
+}
+window.addEventListener('resize', fit)
+window.addEventListener('wz-fit', () => { fit(); window.scrollTo(0, 0); fit() })
+go(1)
+fit()
+async function resetEngine() {
+  if (!loaded) return
+  try { await wllama.exit() } catch (e) {}
+  loaded = false
+  history = []
+  $('log').textContent = ''
+  $('eng').textContent = ''
+}
 const copyBtns = () =>
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.cp')
@@ -119,10 +154,9 @@ const fmtGB = (n) => (n >= 1024 ** 3 ? (n / 1024 ** 3).toFixed(2) + ' GB' : (n /
 async function choose(file) {
   theFile = null
   match = null
-  $('c3').hidden = true
-  $('chat').hidden = true
-  $('c2').hidden = false
-  $('c2').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  $('n2').disabled = true
+  $('c2').classList.add('picked')
+  await resetEngine()
   $('b2').style.width = '0%'
   $('fname').textContent = file.name + ' · ' + fmtGB(file.size)
   const res = $('vres')
@@ -158,10 +192,9 @@ async function choose(file) {
   match = hit
   res.className = 'okk'
   res.textContent = '✓ sha256 matches the fingerprint stored on Ethereum for ' + hit.name + ' (checked in ' + secs + ' s)'
-  $('c3').hidden = false
   $('gpurow').hidden = !('gpu' in navigator)
   $('start').disabled = false
-  $('start').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  $('n2').disabled = false
   fillProof(got, hit)
 }
 
@@ -191,6 +224,7 @@ let onGpu = false
 
 $('start').addEventListener('click', async () => {
   if (!theFile) return
+  if (loaded) return go(4)
   $('start').disabled = true
   const eng = $('eng')
   eng.className = 'sm'
@@ -205,18 +239,26 @@ $('start').addEventListener('click', async () => {
     $('start').disabled = false
     return
   }
+  loaded = true
   eng.textContent = 'Ready.'
-  $('c1').querySelector('.drop').style.display = ''
-  $('chat').hidden = false
-  $('chat').scrollIntoView({ behavior: 'smooth', block: 'start' })
-  $('in').focus()
+  $('start').disabled = false
+  go(4)
 })
 
-$('pt').addEventListener('click', () => {
-  const o = $('proof').hidden
-  $('proof').hidden = !o
-  $('pt').textContent = o ? 'Hide the proof' : 'See the proof'
-})
+function overlay(which) {
+  const o = $(which).hidden
+  $('proof').hidden = true
+  $('know').hidden = true
+  $('pt').textContent = 'See the proof'
+  $('kt').textContent = 'Good to know'
+  if (o) {
+    $(which).hidden = false
+    if (which === 'proof') $('pt').textContent = 'Hide the proof'
+    else $('kt').textContent = 'Hide'
+  }
+}
+$('pt').addEventListener('click', () => overlay('proof'))
+$('kt').addEventListener('click', () => overlay('know'))
 
 // ---------- chat ----------
 const THINK = /<think>[\s\S]*?<\/think>\s*/g
@@ -240,23 +282,24 @@ $('f').addEventListener('submit', async (e) => {
   $('in').value = ''
   $('send').hidden = true
   $('stop').hidden = false
-  const add = (c, x) => { const d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = x; $('log').appendChild(d); d.scrollIntoView({ block: 'nearest' }); return d }
+  const add = (c, x) => { const d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = x; $('log').appendChild(d); $('log').scrollTop = $('log').scrollHeight; return d }
   add('me', t)
   history.push({ role: 'user', content: t })
+  if (history.length > 5) history = history.slice(-5)
   const a = add('ai', '')
   let raw = ''
   let n = 0
   const t0 = performance.now()
   ctl = new AbortController()
   try {
-    const stream = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 512, temperature: 0.7, abortSignal: ctl.signal })
+    const stream = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 320, temperature: 0.7, abortSignal: ctl.signal })
     for await (const ch of stream) {
       const d = ch.choices && ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content
       if (d) {
         raw += d
         n++
         show(a, raw)
-        a.scrollIntoView({ block: 'nearest' })
+        $('log').scrollTop = $('log').scrollHeight
         $('stat').textContent = (n / ((performance.now() - t0) / 1000)).toFixed(1) + ' tokens per second on this device'
       }
     }
@@ -265,30 +308,32 @@ $('f').addEventListener('submit', async (e) => {
       a.textContent = raw.replace(THINK, '') + '\n[error: ' + (err && err.message ? err.message : err) + ']'
     }
   }
-  const final = raw.replace(THINK, '').trim()
   if (!raw && !(ctl && ctl.signal.aborted)) {
-    // The engine produced nothing at all. On the graphics chip this is the usual cause, so retry on the processor.
-    history.pop()
-    if (onGpu) {
-      a.textContent = 'The graphics chip returned nothing, so switching to the processor. One moment…'
-      try {
-        await wllama.exit()
-        $('gpu').checked = false
-        await wllama.loadModel([theFile], { n_ctx: 2048, n_gpu_layers: 0 })
-        onGpu = false
-        a.textContent = 'Switched to the processor. Please ask again.'
-      } catch (err) {
-        a.textContent = 'Could not restart the engine (' + (err && err.message ? err.message : err) + '). Reload the page and start without the graphics chip.'
+    // The engine produced nothing. Restart it (on the processor) and ask once more with just this question.
+    a.textContent = 'The engine got stuck, so it is restarting. One moment…'
+    try {
+      await wllama.exit()
+      $('gpu').checked = false
+      onGpu = false
+      await wllama.loadModel([theFile], { n_ctx: 2048, n_gpu_layers: 0 })
+      history = [{ role: 'user', content: t }]
+      raw = ''
+      n = 0
+      const t1 = performance.now()
+      ctl = new AbortController()
+      const stream2 = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 320, temperature: 0.7, abortSignal: ctl.signal })
+      for await (const ch of stream2) {
+        const d = ch.choices && ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content
+        if (d) { raw += d; n++; show(a, raw); $('log').scrollTop = $('log').scrollHeight; $('stat').textContent = (n / ((performance.now() - t1) / 1000)).toFixed(1) + ' tokens per second on this device' }
       }
-    } else {
-      a.textContent = 'The model returned no text. Try asking again, or use the command line version.'
+    } catch (err) {
+      a.textContent = 'Could not restart the engine (' + (err && err.message ? err.message : err) + '). Reload the page and start again.'
     }
-    busy = false; ctl = null
-    $('send').hidden = false; $('stop').hidden = true; $('in').focus()
-    return
+    if (!raw && !a.textContent.startsWith('Could not')) a.textContent = 'The model returned no text. Reload the page and try again, or use the command line version.'
   }
+  const final = raw.replace(THINK, '').trim()
   if (!final && !a.textContent) a.textContent = '(no answer)'
-  history.push({ role: 'assistant', content: final })
+  history.push({ role: 'assistant', content: final.slice(0, 700) })
   busy = false
   ctl = null
   $('send').hidden = false

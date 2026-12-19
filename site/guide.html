@@ -98,6 +98,38 @@ a.ext{color:#3B2FC9;font-weight:600}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes ln{0%{width:0}55%,100%{width:var(--w)}}
 @media (prefers-reduced-motion: reduce){.desk *{animation:none !important}.desk .scr i{width:var(--w)}}
+
+#wz{display:flex;flex-direction:column;gap:12px;height:640px;min-height:500px}
+#wz .wzh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+#wz h1{margin:0;font-size:clamp(26px,3.4vw,34px)}
+.wzc{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.wzc li{display:flex;align-items:center;gap:6px;border:2px solid #1E1650;border-radius:999px;padding:3px 12px 3px 4px;font:600 13px Inter,sans-serif;color:#7A7E8A;background:#fff;border-color:#CFCBE8}
+.wzc li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ECE9FF;color:#1E1650;font-size:12px}
+.wzc li.on{background:#1E1650;color:#fff;border-color:#1E1650}.wzc li.on i{background:#fff}
+.wzc li.ok{color:#1B4D2E;border-color:#1E1650;cursor:pointer}.wzc li.ok i{background:#DFF5E4}
+#wz .wp{flex:1;min-height:0;overflow:auto;padding:18px 22px;gap:10px}
+#wz #chat{display:flex;flex-direction:column;gap:10px;overflow:hidden;padding:0}
+#wz .wph{display:flex;align-items:center;gap:12px}
+#wz .wph .n{width:30px;height:30px;border:2px solid #1E1650;border-radius:8px;background:#ECE9FF;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10',sans-serif;font-weight:700;color:#1E1650;flex:none}
+#wz .wph h2{margin:0;font-size:24px}
+#wz .wph .bm{margin-left:auto}
+#wz .wzf{margin-top:auto;display:flex;justify-content:space-between;gap:10px;padding-top:6px}
+#wz .tip{margin:0;font:13px/1.45 Inter,sans-serif;color:#6B5A1E;background:#FFF4D6;border:1.5px solid #E8D79A;border-radius:10px;padding:7px 11px}
+#wz .wp>*{flex-shrink:0}
+#wz .drop{padding:14px 12px}
+#wz #c2.picked .drop{padding:8px 12px;flex-direction:row;justify-content:center;gap:10px}
+#wz #c2.picked .drop .bm,#wz #c2.picked .drop .sm{display:none}
+#wz #c2.picked .bar.px{margin-top:34px}
+#wz .card .bar.px{margin-top:40px}
+#wz .cs{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+#wz #log{flex:1;min-height:0;overflow:auto;margin:0;padding:2px 4px 2px 0;overscroll-behavior:contain}
+#wz #f{flex:none;padding:0 5px 4px 0}
+#wz #stat{flex:none;font-size:12.5px}
+#wz .badge{margin:0;flex:none;padding:7px 14px}
+.badge button+button{margin-left:0}
+#wz .ov{position:absolute;inset:0;background:#fff;border:2px solid #1E1650;border-radius:14px;padding:16px 18px;overflow:auto;z-index:5;box-shadow:3px 3px 0 #1E1650}
+body.webon .desk{display:none !important}
+@media (max-width:640px){.wzc li span{display:none}.wzc li.on span{display:inline}#wz .wp{padding:14px}}
 [hidden]{display:none !important}</style>
 </head>
 <body>
@@ -130,65 +162,74 @@ a.ext{color:#3B2FC9;font-weight:600}
   <div style="background:#ECE9FF;border-radius:20px;padding:28px;max-width:860px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.025em;font-size:clamp(22px,2.6vw,28px)">Want to help keep it alive?</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">Blobs are deleted by the network after about 18 days, so someone has to re-post them. You can do that in a few minutes, or upload a model of your own.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="contribute.html#keeper" style="align-self:flex-start;display:inline-flex;gap:8px;background:#14161C;color:#FFFFFF;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px">Become a keeper <span aria-hidden="true">&rarr;</span></a><a class="btn" href="how.html" style="align-self:flex-start;display:inline-flex;gap:8px;background:transparent;color:#14161C;border:1.5px solid #14161C;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px">How does this work? <span aria-hidden="true">&rarr;</span></a></div></div>
 </div>
   <div id="tab-web" role="tabpanel" aria-labelledby="tb-web" class="tw" hidden>
-<h1 style="margin:0;font-size:clamp(34px,5vw,52px)">Chat with it in your browser</h1>
-<p class="lead">Rebuild the model from Ethereum with one command, drop the file here, and talk to it in this tab. The page checks the file against the fingerprint stored on-chain before it starts. Nothing you type leaves your device.</p>
+<div id="wz">
+<div class="wzh"><h1>Chat with it in your browser</h1>
+<ol class="wzc" id="wzc"><li data-s="1"><i>1</i><span>Get the file</span></li><li data-s="2"><i>2</i><span>Check it</span></li><li data-s="3"><i>3</i><span>Start</span></li><li data-s="4"><i>4</i><span>Chat</span></li></ol></div>
 
-<div class="card" id="c1">
-  <div class="stp"><span class="n">1</span><h2>Get the file</h2></div>
-  <p class="sm">A browser cannot read the public devnet endpoints directly, so the file is rebuilt with one command on your computer. It reads the blobs from Ethereum and checks them as it goes.</p>
+<section class="wp card" id="c1">
+  <div class="wph"><span class="n">1</span><h2>Get the file</h2><span class="bm" data-kind="sci" data-s="2" aria-hidden="true"></span></div>
+  <p class="sm">Paste this one command into Terminal. It reads the model from Ethereum and saves it as <b>qwen.gguf</b>. It takes about 15 minutes.</p>
   <div class="cmdbox"><code id="cmdtxt">npm run fetch -- --model-id 2 --out qwen.gguf</code><button class="cp" type="button" data-c="cmdtxt">Copy</button></div>
+  <p class="tip">New to Terminal? The &ldquo;On your computer&rdquo; tab shows how to open it and install Node.js. A browser cannot read the devnet directly, so this step runs there.</p>
+  <details class="opt"><summary>No terminal? Optional relay</summary>
+    <p class="sm" style="margin:8px 0 0">A small relay can pass blob requests to the devnet so a browser could download the model itself. It would be one extra server between you and Ethereum. It cannot fake data, because every blob is checked against its on-chain hash, but it is a server. It is not set up yet, so this stays off for now.</p>
+  </details>
+  <div class="wzf"><span></span><button class="pill" type="button" data-go="2">I have the file &rarr;</button></div>
+</section>
+
+<section class="wp card" id="c2" hidden>
+  <div class="wph"><span class="n">2</span><h2>Check the fingerprint</h2></div>
   <label class="drop" id="drop" for="file" tabindex="0">
-    <span class="bm" data-kind="happy" data-s="3" aria-hidden="true"></span>
+    <span class="bm" data-kind="happy" data-s="2" aria-hidden="true"></span>
     <b>Drop your .gguf file here</b>
     <span class="sm">or click to choose it. The file stays on your computer.</span>
     <input type="file" id="file" accept=".gguf" hidden>
   </label>
-  <details class="opt"><summary>No terminal? Optional relay</summary>
-    <p class="sm" style="margin:8px 0 0">A small relay can pass blob requests to the devnet so a browser could download the model itself. It would be one extra server between you and Ethereum. It cannot fake data, because every blob is checked against its on-chain hash, but it is a server. It is not set up yet, so this stays off for now.</p>
-    <button class="pill ghost" type="button" disabled style="margin-top:10px">Download through a relay (not available yet)</button>
-  </details>
-</div>
-
-<div class="card" id="c2" hidden>
-  <div class="stp"><span class="n">2</span><h2>Check the fingerprint</h2></div>
   <div id="fname" class="sm"></div>
   <div class="bar"><i id="b2"></i></div>
   <div id="vres" class="sm" style="min-height:20px"></div>
-</div>
+  <p class="tip">A match proves this is the exact file that was uploaded. It does not prove the model is safe.</p>
+  <div class="wzf"><button class="pill ghost" type="button" data-go="1">&larr; Back</button><button class="pill" type="button" id="n2" data-go="3" disabled>Continue &rarr;</button></div>
+</section>
 
-<div class="card" id="c3" hidden>
-  <div class="stp"><span class="n">3</span><h2>Start the model</h2></div>
-  <div id="gpurow" class="sm" hidden><label><input type="checkbox" id="gpu"> Use the graphics chip (WebGPU). Faster, but experimental, and it can use a lot of memory.</label></div>
+<section class="wp card" id="c3" hidden>
+  <div class="wph"><span class="n">3</span><h2>Start the model</h2><span class="bm" data-kind="happy" data-s="2" aria-hidden="true"></span></div>
+  <p class="sm">The model loads into this tab&rsquo;s memory. That can take up to a minute.</p>
   <button class="pill" id="start" type="button">Start the model</button>
-  <div id="eng" class="sm" style="min-height:20px;margin-top:6px"></div>
-</div>
+  <div id="eng" class="sm" style="min-height:20px"></div>
+  <details class="opt" id="gpurow" hidden><summary>Advanced</summary><label class="sm"><input type="checkbox" id="gpu"> Use the graphics chip (WebGPU). Experimental, can use a lot of memory, and may return nothing.</label></details>
+  <p class="tip">Needs about twice the file size in free memory and runs on one thread, so expect a few words per second.</p>
+  <div class="wzf"><button class="pill ghost" type="button" data-go="2">&larr; Back</button><span></span></div>
+</section>
 
-<div id="chat" hidden>
-  <div class="badge"><span id="bname">&#10003; Model</span><span>sha256 <b id="bh"></b> matches Ethereum</span><button type="button" id="pt">See the proof</button></div>
-  <div class="card" id="proof" hidden>
-    <h2 style="font-size:22px">How you know this is the model that was posted</h2>
-    <div class="row"><span class="k">Fingerprint computed in your browser</span><span class="hash"><span class="mono" id="h1"></span><button class="cp" type="button" data-c="h1">Copy</button></span></div>
-    <div class="row"><span class="k">Fingerprint stored on Ethereum</span><span class="hash"><span class="mono" id="h2"></span><button class="cp" type="button" data-c="h2">Copy</button></span></div>
-    <div class="row"><span class="k">Registry contract</span><span><span class="mono" id="reg"></span> &nbsp;<a class="ext" id="regl" target="_blank" rel="noopener noreferrer" href="#">Open in explorer &#8599;</a></span></div>
-    <div class="row"><span class="k">Model entry</span><span id="ment"></span></div>
-    <div class="row"><span class="k">Manifest root</span><span class="mono" id="mroot"></span></div>
-    <div class="row"><span class="k">Audits on this exact file</span><span>None yet &middot; <a class="ext" href="audits.html">How audits work</a></span></div>
-    <p class="sm" style="margin:0">This proves the file you are running is byte for byte the one that was uploaded. It does not prove the model is safe or correct. That is what audits are for. The stored fingerprint comes from the model list this site refreshes every hour. To check it against Ethereum yourself, run <span class="mono">npm run list-models</span>.</p>
+<section class="wp" id="chat" hidden>
+  <div class="badge"><span id="bname">&#10003; Model</span><span>sha256 <b id="bh"></b> matches Ethereum</span><button type="button" id="pt">See the proof</button><button type="button" id="kt">Good to know</button></div>
+  <div class="cs">
+    <div id="log"></div>
+    <div class="ov" id="proof" hidden>
+      <h2 style="font-size:20px;margin:0 0 8px">How you know this is the model that was posted</h2>
+      <div class="row"><span class="k">Fingerprint computed in your browser</span><span class="hash"><span class="mono" id="h1"></span><button class="cp" type="button" data-c="h1">Copy</button></span></div>
+      <div class="row"><span class="k">Fingerprint stored on Ethereum</span><span class="hash"><span class="mono" id="h2"></span><button class="cp" type="button" data-c="h2">Copy</button></span></div>
+      <div class="row"><span class="k">Registry contract</span><span><span class="mono" id="reg"></span> &nbsp;<a class="ext" id="regl" target="_blank" rel="noopener noreferrer" href="#">Open in explorer &#8599;</a></span></div>
+      <div class="row"><span class="k">Model entry</span><span id="ment"></span></div>
+      <div class="row"><span class="k">Manifest root</span><span class="mono" id="mroot"></span></div>
+      <div class="row"><span class="k">Audits on this exact file</span><span>None yet &middot; <a class="ext" href="audits.html">How audits work</a></span></div>
+      <p class="sm" style="margin:8px 0 0">This proves the file you are running is byte for byte the one that was uploaded. It does not prove the model is safe or correct. That is what audits are for. The stored fingerprint comes from the model list this site refreshes every hour. To check it against Ethereum yourself, run <span class="mono">npm run list-models</span>.</p>
+    </div>
+    <div class="ov" id="know" hidden>
+      <h2 style="font-size:20px;margin:0 0 8px">Good to know</h2>
+      <ul class="lim">
+        <li><b>It is slower than your terminal.</b> GitHub Pages cannot send the headers that allow multi-threading, so the model runs on one thread.</li>
+        <li><b>Only small models fit in a tab.</b> The 0.8B model (532 MB) works on a normal laptop. The 35B model (10.7 GB) needs 16 GB of RAM or more and is meant for the command line.</li>
+        <li><b>It needs about twice the file size in free memory</b> while loading, and the page refuses files over 3 GB.</li>
+        <li><b>The model downloads from Ethereum on your computer, not in the browser.</b> The public devnet endpoints do not allow browser requests.</li>
+        <li><b>The check proves identity, not safety.</b> Small models make mistakes.</li>
+      </ul>
+    </div>
   </div>
-  <div id="log"></div>
   <form id="f"><input id="in" placeholder="Ask something" autocomplete="off"><button class="pill" id="send" type="submit">Send</button><button class="pill ghost" id="stop" type="button" hidden>Stop</button></form>
-  <div class="sm" id="stat">Small models make mistakes. Check anything important.</div>
-</div>
-
-<div class="card" style="background:#FFF4D6">
-  <h2 style="font-size:20px">Good to know</h2>
-  <ul class="lim">
-    <li><b>It is slower than your terminal.</b> GitHub Pages cannot send the headers that allow multi-threading, so the model runs on one thread. Expect a few words per second, not a stream.</li>
-    <li><b>Only small models fit in a tab.</b> The 0.8B model (532 MB) works on a normal laptop. The 35B model (10.7 GB) needs a computer with 16 GB of RAM or more and is meant for the command line, not for this page.</li>
-    <li><b>It needs about twice the file size in free memory</b> while loading, and the page refuses files over 3 GB.</li>
-    <li><b>The model downloads from Ethereum on your computer, not in the browser.</b> The public devnet endpoints do not allow browser requests, so step 1 runs in a terminal.</li>
-    <li><b>The check proves identity, not safety.</b> A matching fingerprint means it is the file that was uploaded. Small models make mistakes.</li>
-  </ul>
+  <div class="sm" id="stat">Nothing you type leaves your device. Small models make mistakes.</div>
+</section>
 </div>
 </div>
 </div>
@@ -203,7 +244,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 
 <script>
 (function(){var c=document.getElementById('tab-cli'),w=document.getElementById('tab-web'),bc=document.getElementById('tb-cli'),bw=document.getElementById('tb-web');
-function show(web,push){c.hidden=web;w.hidden=!web;bc.setAttribute('aria-selected',String(!web));bw.setAttribute('aria-selected',String(web));if(push&&history.replaceState)history.replaceState(null,'',web?'#browser':location.pathname+location.search)}
+function show(web,push){document.body.classList.toggle('webon',web);c.hidden=web;w.hidden=!web;bc.setAttribute('aria-selected',String(!web));bw.setAttribute('aria-selected',String(web));if(push&&history.replaceState)history.replaceState(null,'',web?'#browser':location.pathname+location.search);window.dispatchEvent(new Event('wz-fit'))}
 bc.onclick=function(){show(false,true)};bw.onclick=function(){show(true,true)};
 if(location.hash==='#browser')show(true,false);
 window.addEventListener('hashchange',function(){if(location.hash==='#browser')show(true,false)});})();
