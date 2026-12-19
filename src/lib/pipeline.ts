@@ -42,39 +42,50 @@ export async function sendPipelined<B, F>(d: PipelineDeps<B, F>): Promise<number
   let registered = d.next
   let nonce = d.nonce
   let lastSend = 0
-  const inflight: Hex[][] = []
+  let failure: unknown
+  const inflight: Promise<void>[] = []
 
-  const settle = async () => {
-    const hashes = inflight.shift()!
-    let spentWei = 0n
-    let gasPerBlob = 0n
-    let gasPrice = 0n
-    for (const h of hashes) {
-      const p = await d.confirm(h)
-      registered = Math.max(registered, p.indices[p.indices.length - 1] + 1)
-      spentWei += p.gasUsed * p.effectiveGasPrice
-      gasPerBlob = p.gasUsed / BigInt(p.indices.length)
-      gasPrice = p.effectiveGasPrice
-    }
-    d.onBatch({ registered, gasPerBlob, gasPrice, spentWei })
+  // Confirmations are awaited as soon as a batch is sent, so progress is reported as it happens.
+  const track = (hashes: Hex[]) => {
+    const p = (async () => {
+      let spentWei = 0n
+      let gasPerBlob = 0n
+      let gasPrice = 0n
+      let reached = 0
+      for (const h of hashes) {
+        const c = await d.confirm(h)
+        reached = Math.max(reached, c.indices[c.indices.length - 1] + 1)
+        spentWei += c.gasUsed * c.effectiveGasPrice
+        gasPerBlob = c.gasUsed / BigInt(c.indices.length)
+        gasPrice = c.effectiveGasPrice
+      }
+      registered = Math.max(registered, reached)
+      d.onBatch({ registered, gasPerBlob, gasPrice, spentWei })
+    })()
+    p.catch((e) => {
+      failure ??= e // stop sending more batches behind a failed one
+    })
+    return p
   }
 
   while (cursor < d.blobCount) {
+    if (failure) throw failure
     const batch: Group<B>[] = []
     for (let k = 0; k < d.txPerBatch && cursor < d.blobCount; k++) {
       const g = await d.takeGroup()
       batch.push(g)
       cursor = g.start + g.blobs.length
     }
-    while (inflight.length >= Math.max(1, d.maxInflight)) await settle()
+    while (inflight.length >= Math.max(1, d.maxInflight)) await inflight.shift()!
+    if (failure) throw failure
     const wait = lastSend + d.paceMs - Date.now()
     if (wait > 0) await sleep(wait)
     const fees = await d.fees()
     const hashes: Hex[] = []
     for (const g of batch) hashes.push(await d.send(g, nonce++, fees))
     lastSend = Date.now()
-    inflight.push(hashes)
+    inflight.push(track(hashes))
   }
-  while (inflight.length) await settle()
+  while (inflight.length) await inflight.shift()!
   return registered
 }
