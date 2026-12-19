@@ -89,10 +89,9 @@ export class BeaconClient implements BlobSource {
   /** The `slot` must be the beacon slot of the block that included the blob transaction. */
   async getBlobs(slot: number, versionedHashes: Hex[]): Promise<Map<Hex, Uint8Array>> {
     const wanted = new Set(versionedHashes.map((h) => h.toLowerCase() as Hex))
-    const q = [...wanted].map((h) => `versioned_hashes=${h}`).join('&')
-
+    // No server-side filter: some nodes reject repeated versioned_hashes. We recompute and filter client-side below.
     let blobsHex: Hex[] | undefined
-    const r1 = await this.get(`/eth/v1/beacon/blobs/${slot}${q ? `?${q}` : ''}`)
+    const r1 = await this.get(`/eth/v1/beacon/blobs/${slot}`)
     if (r1.status === 200) {
       blobsHex = r1.json.data as Hex[]
     } else if ([404, 405, 501].includes(r1.status)) {
