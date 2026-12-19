@@ -46,8 +46,8 @@ export class BeaconClient implements BlobSource {
       u.password = ''
     }
     this.base = u.toString().replace(/\/+$/, '')
-    this.timeoutMs = opts.timeoutMs ?? 60_000
-    this.retries = opts.retries ?? 3
+    this.timeoutMs = opts.timeoutMs ?? 20_000
+    this.retries = opts.retries ?? 5
     this.headers = { accept: 'application/json', ...auth, ...(opts.headers ?? {}) }
   }
 

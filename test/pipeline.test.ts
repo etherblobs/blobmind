@@ -2,7 +2,7 @@ import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer, type Server } from 'node:http'
 import { randomBytes } from 'node:crypto'
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Common, Hardfork, Mainnet } from '@ethereumjs/common'
@@ -169,4 +169,25 @@ test('trust gate: only trusted attesters count, flags win, endorsements must mat
   assert.equal(evaluateTrust([att(A, 'endorse', other)], [A], root).ok, false) // about different weights
   assert.equal(evaluateTrust([att(A, 'endorse'), att(B, 'none')], [A, B], root, 2).ok, false) // needs 2
   assert.equal(evaluateTrust([att(A, 'endorse'), att(B, 'endorse')], [A, B], root, 2).ok, true)
+})
+
+test('an interrupted download resumes: only the missing blobs are requested again', async () => {
+  mode = 'modern'
+  const real = new BeaconClient(url)
+  const asked: number[] = []
+  // run 1: the node only returns the first blob of the slot (simulates a partial failure)
+  const partial = { getBlobs: async (slot: number, hashes: any[]) => { const m = await real.getBlobs(slot, hashes); return new Map([...m].slice(0, 1)) } }
+  await assert.rejects(assembleModel({ model, refs, source: partial as any, outPath: out('r.gguf') }), BlobsMissingError)
+  assert.ok(existsSync(out('r.gguf.part.json')))
+  // run 2: full node; it must be asked only for the blobs that are still missing
+  const full = { getBlobs: async (slot: number, hashes: any[]) => { asked.push(hashes.length); return real.getBlobs(slot, hashes) } }
+  await assembleModel({ model, refs, source: full as any, outPath: out('r.gguf') })
+  assert.deepEqual(asked, [refs.length - 1])
+  assert.deepEqual(readFileSync(out('r.gguf')), readFileSync(file))
+  assert.ok(!existsSync(out('r.gguf.part.json')))
+})
+
+test('a slot that keeps timing out gives a "run it again" message instead of crashing', async () => {
+  const dead = { getBlobs: async () => { throw new Error('The operation was aborted due to timeout') } }
+  await assert.rejects(assembleModel({ model, refs, source: dead as any, outPath: out('t.gguf'), retryDelayMs: 1 }), /run the same command again/)
 })
