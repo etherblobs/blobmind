@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 import solc from 'solc'
 import { createPublicClient, http, type Address } from 'viem'
 
+try { process.loadEnvFile(process.env.ENV_FILE ?? '.env') } catch { /* no .env: rely on the shell */ }
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((f) => {
