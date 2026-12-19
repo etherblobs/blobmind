@@ -21,6 +21,7 @@
     "check": "tsx scripts/check.ts",
     "new-wallet": "tsx scripts/new-wallet.ts",
     "newl1": "tsx scripts/newl1.ts",
+    "bsc-blob": "tsx scripts/bsc-blob.ts",
     "postinstall": "tsx scripts/compile.ts"
   },
   "keywords": [
