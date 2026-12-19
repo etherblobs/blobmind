@@ -114,7 +114,7 @@ test('assemble via /blobs: byte-exact file, sha256 verified, one request for the
   await assembleModel({ model, refs, source: new BeaconClient(url), outPath: out('a.gguf') })
   assert.deepEqual(readFileSync(out('a.gguf')), readFileSync(file))
   assert.equal(reqLog.length, 1)
-  assert.match(reqLog[0], /\/eth\/v1\/beacon\/blobs\/123456\?versioned_hashes=0x01/)
+  assert.match(reqLog[0], /\/eth\/v1\/beacon\/blobs\/123456$/)
 })
 
 test('falls back to deprecated /blob_sidecars when /blobs is unavailable', async () => {
