@@ -99,8 +99,11 @@ export class BeaconClient implements BlobSource {
       // Either the endpoint does not exist (older client) or the slot has no data. Try the legacy endpoint.
       const r2 = await this.get(`/eth/v1/beacon/blob_sidecars/${slot}`)
       if (r2.status === 200) blobsHex = (r2.json.data as { blob: Hex }[]).map((s) => s.blob)
-      else if (r2.status === 404) return new Map() // slot empty or blobs pruned
-      else throw new BeaconError(`blob_sidecars/${slot} -> HTTP ${r2.status}`, r2.status)
+      else if ([400, 404].includes(r2.status)) {
+        // 404: slot empty or pruned. 400: the legacy endpoint is disabled on newer nodes.
+        console.warn(`\nslot ${slot}: blobs -> HTTP ${r1.status}, blob_sidecars -> HTTP ${r2.status}; treating as unavailable`)
+        return new Map()
+      } else throw new BeaconError(`blob_sidecars/${slot} -> HTTP ${r2.status}`, r2.status)
     } else if (r1.status === 503) {
       throw new BeaconError(
         `blobs/${slot} -> 503. After Fulu a node can only rebuild blobs if it holds >= 50% of the data columns: run the beacon node as a supernode.`,
