@@ -1,0 +1,80 @@
+import type { Hex } from 'viem'
+
+export interface Group<B> {
+  start: number
+  blobs: B[]
+}
+
+export interface Confirmed {
+  indices: number[]
+  gasUsed: bigint
+  effectiveGasPrice: bigint
+}
+
+export interface PipelineDeps<B, F> {
+  blobCount: number
+  /** First blob index not yet registered on-chain. */
+  next: number
+  /** First nonce to use. Consecutive nonces make the chain execute the batches in order. */
+  nonce: number
+  /** Transactions per batch (a batch is what we send in one block interval). */
+  txPerBatch: number
+  /** How many batches may be waiting for inclusion at once. 1 = send, wait, send, wait. */
+  maxInflight: number
+  /** Minimum time between two batches, one block interval, so the average stays under the blob target. */
+  paceMs: number
+  takeGroup(): Promise<Group<B>>
+  fees(): Promise<F>
+  send(g: Group<B>, nonce: number, fees: F): Promise<Hex>
+  confirm(hash: Hex): Promise<Confirmed>
+  onBatch(info: { registered: number; gasPerBlob: bigint; gasPrice: bigint; spentWei: bigint }): void
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+/**
+ * Sends batches on a block cadence without waiting for each one to be included first,
+ * so the chain, not our round trips, sets the pace. Confirmations are collected in order.
+ * Any failure rejects immediately; the on-chain `blobsRegistered` tells where to resume.
+ */
+export async function sendPipelined<B, F>(d: PipelineDeps<B, F>): Promise<number> {
+  let cursor = d.next
+  let registered = d.next
+  let nonce = d.nonce
+  let lastSend = 0
+  const inflight: Hex[][] = []
+
+  const settle = async () => {
+    const hashes = inflight.shift()!
+    let spentWei = 0n
+    let gasPerBlob = 0n
+    let gasPrice = 0n
+    for (const h of hashes) {
+      const p = await d.confirm(h)
+      registered = Math.max(registered, p.indices[p.indices.length - 1] + 1)
+      spentWei += p.gasUsed * p.effectiveGasPrice
+      gasPerBlob = p.gasUsed / BigInt(p.indices.length)
+      gasPrice = p.effectiveGasPrice
+    }
+    d.onBatch({ registered, gasPerBlob, gasPrice, spentWei })
+  }
+
+  while (cursor < d.blobCount) {
+    const batch: Group<B>[] = []
+    for (let k = 0; k < d.txPerBatch && cursor < d.blobCount; k++) {
+      const g = await d.takeGroup()
+      batch.push(g)
+      cursor = g.start + g.blobs.length
+    }
+    while (inflight.length >= Math.max(1, d.maxInflight)) await settle()
+    const wait = lastSend + d.paceMs - Date.now()
+    if (wait > 0) await sleep(wait)
+    const fees = await d.fees()
+    const hashes: Hex[] = []
+    for (const g of batch) hashes.push(await d.send(g, nonce++, fees))
+    lastSend = Date.now()
+    inflight.push(hashes)
+  }
+  while (inflight.length) await settle()
+  return registered
+}
