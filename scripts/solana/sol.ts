@@ -31,7 +31,8 @@ const LOADER = address('BPFLoaderUpgradeab1e11111111111111111111111')
 const SYSTEM = address('11111111111111111111111111111111')
 const BUFFER_META = 37 // 4 (enum) + 1 (option tag) + 32 (authority)
 const MODEL_BYTES = 532_517_120 // Qwen3.5-0.8B
-const CHUNK = Number(process.env.CHUNK ?? 4000) // bytes of data per write transaction; an ML-DSA-44 signature already takes ~3.7 KB of the 8 KB
+const CHUNK = Number(process.env.CHUNK ?? 1200) // bytes per loader Write: the loader refuses instruction data over 1232 bytes (16 of them are headers)
+const CONC = Number(process.env.CONC ?? 8) // writes in flight at once
 
 type Ix = Instruction<string, readonly (AccountMeta | AccountSignerMeta)[]>
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex')
@@ -173,28 +174,34 @@ async function buffer(kb: number) {
     console.log(`buffer created (tx ${r.size} bytes, ${r.ms} ms)`)
   } catch (e) { console.log(`create FAILED: ${short(e)}`); return }
 
-  let written = 0, txs = 0, biggest = 0
+  let txs = 0, biggest = 0, failed = ''
   const t0 = Date.now(), fee0 = await bal(me.address)
-  while (written < bytes) {
-    const part = data.subarray(written, Math.min(written + CHUNK, bytes))
-    try {
+  const offsets: number[] = []
+  for (let o = 0; o < bytes; o += CHUNK) offsets.push(o)
+  for (let i = 0; i < offsets.length && !failed; i += CONC) {
+    await Promise.all(offsets.slice(i, i + CONC).map(async (offset) => {
+      const part = data.subarray(offset, Math.min(offset + CHUNK, bytes))
       const w: Ix = {
         programAddress: LOADER,
         accounts: [{ address: buf.address, role: AccountRole.WRITABLE }, { address: me.address, role: AccountRole.READONLY_SIGNER, signer: me as TransactionSigner }],
-        data: Buffer.concat([u32(1), u32(written), u64(part.length), part]),
+        data: Buffer.concat([u32(1), u32(offset), u64(part.length), part]),
       }
-      const r = await send(me, [w], loaded)
-      biggest = Math.max(biggest, r.size)
-      written += part.length; txs++
-      if (txs % 10 === 0) process.stdout.write(`\r  written ${written}/${bytes} bytes in ${txs} transactions`)
-    } catch (e) { console.log(`\nwrite FAILED at offset ${written} with chunk ${CHUNK}: ${short(e)}`); return }
+      try {
+        const r = await send(me, [w], loaded)
+        biggest = Math.max(biggest, r.size); txs++
+      } catch (e) { failed ||= `write FAILED at offset ${offset} with chunk ${CHUNK}: ${short(e)}` }
+    }))
+    process.stdout.write(`\r  written ${Math.min(i + CONC, offsets.length)}/${offsets.length} chunks`)
   }
   const fees = fee0 - (await bal(me.address))
-  console.log(`\nwrote ${bytes} bytes in ${txs} transactions (largest ${biggest} bytes), ${((Date.now() - t0) / 1000).toFixed(1)} s, fees ${fees} lamports`)
-  const info = await rpc.getAccountInfo(buf.address, { commitment: 'confirmed', encoding: 'base64' }).send()
-  const raw = info.value ? Buffer.from(info.value.data[0], 'base64') : Buffer.alloc(0)
-  const back = raw.subarray(BUFFER_META)
-  console.log(`read back ${back.length} bytes: ${back.length === bytes && sha(back) === want ? 'MATCH' : 'MISMATCH'}`)
+  console.log(`\n${failed || 'all chunks written'}`)
+  console.log(`${txs} transactions (largest ${biggest} bytes), ${((Date.now() - t0) / 1000).toFixed(1)} s, fees ${fees} lamports`)
+  if (!failed) {
+    const info = await rpc.getAccountInfo(buf.address, { commitment: 'confirmed', encoding: 'base64' }).send()
+    const raw = info.value ? Buffer.from(info.value.data[0], 'base64') : Buffer.alloc(0)
+    const back = raw.subarray(BUFFER_META)
+    console.log(`read back ${back.length} bytes: ${back.length === bytes && sha(back) === want ? 'MATCH' : 'MISMATCH'}`)
+  }
   const before = await bal(me.address)
   try {
     const close: Ix = {
