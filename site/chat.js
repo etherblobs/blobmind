@@ -116,7 +116,15 @@ function fit() {
   const wz = $('wz')
   if (!wz || wz.offsetParent === null) return
   const top = wz.getBoundingClientRect().top + window.scrollY
-  wz.style.height = Math.max(500, window.innerHeight - top - 16) + 'px'
+  const avail = window.innerHeight - top - 16
+  // One fixed screen when it fits. On phones and short windows the page scrolls normally instead.
+  const flow = window.innerWidth <= 640 || avail < 520
+  wz.classList.toggle('flow', flow)
+  wz.style.height = flow ? '' : avail + 'px'
+}
+function toEnd(el) {
+  if ($('wz').classList.contains('flow')) el.scrollIntoView({ block: 'nearest' })
+  else $('log').scrollTop = $('log').scrollHeight
 }
 window.addEventListener('resize', fit)
 window.addEventListener('wz-fit', () => { fit(); window.scrollTo(0, 0); fit() })
@@ -282,7 +290,7 @@ $('f').addEventListener('submit', async (e) => {
   $('in').value = ''
   $('send').hidden = true
   $('stop').hidden = false
-  const add = (c, x) => { const d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = x; $('log').appendChild(d); $('log').scrollTop = $('log').scrollHeight; return d }
+  const add = (c, x) => { const d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = x; $('log').appendChild(d); toEnd(d); return d }
   add('me', t)
   history.push({ role: 'user', content: t })
   if (history.length > 5) history = history.slice(-5)
@@ -299,7 +307,7 @@ $('f').addEventListener('submit', async (e) => {
         raw += d
         n++
         show(a, raw)
-        $('log').scrollTop = $('log').scrollHeight
+        toEnd(a)
         $('stat').textContent = (n / ((performance.now() - t0) / 1000)).toFixed(1) + ' tokens per second on this device'
       }
     }
@@ -324,7 +332,7 @@ $('f').addEventListener('submit', async (e) => {
       const stream2 = await wllama.createChatCompletion({ messages: history, stream: true, max_tokens: 320, temperature: 0.7, abortSignal: ctl.signal })
       for await (const ch of stream2) {
         const d = ch.choices && ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content
-        if (d) { raw += d; n++; show(a, raw); $('log').scrollTop = $('log').scrollHeight; $('stat').textContent = (n / ((performance.now() - t1) / 1000)).toFixed(1) + ' tokens per second on this device' }
+        if (d) { raw += d; n++; show(a, raw); toEnd(a); $('stat').textContent = (n / ((performance.now() - t1) / 1000)).toFixed(1) + ' tokens per second on this device' }
       }
     } catch (err) {
       a.textContent = 'Could not restart the engine (' + (err && err.message ? err.message : err) + '). Reload the page and start again.'

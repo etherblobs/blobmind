@@ -128,6 +128,14 @@ a.ext{color:#3B2FC9;font-weight:600}
 #wz .badge{margin:0;flex:none;padding:7px 14px}
 .badge button+button{margin-left:0}
 #wz .ov{position:absolute;inset:0;background:#fff;border:2px solid #1E1650;border-radius:14px;padding:16px 18px;overflow:auto;z-index:5;box-shadow:3px 3px 0 #1E1650}
+#wz.flow{height:auto !important}
+#wz.flow .wp{overflow:visible}
+#wz.flow #chat{overflow:visible}
+#wz.flow .cs{flex:none}
+#wz.flow #log{flex:none;overflow:visible;min-height:260px}
+#wz.flow .ov{position:static;box-shadow:none}
+#wz.flow .cs:has(.ov:not([hidden])) #log{display:none}
+#wz.flow .wzf{margin-top:12px}
 body.webon .desk{display:none !important}
 @media (max-width:640px){.wzc li span{display:none}.wzc li.on span{display:inline}#wz .wp{padding:14px}}
 [hidden]{display:none !important}</style>
