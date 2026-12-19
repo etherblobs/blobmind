@@ -3,11 +3,11 @@
 :root{--ink:#1E1650;--vio:#3B2FC9;--paper:#FBFAF4;--lav:#F4F1FF}
 body{background:var(--paper) !important}
 .px,.bm img{image-rendering:pixelated}
-h1,h2{font-family:'Pixelify Sans','Space Grotesk',sans-serif !important;font-weight:700 !important;letter-spacing:0 !important;font-variant-ligatures:none;color:var(--ink)}
+h1,h2{font-family:'Jersey 10','Space Grotesk',sans-serif !important;font-weight:700 !important;letter-spacing:0 !important;font-variant-ligatures:none;color:var(--ink)}
 h1{line-height:1.06 !important}
 /* navigation */
 .nv{position:sticky;top:0;z-index:60;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);width:100%;max-width:1120px;margin:0 auto;padding:14px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
-.nv .brand{display:flex;align-items:center;gap:10px;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:24px;color:var(--ink)}
+.nv .brand{display:flex;align-items:center;gap:10px;font-family:'Jersey 10',sans-serif;font-weight:700;font-size:24px;color:var(--ink)}
 .nv .links{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:15px}
 .nv .links a{padding:7px 14px;border-radius:999px;font-weight:500}
 .nv .links a:hover{background:#ECE9FF}
@@ -32,7 +32,7 @@ a.btn[style*="background:#3B2FC9"]{border:2px solid var(--ink)}
 /* footer */
 .ft{width:100%;border-top:2px solid var(--ink);background:#fff;margin-top:24px}
 .ft>div{max-width:1120px;margin:0 auto;padding:26px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between;font-size:14px;color:#565A66}
-.ft .brand{display:flex;align-items:center;gap:10px;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:20px;color:var(--ink)}
+.ft .brand{display:flex;align-items:center;gap:10px;font-family:'Jersey 10',sans-serif;font-weight:700;font-size:20px;color:var(--ink)}
 [style*="background:#F6F5F1"]{background:transparent !important}
 .bm-zero{width:100%;max-width:1120px;margin:0 auto;position:relative;height:0}
 /* mobile hamburger (button is injected by mascot.js; without JS the links stay visible) */
