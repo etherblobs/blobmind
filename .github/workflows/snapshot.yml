@@ -1,0 +1,26 @@
+name: Models snapshot
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run list-models
+      - name: Commit if changed
+        run: |
+          git config user.name etherblobs
+          git config user.email 370914560+etherblobs@users.noreply.github.com
+          # the timestamp always changes, so only commit when the models themselves changed
+          if git diff --quiet -I'"updatedAt"' site/models.json; then echo "no model changes"; exit 0; fi
+          git add site/models.json
+          git commit -m "site: refresh models snapshot"
+          git push
