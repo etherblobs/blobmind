@@ -187,6 +187,7 @@ function fillProof(got, m) {
 const wllama = new Wllama({ default: './vendor/wllama/wasm/wllama.wasm' })
 let history = []
 let busy = false
+let onGpu = false
 
 $('start').addEventListener('click', async () => {
   if (!theFile) return
@@ -197,6 +198,7 @@ $('start').addEventListener('click', async () => {
   try {
     const useGpu = !$('gpu').hidden && $('gpu').checked
     await wllama.loadModel([theFile], { n_ctx: 2048, n_gpu_layers: useGpu ? 999 : 0 })
+    onGpu = useGpu
   } catch (e) {
     eng.className = 'warn'
     eng.textContent = 'The engine could not load this file: ' + (e && e.message ? e.message : e) + '. If this is a memory problem, close other tabs and try again, or use the command line.'
@@ -264,6 +266,27 @@ $('f').addEventListener('submit', async (e) => {
     }
   }
   const final = raw.replace(THINK, '').trim()
+  if (!raw && !(ctl && ctl.signal.aborted)) {
+    // The engine produced nothing at all. On the graphics chip this is the usual cause, so retry on the processor.
+    history.pop()
+    if (onGpu) {
+      a.textContent = 'The graphics chip returned nothing, so switching to the processor. One moment…'
+      try {
+        await wllama.exit()
+        $('gpu').checked = false
+        await wllama.loadModel([theFile], { n_ctx: 2048, n_gpu_layers: 0 })
+        onGpu = false
+        a.textContent = 'Switched to the processor. Please ask again.'
+      } catch (err) {
+        a.textContent = 'Could not restart the engine (' + (err && err.message ? err.message : err) + '). Reload the page and start without the graphics chip.'
+      }
+    } else {
+      a.textContent = 'The model returned no text. Try asking again, or use the command line version.'
+    }
+    busy = false; ctl = null
+    $('send').hidden = false; $('stop').hidden = true; $('in').focus()
+    return
+  }
   if (!final && !a.textContent) a.textContent = '(no answer)'
   history.push({ role: 'assistant', content: final })
   busy = false
