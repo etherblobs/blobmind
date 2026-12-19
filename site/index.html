@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blobmind: AI models stored on Ethereum blobs</title>
+<meta name="description" content="Blobmind stores an open-weight language model as EIP-4844 blobs on Ethereum's Hegota devnet, with an on-chain manifest anyone can verify.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+body{margin:0;background:#F6F5F1;font-family:Inter,system-ui,sans-serif;color:#14161C}
+a{color:inherit;text-decoration:none}
+a.btn:hover{opacity:.88}
+a.nav:hover{color:#5B4BFF}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div style="width:100%;background:#F6F5F1;display:flex;flex-direction:column">
+
+<!-- NAV -->
+<div style="width:100%;max-width:1120px;margin:0 auto;padding:24px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:23px">
+      <div style="height:10px;border-radius:3px;background:#5B4BFF"></div>
+      <div style="height:10px;border-radius:3px;background:#B7AFFF"></div>
+      <div style="height:10px;border-radius:3px;background:#B7AFFF"></div>
+      <div style="height:10px;border-radius:3px;background:#5B4BFF"></div>
+    </div>
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Blobmind</span>
+  </a>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:15px">
+    <a class="nav" href="index.html" style="font-weight:500;color:#5B4BFF">Home</a>
+    <a class="nav" href="how.html" style="font-weight:500">How it works</a>
+    <a class="nav" href="why.html" style="font-weight:500">Why Hegotá</a>
+    <a class="nav" href="audits.html" style="font-weight:500">Audits</a>
+    <a class="nav" href="limits.html" style="font-weight:500">Limits</a>
+    <a class="nav" href="guide.html" style="font-weight:500">Use it</a>
+    <a class="nav" href="roadmap.html" style="font-weight:500">Roadmap</a>
+    <a class="nav" href="contribute.html" style="font-weight:500">Contribute</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div id="top" style="width:100%;max-width:1120px;margin:0 auto;padding:56px 32px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+  <div style="display:flex;align-items:center;gap:10px;background:#FFF0D6;color:#8A5200;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600">
+    <div style="width:8px;height:8px;border-radius:50%;background:#D98A00"></div>
+    Prototype for hegota-devnet-0, not yet run live
+  </div>
+  <h1 style="margin:0;max-width:920px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-0.035em">The first AI model stored on Ethereum's post-quantum devnet.</h1>
+  <p style="margin:0;max-width:700px;font-size:20px;line-height:1.55;color:#4A4E5A">Blobmind stores <a href="https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b" target="_blank" rel="noopener noreferrer" style="color:#3B2FC9;text-decoration:underline;text-underline-offset:3px">Qwen3.5-35B-A3B</a>, an open-weight language model, as a GGUF file. It splits the file into EIP-4844 blobs, records a tamper-proof manifest in a smart contract, and lets anyone rebuild the exact file straight from the consensus layer. The model needs no IPFS, no Arweave and no server.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <a class="btn" href="guide.html" style="background:#14161C;color:#FFFFFF;padding:16px 26px;border-radius:999px;font-weight:600;font-size:16px">Get started</a>
+    <a class="btn" href="contribute.html" style="background:transparent;color:#14161C;padding:15px 25px;border-radius:999px;font-weight:600;font-size:16px;border:1.5px solid #14161C">Contribute</a>
+  </div>
+</div>
+
+<!-- BLOB STRIP -->
+<div style="width:100%;max-width:1120px;margin:0 auto;padding:16px 32px 72px;box-sizing:border-box">
+  <div style="background:#FFFFFF;border:1px solid #E4E2DA;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:14px">
+        <div style="background:#ECE9FF;color:#3B2FC9;padding:8px 14px;border-radius:10px;font-weight:500">Qwen3.5-35B-A3B.gguf</div>
+        <span style="color:#565A66">UD-IQ2_XXS, 10.7 GB: about 84,000 blobs of 126,976 bytes</span>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#565A66">illustrative values</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">
+      
+        <div style="border:1px solid #D9D6CC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#FBFAF7">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#565A66">blob 0</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500">0x01a3…9f2c</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3B2FC9">slot 305</span>
+        </div>
+      
+        <div style="border:1px solid #D9D6CC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#FBFAF7">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#565A66">blob 1</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500">0x0188…c41e</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3B2FC9">slot 305</span>
+        </div>
+      
+        <div style="border:1px solid #D9D6CC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#FBFAF7">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#565A66">blob 2</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500">0x01e7…2b90</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3B2FC9">slot 305</span>
+        </div>
+      
+        <div style="border:1px solid #D9D6CC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#FBFAF7">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#565A66">blob 3</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500">0x0142…a7d1</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3B2FC9">slot 306</span>
+        </div>
+      
+        <div style="border:1px solid #D9D6CC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#FBFAF7">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#565A66">blob 4</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500">0x01c9…05fe</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3B2FC9">slot 306</span>
+        </div>
+      
+        <div style="border:1px solid #D9D6CC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#FBFAF7">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#565A66">blob 5</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500">0x0170…e8b3</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3B2FC9">slot 306</span>
+        </div>
+      
+        <div style="border:1px solid #D9D6CC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#FBFAF7">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#565A66">blob 6</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500">0x01bd…3a64</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#3B2FC9">slot 307</span>
+        </div>
+      
+      <div style="border:1.5px dashed #B7B3A6;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:14px;color:#565A66">… more blobs</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px">
+      <span style="background:#DDF3E8;color:#0B6B42;padding:8px 12px;border-radius:999px">sha-256 of the whole file, on-chain</span>
+      <span style="background:#DDF3E8;color:#0B6B42;padding:8px 12px;border-radius:999px">manifestRoot over every blob hash</span>
+      <span style="background:#DDF3E8;color:#0B6B42;padding:8px 12px;border-radius:999px">slot derived from block.timestamp</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how" style="width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:36px">
+  <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4vw,48px);letter-spacing:-0.03em">How it works</h2>
+  <a class="btn" href="how.html" style="align-self:flex-start;font-weight:600;color:#3B2FC9">Full architecture, flows and numbers →</a>
+  <div style="display:flex;flex-wrap:wrap;gap:20px">
+    <div style="flex:1 1 300px;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5B4BFF;font-weight:500">01</span>
+      <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;letter-spacing:-0.02em">Split</h3>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">The model is cut into blobs of about 127 KB. Each blob stands alone, so any one of them can be re-posted without touching the rest.</p>
+    </div>
+    <div style="flex:1 1 300px;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5B4BFF;font-weight:500">02</span>
+      <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;letter-spacing:-0.02em">Anchor</h3>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">A contract records each blob's hash and slot, read by the EVM itself, so the manifest can't be faked from calldata.</p>
+    </div>
+    <div style="flex:1 1 300px;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#5B4BFF;font-weight:500">03</span>
+      <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;letter-spacing:-0.02em">Rebuild</h3>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4E5A">Anyone fetches the blobs from a beacon node and checks the file against the SHA-256 stored on-chain.</p>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px">
+    <div style="flex:1 1 300px;background:#ECE9FF;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-0.02em">Verifiable by default</h3>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:#2E2A66">Every byte is re-hashed locally against the on-chain hash. A dishonest node can't slip in a different model: it simply fails the check.</p>
+    </div>
+    <div style="flex:1 1 300px;background:#ECE9FF;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-0.02em">Ask the model, on-chain</h3>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:#2E2A66">Submit a prompt to the contract. A worker running the verified weights answers, and the result is logged on-chain.</p>
+    </div>
+    <div style="flex:1 1 300px;background:#ECE9FF;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-0.02em">Audits on the exact weights</h3>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:#2E2A66">Anyone can publish an endorse or flag with a short report, tied to the model's final manifest root. You pick which auditors to trust, and your fetch refuses to build the file unless they endorse it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LOCAL AI -->
+<div id="local" style="width:100%;max-width:1120px;margin:0 auto;padding:0 32px 88px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+  <div style="flex:1 1 480px;display:flex;flex-direction:column;gap:20px">
+    <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-0.03em">Local AI needs weights you can trust.</h2>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:#4A4E5A">In April 2026, Vitalik Buterin described the private, local LLM setup he runs day to day, built around <a href="https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b" target="_blank" rel="noopener noreferrer" style="color:#3B2FC9;text-decoration:underline;text-underline-offset:3px">Qwen3.5 35B</a> on his own laptops. Same model family Blobmind stores.</p>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:#4A4E5A">His post also flags a risk that local setups don't remove: open-weight models are not open-source, and a backdoor could be trained into the weights. Blobmind doesn't solve that. What it adds is a public fingerprint and a public audit trail: the exact file is pinned on-chain, so everyone can check that the model they run is byte-for-byte the one that was posted, and auditors can publish an endorse or flag against that exact file.</p>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:#4A4E5A">Rebuild the file from Ethereum, then run it locally with llama-server. Inference stays on your machine.</p>
+    <a class="btn" href="audits.html" style="align-self:flex-start;font-weight:600;color:#3B2FC9">How audits and the trust gate work →</a>
+  </div>
+  <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+    <a class="btn" href="https://vitalik.eth.limo/general/2026/04/02/secure_llms.html" target="_blank" rel="noopener noreferrer" style="background:#FFFFFF;border:1px solid #E4E2DA;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#565A66">vitalik.eth.limo · 2 Apr 2026</span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-0.01em">My self-sovereign / local / private / secure LLM setup</span>
+      <span style="font-size:15px;line-height:1.55;color:#4A4E5A">Local inference, sandboxing, human-confirmed actions, and what a privacy-first AI stack should look like.</span>
+      <span style="font-weight:600;color:#3B2FC9">Read the post ↗</span>
+    </a>
+    <div style="font-size:13px;line-height:1.5;color:#565A66">Blobmind is an independent project. It is not affiliated with or endorsed by the post's author.</div>
+  </div>
+</div>
+
+<!-- WHY HEGOTA -->
+<div id="why" style="width:100%;background:#14161C;color:#F6F5F1">
+  <div style="width:100%;max-width:1120px;margin:0 auto;padding:88px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+    <h2 style="margin:0;max-width:820px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-0.03em">Built where Ethereum is heading: Hegotá.</h2>
+    <a class="btn" href="why.html" style="align-self:flex-start;font-weight:600;color:#3B2FC9">What Hegotá adds, step by step →</a>
+    <div style="display:flex;flex-wrap:wrap;gap:32px">
+      <div style="flex:1 1 280px;border-top:1px solid #4A4E5A;padding-top:20px;display:flex;flex-direction:column;gap:10px">
+        <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-0.02em">Post-quantum from day one</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#C3C6D0">Hegotá devnet tests leanSPHINCS transactions through frame transactions (EIP-8141). The registry trusts only msg.sender, so those accounts work with it unchanged, and an auditor who signs with one keeps their statement unforgeable in a post-quantum world.</p>
+      </div>
+      <div style="flex:1 1 280px;border-top:1px solid #4A4E5A;padding-top:20px;display:flex;flex-direction:column;gap:10px">
+        <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-0.02em">Blobs at scale</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#C3C6D0">The network targets 14 blobs per block with a maximum of 21, enough room to move a multi-gigabyte model in hours, not weeks.</p>
+      </div>
+      <div style="flex:1 1 280px;border-top:1px solid #4A4E5A;padding-top:20px;display:flex;flex-direction:column;gap:10px">
+        <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-0.02em">The next mainnet upgrade</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#C3C6D0">Hegotá follows Glamsterdam, with a mainnet upgrade proposed for the first quarter of 2027. Today it runs on devnet only.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIMITS -->
+<div id="limits" style="width:100%;max-width:1120px;margin:0 auto;padding:88px 32px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4vw,48px);letter-spacing:-0.03em">Honest limits</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px"><a class="btn" href="limits.html" style="font-weight:600;color:#3B2FC9">Full risk register →</a><a class="btn" href="roadmap.html" style="font-weight:600;color:#3B2FC9">Roadmap →</a></div>
+    <p style="margin:0;max-width:640px;font-size:18px;line-height:1.55;color:#4A4E5A">What the chain guarantees, and what it doesn't.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid #D9D6CC">
+    <div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:24px 0;border-bottom:1px solid #D9D6CC">
+      <div style="flex:1 1 260px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em">Blobs expire after about 18 days</div>
+      <div style="flex:2 1 400px;font-size:16px;line-height:1.6;color:#4A4E5A">The consensus layer prunes blob data by design, so nothing is permanent on a devnet. A keeper re-posts identical bytes before expiry and the contract checks they match. The model lasts only while someone keeps doing that, and only while this devnet exists.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:24px 0;border-bottom:1px solid #D9D6CC">
+      <div style="flex:1 1 260px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em">Inference runs off-chain</div>
+      <div style="flex:2 1 400px;font-size:16px;line-height:1.6;color:#4A4E5A">The EVM can't read blob contents. The chain proves which weights were used and who answered, not that the answer is correct.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:24px 0;border-bottom:1px solid #D9D6CC">
+      <div style="flex:1 1 260px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em">Audits are opinions, not proof</div>
+      <div style="flex:2 1 400px;font-size:16px;line-height:1.6;color:#4A4E5A">Anyone can attest. A statement shows who checked which exact weights and what they found. The contract does not verify the report, and a backdoor can still go unnoticed. You choose whom to trust.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:24px 0;border-bottom:1px solid #D9D6CC">
+      <div style="flex:1 1 260px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em">Built to work with post-quantum accounts</div>
+      <div style="flex:2 1 400px;font-size:16px;line-height:1.6;color:#4A4E5A">The contract is compatible with EIP-8141 accounts. A frame-transaction sender is not shipped yet, because the spec is still moving.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 40px;padding:24px 0;border-bottom:1px solid #D9D6CC">
+      <div style="flex:1 1 260px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em">It's a devnet, for now</div>
+      <div style="flex:2 1 400px;font-size:16px;line-height:1.6;color:#4A4E5A">Devnets can be reset when the next one launches. Treat this as a prototype, not a vault. This is not a two-day demo: Blobmind will keep following Hegotá from devnet to devnet, then testnet and mainnet, and the final goal is a permanent copy of the model on mainnet, stored as contract code, with blobs as the fast way to go live. <a href="roadmap.html" style="color:#3B2FC9;font-weight:600">See the roadmap →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT STEPS -->
+<div style="width:100%;max-width:1120px;margin:0 auto;padding:0 32px 88px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:20px">
+  <a href="guide.html" style="flex:1 1 440px;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;letter-spacing:-0.02em">Use it</h2>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4E5A">Get devnet ETH, rebuild the model from the beacon node, and verify it in five steps.</p>
+    <span style="font-weight:600;color:#3B2FC9">Open the guide →</span>
+  </a>
+  <a href="contribute.html" style="flex:1 1 440px;background:#ECE9FF;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;letter-spacing:-0.02em">Contribute</h2>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:#2E2A66">Run a keeper, serve blobs, run a worker, or review the code.</p>
+    <span style="font-weight:600;color:#3B2FC9">See how to help →</span>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<div style="width:100%;border-top:1px solid #D9D6CC">
+  <div style="width:100%;max-width:1120px;margin:0 auto;padding:28px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#565A66">
+    <span>Blobmind is a prototype on Hegotá devnet-0. Model: <a href="https://unsloth.ai/docs/models/qwen3.5#qwen3.5-35b-a3b" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">Qwen3.5-35B-A3B</a>.</span>
+    <span>Models live as blobs while keepers re-post them. Hashes live on-chain as long as the devnet does.</span>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>

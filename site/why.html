@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blobmind: why Hegotá</title>
+<meta name="description" content="Blobmind stores an open-weight language model as EIP-4844 blobs on Ethereum's Hegota devnet, with an on-chain manifest anyone can verify.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+body{margin:0;background:#F6F5F1;font-family:Inter,system-ui,sans-serif;color:#14161C}
+a{color:inherit;text-decoration:none}
+a.btn:hover{opacity:.88}
+a.nav:hover{color:#5B4BFF}
+html{scroll-behavior:smooth}
+.t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:16px;font-size:15px;line-height:1.5}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0 !important}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div style="width:100%;background:#F6F5F1;display:flex;flex-direction:column">
+<!-- NAV -->
+<div style="width:100%;max-width:1120px;margin:0 auto;padding:24px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:23px">
+      <div style="height:10px;border-radius:3px;background:#5B4BFF"></div>
+      <div style="height:10px;border-radius:3px;background:#B7AFFF"></div>
+      <div style="height:10px;border-radius:3px;background:#B7AFFF"></div>
+      <div style="height:10px;border-radius:3px;background:#5B4BFF"></div>
+    </div>
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Blobmind</span>
+  </a>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:15px">
+    <a class="nav" href="index.html" style="font-weight:500">Home</a>
+    <a class="nav" href="how.html" style="font-weight:500">How it works</a>
+    <a class="nav" href="why.html" style="font-weight:500;color:#5B4BFF">Why Hegotá</a>
+    <a class="nav" href="audits.html" style="font-weight:500">Audits</a>
+    <a class="nav" href="limits.html" style="font-weight:500">Limits</a>
+    <a class="nav" href="guide.html" style="font-weight:500">Use it</a>
+    <a class="nav" href="roadmap.html" style="font-weight:500">Roadmap</a>
+    <a class="nav" href="contribute.html" style="font-weight:500">Contribute</a>
+  </div>
+</div>
+<div style="width:100%;max-width:1120px;margin:0 auto;padding:40px 32px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+  <h1 style="margin:0;max-width:900px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-0.03em">Why Hegotá</h1>
+  <p style="margin:0;max-width:760px;font-size:19px;line-height:1.6;color:#4A4E5A">Blobmind runs on hegota-devnet-0 because the fork combines two things the project needs: blob space at scale and a path to post-quantum accounts.</p>
+</div>
+<div style="width:100%;max-width:1120px;margin:0 auto;padding:16px 32px 56px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);letter-spacing:-0.025em">What Hegotá adds</h2><p style="margin:0;max-width:760px;font-size:17px;line-height:1.6;color:#4A4E5A">The devnet is a test network. Specifications are still moving and nothing here is final.</p></div>
+<div style="width:100%;overflow-x:auto"><table class="t">
+<thead><tr><th scope="col" style="width:16%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Proposal</th><th scope="col" style="width:40%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">What it is</th><th scope="col" style="width:44%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Why Blobmind cares</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">EIP-8141</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Frame transactions (type 0x06). A transaction is a list of frames: DEFAULT, VERIFY, SENDER or PROOF. There is no fixed signature field. A leanSPHINCS signature is checked in a PROOF frame.</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Accounts can sign with a post-quantum scheme. Blob hashes can ride in the same transaction.</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">EIP-7851</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Account delegation to code, mentioned in the frame-transaction draft.</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Lets an account with code act as the sender, so contracts must not assume the caller has no code.</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">EIP-8151</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Restricts the ecRecover precompile.</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Contracts that authenticate with ecrecover signatures stop working for such accounts. Blobmind never uses it.</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">EIP-8483</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Also listed in the devnet scope.</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Blobmind does not depend on it.</td></tr>
+</tbody>
+</table></div>
+<div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);letter-spacing:-0.025em">A post-quantum transaction, step by step</h2></div>
+<div style="width:100%;box-sizing:border-box;padding:16px 24px;overflow-x:auto;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px"><div style="position:relative;zoom:0.93;width:1056px;height:330px;margin:0 auto">
+<svg role="img" aria-label="From the PROOF frame to the SENDER frame once the signature verifies" width="95" height="8" viewBox="0 0 95 8" preserveAspectRatio="none" style="position:absolute;left:288px;top:123px;width:95px;height:8px;overflow:visible;fill:none;stroke:#5B5A8A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#5B5A8A" stroke="none" style="stroke: none; fill: #5B5A8A; fill: context-stroke"/></marker></defs><path d="M 0 4 L 91 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From the SENDER frame to the Registry contract" width="95" height="8" viewBox="0 0 95 8" preserveAspectRatio="none" style="position:absolute;left:672px;top:123px;width:95px;height:8px;overflow:visible;fill:none;stroke:#5B5A8A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#5B5A8A" stroke="none" style="stroke: none; fill: #5B5A8A; fill: context-stroke"/></marker></defs><path d="M 0 4 L 91 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From the blob hashes up to the SENDER frame, readable by BLOBHASH" width="8" height="53" viewBox="0 0 8 53" preserveAspectRatio="none" style="position:absolute;left:524px;top:183px;width:8px;height:53px;overflow:visible;fill:none;stroke:#5B5A8A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#5B5A8A" stroke="none" style="stroke: none; fill: #5B5A8A; fill: context-stroke"/></marker></defs><path d="M 4 53 L 4 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<div style="position:absolute;left:0px;top:72px;width:288px;height:110px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;background:#F3F1FF;color:#14161C;border:1px solid #D6D2C4;border-radius:12px;font-size:15px;line-height:20px"><span><b>Frame 1: PROOF</b><br>leanSPHINCS signature, 5,646 bytes<br>verification costs 21,200 gas</span></div>
+<div style="position:absolute;left:384px;top:72px;width:288px;height:110px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;background:#F3F1FF;color:#14161C;border:1px solid #D6D2C4;border-radius:12px;font-size:15px;line-height:20px"><span><b>Frame 2: SENDER</b><br>calls the registry<br>msg.sender is the PQ account</span></div>
+<div style="position:absolute;left:768px;top:72px;width:288px;height:110px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;background:#E6F5EE;color:#14161C;border:1px solid #D6D2C4;border-radius:12px;font-size:15px;line-height:20px"><span><b>Registry contract</b><br>postBlobs, attest, submitPrompt<br>checks msg.sender only</span></div>
+<div style="position:absolute;left:384px;top:236px;width:288px;height:70px;box-sizing:border-box;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;background:#FFF3DC;color:#14161C;border:1px solid #D6D2C4;border-radius:12px;font-size:15px;line-height:20px"><span><b>Blob versioned hashes</b><br>carried by the same transaction</span></div>
+<div style="position:absolute;left:540px;top:200px;width:170px;text-align:left;font-size:13px;line-height:16px;color:#565A66">BLOBHASH still works</div>
+<div style="position:absolute;left:0px;top:200px;width:330px;text-align:left;font-size:13px;line-height:16px;color:#565A66">The registry never sees the signature. The account validates it.</div>
+</div></div>
+<p style="margin:0;max-width:760px;font-size:16px;line-height:1.65;color:#4A4E5A">The verifier address and some details are provisional in the draft spec, and the 17 December Berlin call moved toward a default account that verifies leanSPHINCS natively. Blobmind therefore ships an ordinary ECDSA sender today and leaves the frame-transaction sender as an interface to fill in once the spec settles.</p>
+<div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);letter-spacing:-0.025em">Design rules that keep the contract post-quantum ready</h2></div>
+<div style="width:100%;overflow-x:auto"><table class="t">
+<thead><tr><th scope="col" style="width:34%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Rule</th><th scope="col" style="width:40%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Reason</th><th scope="col" style="width:26%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Where</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Authorize with msg.sender only</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">In a frame transaction the origin is the frame caller, so tx.origin tests break</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">postBlobs, setWorker, attest, cancelPrompt</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">No ecrecover, no signature-based approvals</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">ecRecover is being restricted and ECDSA is what quantum computers break</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Whole contract</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Never require the caller to be an EOA</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">A SENDER frame may come from an account with code</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Whole contract; tested with a contract account</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Pull payments with a plain call</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Smart and PQ accounts may need more than a 2300 gas stipend</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">withdraw</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Verify blobs with BLOBHASH, not calldata</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Works in non-proof frames, so frame transactions can post blobs</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">postBlobs</td></tr>
+</tbody>
+</table></div>
+<div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);letter-spacing:-0.025em">Blob capacity on this devnet</h2></div>
+<div style="width:100%;overflow-x:auto"><table class="t">
+<thead><tr><th scope="col" style="width:30%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Parameter</th><th scope="col" style="width:24%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Value</th><th scope="col" style="width:46%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Meaning for Blobmind</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Blob target / maximum per block</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">14 / 21</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Staying at or below 14 keeps the blob fee low; above it the fee grows exponentially</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Blobs per transaction</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">6</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">A 1 GB model needs about 1,313 transactions</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Retention</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">4096 epochs (about 18.2 days)</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Why the keeper exists</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Custody requirement</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">4 of 128 columns</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Ordinary nodes hold only part of each blob, so reads need a supernode (64 or more columns)</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Slot time</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">12 seconds</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">About 5 blocks a minute at 12 blobs each</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Chain id</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">705632405</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Hard-coded in the probe script as a sanity check</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Validators</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">4,200 (134,400 ETH staked)</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Small network: expect resets and rough edges</td></tr>
+</tbody>
+</table></div>
+<div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);letter-spacing:-0.025em">Where the forks stand</h2><p style="margin:0;max-width:760px;font-size:17px;line-height:1.6;color:#4A4E5A">From the public client calls and devnet pages at the time of writing. Dates can slip.</p></div>
+<div style="width:100%;overflow-x:auto"><table class="t">
+<thead><tr><th scope="col" style="width:22%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Fork</th><th scope="col" style="width:38%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Status</th><th scope="col" style="width:40%;text-align:left;padding:12px 16px;background:#F0EEE6;border-bottom:1px solid #E4E2DA;font-size:13px;font-weight:600;color:#565A66;text-transform:none">Note</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Glamsterdam</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Finalized on the Hoodi testnet; mainnet targeted for January</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Not part of Blobmind</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Hegotá</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">hegota-devnet-0 started 14 December 2026</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Devnet only. A mainnet upgrade has been proposed for the first quarter of 2027, and that is not settled.</td></tr>
+<tr><th scope="row" style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:600;color:#14161C">Fulu / Gloas</th><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Active from epoch 0 on the devnet</td><td style="text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #E4E2DA;font-weight:400;color:#14161C">Gloas (ePBS) changes how blobs are served; Blobmind has not been tested against it live</td></tr>
+</tbody>
+</table></div>
+</div>
+<div style="width:100%;border-top:1px solid #D9D6CC;margin-top:24px">
+  <div style="width:100%;max-width:1120px;margin:0 auto;padding:28px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#565A66">
+    <span>Blobmind is a prototype on Hegotá devnet-0. Model: Qwen3.5-35B-A3B.</span>
+    <span>Models live as blobs while keepers re-post them. Hashes live on-chain as long as the devnet does.</span>
+  </div>
+</div>
+</div>
+
+</body>
+</html>
