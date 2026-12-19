@@ -140,6 +140,19 @@ a.ext{color:#3B2FC9;font-weight:600}
 #wz.chatfix .badge{font-size:12.5px;padding:6px 12px;gap:4px 12px}
 body.webon .desk{display:none !important}
 @media (max-width:640px){.wzc li span{display:none}.wzc li.on span{display:inline}#wz .wp{padding:14px}}
+
+#tab-web.tw{max-width:none}
+#wz .wzm{flex:1;min-height:0;display:flex;gap:16px;align-items:stretch}
+#wz .wzm>.wp{flex:1;min-width:0}
+#wz .notes{width:290px;flex:none;align-self:flex-start;max-height:100%;overflow:auto;background:#FFF4D6;border:2px solid #1E1650;border-radius:18px;box-shadow:4px 4px 0 #1E1650;padding:14px 18px}
+#wz .notes h3{margin:0 0 6px;font:400 24px 'Jersey 10',sans-serif;color:#1E1650}
+#wz .notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font:14px/1.5 Inter,sans-serif;color:#4A4E5A}
+#wz .notes li b{color:#1E1650}
+#wz:not(.flow):not(.chatfix) #kt{display:none}
+#wz.flow .wzm{flex:none;flex-direction:column}
+#wz.flow .wzm>.wp{flex:none}
+#wz.flow .notes{width:auto;max-height:none;align-self:stretch}
+#wz.chatfix .notes{display:none}
 [hidden]{display:none !important}</style>
 </head>
 <body>
@@ -176,11 +189,12 @@ body.webon .desk{display:none !important}
 <div class="wzh"><h1>Chat with it in your browser</h1>
 <ol class="wzc" id="wzc"><li data-s="1"><i>1</i><span>Get the file</span></li><li data-s="2"><i>2</i><span>Check it</span></li><li data-s="3"><i>3</i><span>Start</span></li><li data-s="4"><i>4</i><span>Chat</span></li></ol></div>
 
+<div class="wzm">
 <section class="wp card" id="c1">
   <div class="wph"><span class="n">1</span><h2>Get the file</h2><span class="bm" data-kind="sci" data-s="2" aria-hidden="true"></span></div>
   <p class="sm">Paste this one command into Terminal. It reads the model from Ethereum and saves it as <b>qwen.gguf</b>. It takes about 15 minutes.</p>
   <div class="cmdbox"><code id="cmdtxt">npm run fetch -- --model-id 2 --out qwen.gguf</code><button class="cp" type="button" data-c="cmdtxt">Copy</button></div>
-  <p class="tip">New to Terminal? The &ldquo;On your computer&rdquo; tab shows how to open it and install Node.js. A browser cannot read the devnet directly, so this step runs there.</p>
+  <p class="sm" style="margin:0">New to Terminal? The &ldquo;On your computer&rdquo; tab shows how to open it and install Node.js.</p>
   <details class="opt"><summary>No terminal? Optional relay</summary>
     <p class="sm" style="margin:8px 0 0">A small relay can pass blob requests to the devnet so a browser could download the model itself. It would be one extra server between you and Ethereum. It cannot fake data, because every blob is checked against its on-chain hash, but it is a server. It is not set up yet, so this stays off for now.</p>
   </details>
@@ -198,7 +212,6 @@ body.webon .desk{display:none !important}
   <div id="fname" class="sm"></div>
   <div class="bar"><i id="b2"></i></div>
   <div id="vres" class="sm" style="min-height:20px"></div>
-  <p class="tip">A match proves this is the exact file that was uploaded. It does not prove the model is safe.</p>
   <div class="wzf"><button class="pill ghost" type="button" data-go="1">&larr; Back</button><button class="pill" type="button" id="n2" data-go="3" disabled>Continue &rarr;</button></div>
 </section>
 
@@ -208,7 +221,6 @@ body.webon .desk{display:none !important}
   <button class="pill" id="start" type="button">Start the model</button>
   <div id="eng" class="sm" style="min-height:20px"></div>
   <details class="opt" id="gpurow" hidden><summary>Advanced</summary><label class="sm"><input type="checkbox" id="gpu"> Use the graphics chip (WebGPU). Experimental, can use a lot of memory, and may return nothing.</label></details>
-  <p class="tip">Needs about twice the file size in free memory and runs on one thread, so expect a few words per second.</p>
   <div class="wzf"><button class="pill ghost" type="button" data-go="2">&larr; Back</button><span></span></div>
 </section>
 
@@ -240,6 +252,28 @@ body.webon .desk{display:none !important}
   <form id="f"><input id="in" placeholder="Ask something" autocomplete="off"><button class="pill" id="send" type="submit">Send</button><button class="pill ghost" id="stop" type="button" hidden>Stop</button></form>
   <div class="sm" id="stat">Nothing you type leaves your device. Small models make mistakes.</div>
 </section>
+<aside class="notes" id="notes" aria-label="Good to know">
+  <h3>Good to know</h3>
+  <ul class="nt" data-s="1">
+    <li><b>It is slower than your terminal.</b> A browser tab runs the model on one thread, so expect a few words per second.</li>
+    <li><b>The file is rebuilt in a terminal</b> because browsers cannot read the public devnet directly.</li>
+  </ul>
+  <ul class="nt" data-s="2" hidden>
+    <li><b>The file never leaves your computer.</b> It is only read inside this tab.</li>
+    <li><b>A match proves identity, not safety.</b> It is the exact file that was uploaded.</li>
+    <li>Files over 3 GB are refused.</li>
+  </ul>
+  <ul class="nt" data-s="3" hidden>
+    <li><b>It needs about twice the file size in free memory</b> while loading.</li>
+    <li><b>Only small models fit in a tab.</b> The 0.8B model (532 MB) works on a normal laptop. The 35B model (10.7 GB) is for the command line.</li>
+  </ul>
+  <ul class="nt" data-s="4" hidden>
+    <li><b>Small models make mistakes.</b> Check anything important.</li>
+    <li><b>It is slower than your terminal.</b> A few words per second is normal here.</li>
+    <li><b>Nothing you type leaves your device.</b></li>
+  </ul>
+</aside>
+</div>
 </div>
 </div>
 </div>
@@ -261,6 +295,6 @@ window.addEventListener('hashchange',function(){if(location.hash==='#browser')sh
 </script>
 <script src="pxbar.js"></script>
 <script src="mascot.js"></script>
-<script type="module" src="chat.js"></script>
+<script type="module" src="chat.js?v=20261219b"></script>
 </body>
 </html>

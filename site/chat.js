@@ -107,6 +107,7 @@ function go(n) {
     const i = Number(li.dataset.s)
     li.className = i === n ? 'on' : i < n ? 'ok' : ''
   })
+  document.querySelectorAll('#notes .nt').forEach((u) => (u.hidden = Number(u.dataset.s) !== n))
   if (n === 3) $('start').textContent = loaded ? 'Open the chat' : 'Start the model'
   fit()
   if (n === 4 && window.innerWidth > 640) $('in').focus({ preventScroll: true })
@@ -118,7 +119,7 @@ function fit() {
   if (!wz || wz.offsetParent === null) return
   const top = wz.getBoundingClientRect().top + window.scrollY
   const avail = window.innerHeight - top - 16
-  const small = window.innerWidth <= 640 || avail < 520
+  const small = window.innerWidth <= 900 || avail < 520
   const chatFix = small && cur === 4
   // Desktop: one fixed screen. Phones and short windows: the page scrolls, except the chat, which fills the screen and scrolls only its messages.
   wz.classList.toggle('flow', small && !chatFix)
