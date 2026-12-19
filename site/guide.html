@@ -83,6 +83,10 @@ a.ext{color:#3B2FC9;font-weight:600}
 .chb em{font-style:normal;font-weight:500;font-size:12px;margin-left:6px;padding:2px 8px;border-radius:999px;background:#ECE9FF;color:#3B2FC9}
 .chb[aria-pressed=true]{background:#1E1650;color:#fff}.chb[aria-pressed=true] em{background:#fff;color:#1E1650}
 .gx{display:none!important}
+@keyframes bkopen{0%{transform:perspective(1600px) rotateY(-78deg);opacity:0;box-shadow:-24px 0 40px rgba(30,22,80,.35)}55%{opacity:1}100%{transform:perspective(1600px) rotateY(0);opacity:1;box-shadow:0 0 0 rgba(30,22,80,0)}}
+@keyframes bkfade{from{opacity:0}to{opacity:1}}
+.bk{transform-origin:left center;animation:bkopen .75s cubic-bezier(.2,.8,.25,1) both}
+@media (prefers-reduced-motion:reduce){.bk{animation:bkfade .3s both;transform-origin:center}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tb{font:600 15px Inter,sans-serif;color:#1E1650;background:#fff;border:2px solid #1E1650;border-radius:999px;padding:9px 20px;cursor:pointer}
 .tb[aria-selected=true]{background:#1E1650;color:#fff}
@@ -307,7 +311,8 @@ window.addEventListener('hashchange',function(){if(location.hash==='#browser')sh
 (function(){var ok={eth:1,sol:1,bnb:1},cur='eth',q=new URLSearchParams(location.search).get('chain');if(q&&ok[q])cur=q;
 function apply(){document.querySelectorAll('.chx').forEach(function(e){e.classList.toggle('gx',e.getAttribute('data-chain')!==cur)});
 document.querySelectorAll('.chb').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-pick')===cur))});}
-document.querySelectorAll('.chb').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pick');apply();
+function flip(){var p=document.querySelector('#tab-cli:not([hidden]),#tab-web:not([hidden])');if(!p)return;p.classList.remove('bk');void p.offsetWidth;p.classList.add('bk');p.addEventListener('animationend',function e(){p.classList.remove('bk');p.removeEventListener('animationend',e)});}
+document.querySelectorAll('.chb').forEach(function(b){b.addEventListener('click',function(){if(cur!==b.getAttribute('data-pick'))flip();cur=b.getAttribute('data-pick');apply();
 if(history.replaceState){var u=new URL(location.href);if(cur==='eth')u.searchParams.delete('chain');else u.searchParams.set('chain',cur);history.replaceState(null,'',u.pathname+u.search+u.hash)}})});apply();})();
 </script>
 <script src="pxbar.js"></script>

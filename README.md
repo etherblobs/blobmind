@@ -35,7 +35,7 @@
 
 The website also shows the model as dots on the home page (one per blob on Hegotá, one per account on Solana), each linking to its explorer page. The lists behind them are `site/manifests/hegota-*.json` and `site/manifests/solana-*.json`; a chain's tab appears once its list is published. The full Solana list is on `solana-accounts.html`.
 
-The guide page (`guide.html`) has a chain picker under the "On your computer / In your browser" tabs. Ethereum and Solana each get their own download steps; BNB New L1 has no download guide (the whole model is not there), so it shows the storage test and the explorer link instead.
+The guide page (`guide.html`) has a chain picker under the "On your computer / In your browser" tabs. Ethereum and Solana each get their own download steps; BNB New L1 has no download guide (the whole model is not there), so it shows the storage test and the explorer link instead. Picking another chain plays a short page-opening animation on the guide so it is clear the content changed (a plain fade when the visitor prefers reduced motion).
 
 ## How it works
 
