@@ -2,7 +2,7 @@
    Eyes, hands and arms are separate layers moved by CSS variables that follow the pointer. */
 (function () {
   var EYE = '#14103A', n = 0;
-  var BODY = { happy: 'img/body-happy.png', shy: 'img/body-happy.png', naughty: 'img/body-naughty.png', sci: 'img/body-scientist.png', sleepy: 'img/blob-sleepy.png', shock: 'img/blob-shock.png' };
+  var BODY = { happy: 'img/body-happy.png', bnb: 'img/body-bnb.png', heg: 'img/body-heg.png', shy: 'img/body-happy.png', naughty: 'img/body-naughty.png', sci: 'img/body-scientist.png', sleepy: 'img/blob-sleepy.png', shock: 'img/blob-shock.png' };
   function build(node) {
     var kind = node.getAttribute('data-kind') || 'happy', S = +(node.getAttribute('data-s') || 5), id = 'm' + (++n);
     var W = 32 * S, H = 28 * S, html = '', tilt = '';
@@ -16,7 +16,7 @@
     function scl(x, y, w, h, inner, delay) {
       return '<div class="bk" style="position:absolute;left:' + x * S + 'px;top:' + y * S + 'px;width:' + w * S + 'px;height:' + h * S + 'px;background:#fff;box-shadow:0 0 0 ' + S + 'px ' + EYE + ';animation-delay:' + delay + 's">' + inner + '</div>';
     }
-    if (kind === 'happy' || kind === 'shy') {
+    if (kind === 'happy' || kind === 'shy' || kind === 'bnb' || kind === 'heg') {
       [9, 19].forEach(function (ex) { html += scl(ex, 10, 4, 5, pup(1, 1, 2, 3, false, 1, true), 0); });
       [2, 27].forEach(function (x) { html += '<div style="position:absolute;left:' + x * S + 'px;top:' + 20 * S + 'px;width:' + 3 * S + 'px;height:' + 3 * S + 'px;background:#5B4DE8;border:' + S + 'px solid ' + EYE + ';box-sizing:border-box;transform:translateY(calc(var(--' + id + 'l,0)*-' + 4 * S + 'px));transition:transform .25s steps(3)"></div>'; });
       tilt = 'transform:rotate(calc(var(--' + id + 'r,0)*1deg));';
@@ -47,7 +47,7 @@
         var dx = on ? lx - (r.left + r.width / 2) : 0, dy = on ? ly - (r.top + r.height / 2) : 0, d = Math.hypot(dx, dy), s = kind === 'shy' ? -1 : 1;
         set('--' + id + 'x', Math.round(clamp(s * dx / 140, -1, 1)));
         set('--' + id + 'y', Math.round(clamp(s * dy / 140, -1, 1)));
-        if (kind === 'happy' || kind === 'shy') {
+        if (kind === 'happy' || kind === 'shy' || kind === 'bnb' || kind === 'heg') {
           set('--' + id + 'r', (s * clamp(dx / 260, -1, 1) * 5).toFixed(1));
           set('--' + id + 'l', !on ? 0 : d < 220 ? 1 : d < 420 ? 0.5 : 0);
         }
