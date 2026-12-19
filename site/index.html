@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#FFF4CC">
+<meta name="theme-color" content="#F4F1FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blobmind">
 <meta property="og:title" content="Blobmind: an AI model that lives on post-quantum-ready chains">
@@ -30,7 +30,7 @@
 </head>
 <body>
 <!-- NAV -->
-<div class="nv"><a class="brand" href="index.html"><img src="logo.svg" width="32" height="32" alt="" style="display:block">Blobmind</a><div class="links"><a href="index.html" aria-current="page">Home</a><a href="guide.html">Try it</a><a href="models.html">Models</a><a href="how.html">How it works</a><a href="why.html">Chains</a><a href="roadmap.html">Roadmap</a><a class="cta" href="contribute.html">Contribute</a></div></div>
+<div class="nv"><a class="brand" href="index.html"><img src="logo.svg" width="32" height="32" alt="" style="display:block">Blobmind</a><div class="links"><a href="index.html" aria-current="page">Home</a><a href="guide.html">Try it</a><a href="models.html">Models</a><a href="how.html">How it works</a><a href="chains.html">Chains</a><a href="roadmap.html">Roadmap</a><a class="cta" href="contribute.html">Contribute</a></div></div>
 
 <!-- HERO -->
 <section class="h-hero"><div class="h-hero-in">
@@ -45,11 +45,11 @@
 <div class="h-right">
 <div class="h-note">stored on-chain.<br><b>run it at home.</b></div>
 <div class="h-wall">
-<img class="px wallimg" data-wall src="img/wall-bnb.png" alt="The model drawn as a blob of 4,194 squares, one square per blob, shaded from gold to indigo">
+<img class="px wallimg" data-wall src="img/wall.png" alt="The model drawn as a blob of 4,194 squares, one square per blob">
 <div class="h-lbl a">1 square = 1 blob</div>
 <div class="h-lbl b">sha256 matches ✓</div>
-<div class="h-pal l"><span class="bm" data-kind="bnb" data-s="4" aria-label="Blobmind mascot in a gold beanie"></span><div class="h-bub">no server lol</div></div>
-<div class="h-pal r"><span class="bm" data-kind="heg" data-s="4" aria-label="Blobmind mascot in an indigo beanie"></span><div class="h-bub">same file, any chain</div></div>
+<div class="h-pal l"><span class="bm" data-kind="naughty" data-s="4" aria-label="Blobmind mascot smirking"></span><div class="h-bub">no server lol</div></div>
+<div class="h-pal r"><span class="bm" data-kind="sci" data-s="4" aria-label="Blobmind mascot with glasses"></span><div class="h-bub">same file, any chain</div></div>
 </div>
 </div>
 </div></section>
@@ -62,14 +62,14 @@
 <div class="h-card gold"><span class="h-badge t">Tested</span><h3>BNB Smart Chain testnet</h3><p>A real blob was written and read back through public RPC endpoints, with the hash and contents matching the chain.</p><ul class="h-kv"><li><b>Stored as</b> blobs</li><li><b>Next</b> the full model</li></ul></div>
 <div class="h-card gold"><span class="h-badge t">Tested</span><h3>BNB New L1 devnet</h3><p>This network has no blobs, so data goes in as ordinary transaction data, up to 126 KB per transaction. We wrote it and read it back byte for byte.</p><ul class="h-kv"><li><b>Stored as</b> transaction data</li><li><b>Next</b> post-quantum accounts</li></ul></div>
 </div>
-<a class="h-link" href="why.html">More about the chains →</a>
+<a class="h-link" href="chains.html">More about the chains →</a>
 </div>
 
 <!-- MODELS -->
 <div class="h-wrap" style="padding-top:0">
 <div class="h-head"><h2 class="h-h2">Models you can run right now</h2><p class="h-sub">Smaller models go first so we can prove everything works before the large one.</p><a class="h-link" href="models.html">See all models →</a></div>
 <div class="h-grid">
-<div class="h-card h-model"><div style="flex:1 1 280px"><img class="px" src="img/wall-bnb.png" alt="The model drawn as 4,194 small squares, one per blob" style="width:100%;height:auto;display:block"><div class="h-hand" style="margin-top:4px">one square = one blob</div></div>
+<div class="h-card h-model"><div style="flex:1 1 280px"><img class="px" src="img/wall.png" alt="The model drawn as 4,194 small squares, one per blob" style="width:100%;height:auto;display:block"><div class="h-hand" style="margin-top:4px">one square = one blob</div></div>
 <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px"><span class="h-badge">Ready to download</span><div style="font:700 28px 'Space Grotesk',Inter,sans-serif">Qwen3.5-0.8B</div><p>A small chat model that runs on a normal laptop. About 0.5 GB, stored as 4,194 blobs on Hegotá devnet-0.</p><ul class="h-kv"><li><b>Upload cost</b> about 0.0078 ETH of devnet ETH</li><li><b>File sha-256</b> 0xbd25…c517</li><li><b>Read-back test</b> verified ✓ runs on a laptop</li></ul><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="h-btn p" href="guide.html">Download and run it</a><a class="h-link" href="how.html">How it works →</a></div></div></div>
 <div class="h-card"><span class="h-badge t">Uploading</span><h3>Qwen3.5-35B-A3B</h3><p>Much larger and smarter. Needs a computer with 16 GB of RAM or more. About 10.7 GB, around 84,000 blobs, and a day or two of posting.</p><a class="h-link" href="contribute.html">Help with the upload →</a></div>
 <div class="h-card"><span class="h-badge">Ready</span><h3>Smoke test</h3><p>24 blobs of test data, used to prove the pipeline end to end. Read back and verified.</p></div>
