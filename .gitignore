@@ -3,3 +3,5 @@ cache
 *.gguf
 .env
 artifacts
+.env.*
+!.env.example
