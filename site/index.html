@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blobmind: an AI model that lives on post-quantum-ready chains</title>
-<meta name="description" content="Blobmind stores an open-weight AI model on public blockchains, so anyone can rebuild the exact file, check its fingerprint and run it at home. Live on Hegotá devnet-0, with BNB Chain and Solana testing under way.">
+<meta name="description" content="Blobmind stores an open-weight AI model on public blockchains, so anyone can rebuild the exact file, check its fingerprint and run it at home. Live on Hegotá devnet-0, with BNB New L1 devnet and Solana Edgenet testing under way.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blobmind">
 <meta property="og:title" content="Blobmind: an AI model that lives on post-quantum-ready chains">
-<meta property="og:description" content="Blobmind stores an open-weight AI model on public blockchains, so anyone can rebuild the exact file, check its fingerprint and run it at home. Live on Hegotá devnet-0, with BNB Chain and Solana testing under way.">
+<meta property="og:description" content="Blobmind stores an open-weight AI model on public blockchains, so anyone can rebuild the exact file, check its fingerprint and run it at home. Live on Hegotá devnet-0, with BNB New L1 devnet and Solana Edgenet testing under way.">
 <meta property="og:url" content="https://etherblobs.github.io/blobmind/">
 <meta property="og:image" content="https://etherblobs.github.io/blobmind/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blobmind: an AI model that lives on post-quantum-ready chains">
-<meta name="twitter:description" content="Blobmind stores an open-weight AI model on public blockchains, so anyone can rebuild the exact file, check its fingerprint and run it at home. Live on Hegotá devnet-0, with BNB Chain and Solana testing under way.">
+<meta name="twitter:description" content="Blobmind stores an open-weight AI model on public blockchains, so anyone can rebuild the exact file, check its fingerprint and run it at home. Live on Hegotá devnet-0, with BNB New L1 devnet and Solana Edgenet testing under way.">
 <meta name="twitter:image" content="https://etherblobs.github.io/blobmind/og-image.png">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="blobmind.css">
@@ -35,11 +35,11 @@
 <!-- HERO -->
 <section class="h-hero"><div class="h-hero-in">
 <div class="h-col">
-<div class="h-chips"><span class="h-chip heg"><i></i>Hegotá devnet-0 · live</span><span class="h-chip"><i></i>BNB Chain · testing now</span></div>
+<div class="h-chips"><span class="h-chip heg"><i></i>Hegotá devnet-0 · live</span><span class="h-chip"><i></i>BNB New L1 devnet · tested</span><span class="h-chip"><i></i>Solana Edgenet · uploading</span></div>
 <h1 class="h-h1">An AI model that lives on <span class="h-mark">post-quantum-ready</span> chains.</h1>
 <p class="h-p">Blobmind stores an open-weight language model on public blockchains. Rebuild the exact file, check its fingerprint, and run it on your own machine.</p>
 <div class="h-btns"><a class="h-btn p" href="guide.html">Try the model</a><a class="h-btn s" href="contribute.html#keeper">Help keep it alive</a></div>
-<p class="h-status">Live today on Hegotá devnet-0. We have also stored and read back test data on BNB Chain test networks; the full model is not there yet.</p>
+<p class="h-status">Live today on Hegotá devnet-0. We have also stored and read back test data on BNB New L1 devnet, and the whole model is being uploaded to Solana Edgenet.</p>
 <div class="h-tags"><span>532 MB</span><span style="font-family:'Space Grotesk',Inter,sans-serif">Qwen3.5-0.8B</span></div>
 </div>
 <div class="h-right">
@@ -59,8 +59,9 @@
 <div class="h-head"><h2 class="h-h2">Where the model lives</h2><p class="h-sub">One model, more than one chain. Here is what is working today, and what is still being tested.</p></div>
 <div class="h-grid">
 <div class="h-card ind"><span class="h-badge">Live</span><h3>Hegotá devnet-0</h3><p>The full Qwen3.5-0.8B model is stored as 4,194 blobs. You can rebuild it and check it against the hash on-chain.</p><ul class="h-kv"><li><b>Stored as</b> blobs</li><li><b>Status</b> verified end to end</li></ul></div>
-<div class="h-card gold"><span class="h-badge t">Tested</span><h3>BNB Smart Chain testnet</h3><p>A real blob was written and read back through public RPC endpoints, with the hash and contents matching the chain.</p><ul class="h-kv"><li><b>Stored as</b> blobs</li><li><b>Next</b> the full model</li></ul></div>
+
 <div class="h-card gold"><span class="h-badge t">Tested</span><h3>BNB New L1 devnet</h3><p>This network has no blobs, so data goes in as ordinary transaction data, up to 126 KB per transaction. We wrote it and read it back byte for byte.</p><ul class="h-kv"><li><b>Stored as</b> transaction data</li><li><b>Next</b> post-quantum accounts</li></ul></div>
+<div class="h-card gold"><span class="h-badge t">Uploading</span><h3>Solana Edgenet</h3><p>The whole model is being written into accounts, with every transaction signed by a post-quantum key. A 1 MB test was read back and its fingerprint matched.</p><ul class="h-kv"><li><b>Stored as</b> account data</li><li><b>Next</b> rebuild the full file</li></ul></div>
 </div>
 <a class="h-link" href="chains.html">More about the chains →</a>
 </div>
@@ -107,8 +108,8 @@
 <div class="h-head"><h2 class="h-h2">Built for the post-quantum era</h2><p class="h-sub">Quantum computers could one day break the signatures that protect today's accounts. Both chains we use are building answers, and Blobmind is designed to work with them.</p></div>
 <div class="h-grid">
 <div class="h-card ind"><h3>Hegotá</h3><p>The devnet tests leanSPHINCS accounts through frame transactions (EIP-8141). Blobmind's contract only trusts the sender of a transaction, so those accounts work with it unchanged.</p></div>
-<div class="h-card gold"><h3>BNB Chain</h3><p>BNB Smart Chain's Hooke upgrade (BEP-736) adds post-quantum signature checks, and the New L1 devnet lets existing accounts opt in to post-quantum signing while keeping the same address.</p></div>
-<div class="h-card"><h3>Ready, not immune</h3><p>Today most transactions on both chains are still signed with classical keys, and blob commitments are not post-quantum. We have not yet tested post-quantum accounts ourselves. "Ready" is the honest word.</p></div>
+<div class="h-card gold"><h3>BNB Chain</h3><p>BNB Chain's Hooke upgrade (BEP-736) adds post-quantum signature checks, and the New L1 devnet lets existing accounts opt in to post-quantum signing while keeping the same address.</p></div>
+<div class="h-card"><h3>Ready, not immune</h3><p>Today most transactions on Ethereum and BNB Chain are still signed with classical keys, and blob commitments are not post-quantum. We have tested post-quantum signing only on Solana Edgenet. "Ready" is the honest word.</p></div>
 </div>
 </div></div>
 
@@ -117,7 +118,7 @@
 <div class="h-head"><h2 class="h-h2">Honest limits</h2><p class="h-sub">What the chain guarantees, and what it doesn't.</p><div style="display:flex;gap:18px;flex-wrap:wrap"><a class="h-link" href="limits.html">Full risk register →</a><a class="h-link" href="roadmap.html">Roadmap →</a></div></div>
 <div class="h-grid">
 <div class="h-card"><h3>Blobs expire after about 18 days</h3><p>Blob data is pruned by design, so nothing stays forever on a test network. A keeper posts identical bytes again before expiry and the contract checks they match. The model lasts only while someone keeps doing that.</p></div>
-<div class="h-card"><h3>BNB Chain is still being tested</h3><p>We have stored and read back test data, not the whole model. The New L1 devnet has no blobs, and its test networks can be reset at any time.</p></div>
+<div class="h-card"><h3>BNB New L1 devnet is still being tested</h3><p>We have stored and read back test data, not the whole model. It has no blobs, and test networks can be reset at any time.</p></div>
 <div class="h-card"><h3>Inference runs off-chain</h3><p>The chain can't read blob contents. It proves which weights were used and who answered, not that the answer is correct.</p></div>
 <div class="h-card"><h3>Audits are opinions, not proof</h3><p>Anyone can attest. A statement shows who checked which exact weights and what they found. The contract does not verify the report, and a backdoor can still go unnoticed. You choose whom to trust.</p></div>
 <div class="h-card"><h3>Post-quantum is a direction</h3><p>The contract is compatible with post-quantum accounts, but we have not shipped a post-quantum sender yet, and the standards are still moving.</p></div>
@@ -132,7 +133,7 @@
 </div></div>
 
 <!-- FOOTER -->
-<div class="ft"><div><div style="display:flex;flex-direction:column;gap:12px"><a class="brand" href="index.html"><img src="logo.svg" width="26" height="26" alt="" style="display:block">Blobmind</a><div class="socs"><a class="soc" href="https://x.com/blobmind" target="_blank" rel="noopener noreferrer" aria-label="Blobmind on X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a class="soc" href="https://github.com/etherblobs/blobmind" target="_blank" rel="noopener noreferrer" aria-label="Blobmind on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div><div style="max-width:660px">Blobmind is an independent, open-source prototype that runs on test networks: Hegotá devnet-0 and BNB Chain testnets. It is not affiliated with or endorsed by BNB Chain or the Ethereum Foundation. Test networks can be reset, so treat everything here as a prototype. <a href="changelog.html" style="text-decoration:underline;text-underline-offset:3px">Changelog</a>. Model family: <a href="https://unsloth.ai/docs/models/qwen3.5" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">Qwen3.5</a>.</div></div></div>
+<div class="ft"><div><div style="display:flex;flex-direction:column;gap:12px"><a class="brand" href="index.html"><img src="logo.svg" width="26" height="26" alt="" style="display:block">Blobmind</a><div class="socs"><a class="soc" href="https://x.com/blobmind" target="_blank" rel="noopener noreferrer" aria-label="Blobmind on X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a class="soc" href="https://github.com/etherblobs/blobmind" target="_blank" rel="noopener noreferrer" aria-label="Blobmind on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div><div style="max-width:660px">Blobmind is an independent, open-source prototype that runs on test networks: Hegotá devnet-0, BNB New L1 devnet and Solana Edgenet. It is not affiliated with or endorsed by BNB Chain or the Ethereum Foundation. Test networks can be reset, so treat everything here as a prototype. <a href="changelog.html" style="text-decoration:underline;text-underline-offset:3px">Changelog</a>. Model family: <a href="https://unsloth.ai/docs/models/qwen3.5" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">Qwen3.5</a>.</div></div></div>
 <script src="mascot.js"></script>
 <script src="wall.js"></script>
 </body>

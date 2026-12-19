@@ -1,7 +1,7 @@
 {
   "name": "blobmind",
   "version": "0.1.0",
-  "description": "Store an open-weight LLM on public blockchains (Ethereum blobs, BNB Chain, Solana), with an on-chain manifest, keepers and audit attestations.",
+  "description": "Store an open-weight LLM on public blockchains (Ethereum blobs, BNB New L1 devnet, Solana Edgenet), with an on-chain manifest, keepers and audit attestations.",
   "scripts": {
     "compile": "tsx scripts/compile.ts",
     "typecheck": "tsc --noEmit",
@@ -21,7 +21,6 @@
     "check": "tsx scripts/check.ts",
     "new-wallet": "tsx scripts/new-wallet.ts",
     "newl1": "tsx scripts/bnb/newl1.ts",
-    "bsc-blob": "tsx scripts/bnb/bsc-blob.ts",
     "sol": "tsx scripts/solana/sol.ts",
     "changelog": "node scripts/changelog.mjs",
     "sol-upload": "tsx scripts/solana/upload.ts",

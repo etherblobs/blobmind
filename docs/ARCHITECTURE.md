@@ -2,7 +2,7 @@
 
 Status: prototype. Research date 2026-12-19, updated 2026-12-20. Everything marked **verified locally** was run in this repo's test suite. Everything marked **unverified on devnet** has not been run against a live network (the build sandbox cannot reach the chains, so live results come from runs on the maintainer's own computer). Run `npm run probe` first.
 
-Blobmind is not tied to one chain. Part 1 describes the design that is the same everywhere. Parts 2 to 4 describe each chain we tested: Ethereum (Hegotá devnet-0), BNB Chain (BSC testnet and New L1 devnet) and Solana (Edgenet).
+Blobmind is not tied to one chain. Part 1 describes the design that is the same everywhere. Parts 2 to 4 describe each network we tested: Ethereum (Hegotá devnet-0), BNB New L1 devnet and Solana Edgenet.
 
 # Part 1. The design on one page
 
@@ -18,15 +18,15 @@ Same bytes give the same hash anywhere, so a file can be posted again on the nex
 
 What differs per chain is **where the bytes live and how long they stay**:
 
-| | Ethereum (Hegotá devnet-0) | BNB Chain testnet | BNB New L1 devnet | Solana Edgenet |
-|---|---|---|---|---|
-| Where the bytes live | blobs in the consensus layer | blobs in the consensus layer | transaction calldata | data of accounts owned by the loader program |
-| Unit per transaction | up to 6 blobs of 126,976 B | one blob tested | up to about 126 KB | 1,200 B per write |
-| How long they stay | about 18.2 days, then pruned (keeper re-posts) | by spec about 18 days (not measured by us) | as long as the chain keeps history | as long as the account exists and its rent stays locked |
-| Integrity anchor | `BlobModelRegistry` contract with rolling `manifestRoot` | hash printed by the test script (no registry yet) | hash printed by the test script | `manifest.json` written by the uploader (no registry program yet) |
-| Post-quantum signing tested | no (needs EIP-8141) | no | no | yes, every transaction ML-DSA-44 |
-| What we proved | whole 0.8B model, rebuilt and hash-matched | one blob stored and read back | calldata stored and read back | 1 MiB stored, read back, hash-matched; whole 0.8B upload in progress |
-| Test network lifetime | replaced by the next devnet | testnet | devnet | reset about a week after 17 Dec 2026 |
+| | Ethereum (Hegotá devnet-0) | BNB New L1 devnet | Solana Edgenet |
+|---|---|---|---|
+| Where the bytes live | blobs in the consensus layer | transaction calldata | data of accounts owned by the loader program |
+| Unit per transaction | up to 6 blobs of 126,976 B | up to about 126 KB | 1,200 B per write |
+| How long they stay | about 18.2 days, then pruned (keeper re-posts) | as long as the chain keeps history | as long as the account exists and its rent stays locked |
+| Integrity anchor | `BlobModelRegistry` contract with rolling `manifestRoot` | hash printed by the test script | `manifest.json` written by the uploader (no registry program yet) |
+| Post-quantum signing tested | no (needs EIP-8141) | no | yes, every transaction ML-DSA-44 |
+| What we proved | whole 0.8B model, rebuilt and hash-matched | calldata stored and read back | 1 MiB stored, read back, hash-matched; whole 0.8B upload in progress |
+| Test network lifetime | replaced by the next devnet | devnet | reset about a week after 17 Dec 2026 |
 
 Two consequences drive the design:
 
@@ -160,25 +160,20 @@ Where this prototype stops: the TypeScript scripts send ECDSA transactions throu
 - Assembly verifies: manifest list == contract `manifestRoot`; each blob hash; final file sha-256 == on-chain `fileSha256`.
 - Gloas (ePBS) is active from epoch 0 on this devnet. `/blobs/{slot}` behaviour under ePBS (when the data columns for a slot become servable, behaviour for a withheld payload) is **unverified on devnet**; `npm run probe` checks the endpoints you will use.
 
-# Part 3. BNB Chain
+# Part 3. BNB Chain: New L1 devnet
 
-Two different test networks, two different storage places. Neither test uses the registry contract: they are plain transactions plus a read-back check, to learn what each network accepts.
+The test uses plain transactions plus a read-back check, to learn what the network accepts. It does not use the registry contract.
 
-### 3.1 BSC Testnet (chain 97): blobs
+### 3.1 Where the bytes live
 
-- A classic v0 blob transaction (single KZG proof) was accepted. Tx `0xc09f226812de7c611188b83308af66907f9ab5fa925ceee7a85d07b94d5e1dff`.
-- Read back with `eth_getBlobSidecars` / `eth_getBlobSidecarByTxHash`, and the bytes matched.
-- Retention is the usual blob window (about 18 days by the spec). We have not measured it. Blob capacity there is shared with other users (opBNB), so a large upload needs care.
-- Script: `scripts/bnb/bsc-blob.ts` (`npm run bsc-blob`).
-
-### 3.2 BNB New L1 devnet (chain 1105): calldata
-
-- This network has no blobs, so the bytes go into transaction calldata.
+- This network (chain id 1105) has no blobs, so the bytes go into transaction calldata.
 - Up to about 126 KB per transaction works; 128 KB fails.
-- Read back from the transaction input and compared with the original.
-- Script: `scripts/bnb/newl1.ts` (`npm run newl1`).
+- Data was stored at several sizes, read back from the transaction input and compared with the original.
+- Calldata stays in the chain history for as long as the devnet runs. The devnet itself can be reset.
+- The devnet also lets existing accounts opt in to post-quantum signing while keeping the same address. We have not tested that yet.
+- Script: `scripts/bnb/newl1.ts` (`npm run newl1`: `wallet`, `balance`, `bridge`, `test`). `bridge` moves a little free test BNB onto the devnet so the wallet can pay for gas.
 
-### 3.3 What is not done on BNB Chain
+### 3.2 What is not done on BNB Chain
 
 No whole model yet, no registry contract, no keeper, no post-quantum test. These are the next steps on the BNB track of the roadmap.
 
@@ -277,10 +272,9 @@ npm run sol-upload -- model.gguf --name qwen3.5-0.8b   # whole file (hours; can 
 npm run sol-fetch -- solana-manifest-qwen3.5-0.8b.json --out rebuilt.gguf
 ```
 
-**BNB Chain**
+**BNB New L1 devnet**
 
 ```bash
-npm run bsc-blob      # one blob on BSC Testnet, read back
 npm run newl1         # calldata on BNB New L1 devnet, read back
 ```
 

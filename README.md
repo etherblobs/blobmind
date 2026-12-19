@@ -18,7 +18,7 @@
   <a href="https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea"><b>Registry on Dora</b></a>
 </p>
 
-**Store an open-weight language model on public blockchains, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.** Live on Ethereum's Hegotá devnet-0 as EIP-4844 blobs, with BNB Chain and Solana (post-quantum signatures, ML-DSA-44) tested.
+**Store an open-weight language model on public blockchains, anchor it with an on-chain manifest, and let anyone rebuild and verify the exact file.** Live on Ethereum's Hegotá devnet-0 as EIP-4844 blobs, with BNB New L1 devnet (calldata) and Solana Edgenet (post-quantum signatures, ML-DSA-44) tested.
 
 - Site: https://blobmind.eth.limo (mirror: https://etherblobs.github.io/blobmind)
 - Explorer: [registry contract on Dora](https://dora.hegota-devnet-0.ethpandaops.io/search?q=0xd34a521163e68e3d55347046c21588775c7d47ea) (devnet beacon explorer; it does not verify Solidity source, see the [audits page](https://blobmind.eth.limo/audits.html) to check the code yourself). Endpoints: [RPC](https://rpc.hegota-devnet-0.ethpandaops.io), [beacon](https://beacon.hegota-devnet-0.ethpandaops.io), [devnet page](https://hegota-devnet-0.ethpandaops.io)
@@ -44,7 +44,7 @@ Details, capacity math and open risks: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.
 
 ## Roadmap
 
-Follow Hegotá from devnet to devnet, keep testing other chains (BNB Chain, Solana), then testnet and mainnet if the upgrade ships. The mainnet goal is a permanent copy stored as contract code, with blobs as the fast way to go live. See the [roadmap page](https://blobmind.eth.limo/roadmap.html).
+Follow Hegotá from devnet to devnet, keep testing other chains (BNB New L1 devnet, Solana Edgenet), then testnet and mainnet if the upgrade ships. The mainnet goal is a permanent copy stored as contract code, with blobs as the fast way to go live. See the [roadmap page](https://blobmind.eth.limo/roadmap.html).
 
 ## Layout
 
@@ -52,7 +52,7 @@ Follow Hegotá from devnet to devnet, keep testing other chains (BNB Chain, Sola
 contracts/BlobModelRegistry.sol   manifest, attestations, prompt queue
 src/lib/    codec, kzg (cell proofs), blobtx (EIP-7594 wrapper), beacon client, assembler, poster, inference
 scripts/    deploy upload fetch keepalive serve attest probe plan   (Hegota devnet tools)
-scripts/bnb/     newl1 (BNB New L1 devnet calldata test), bsc-blob (BSC Testnet blob test)
+scripts/bnb/     newl1 (BNB New L1 devnet calldata test)
 scripts/solana/  sol (storage tests), upload and fetch (whole model on Solana Edgenet), post-quantum ML-DSA-44
 test/       codec, contract (in-process EVM), pipeline (blob tx + mock beacon node)
 site/       static website (served on ENS and GitHub Pages)
@@ -77,6 +77,16 @@ npm run keepalive -- --loop                     # re-post before expiry
 npm run fetch -- --model-id 1 --trust 0xAuditor # rebuild and verify
 npm run attest -- --model-id 1 --verdict endorse --report-file eval.md
 ```
+
+Other chains (test networks, throwaway wallets only):
+
+```bash
+npm run sol -- wallet && npm run sol -- airdrop 10                  # Solana Edgenet, post-quantum ML-DSA-44 key in .env.sol
+npm run sol-upload -- model.gguf --name qwen3.5-0.8b                # whole file into accounts (hours; can be resumed)
+npm run sol-fetch -- manifests/solana-qwen3.5-0.8b.json --out m.gguf  # rebuild and compare the sha-256 (no wallet needed)
+npm run newl1 -- test                                               # calldata on BNB New L1 devnet, read back
+```
+
 
 ## License
 
