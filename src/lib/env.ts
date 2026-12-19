@@ -25,7 +25,10 @@ export const FEATURED_MODEL_ID = '2'
 
 export function need(name: string): string {
   const v = process.env[name]
-  if (!v) throw new Error(`missing env ${name}`)
+  if (!v) {
+    if (name === 'PRIVATE_KEY') throw new Error('No wallet found. Run: npm run new-wallet   (then get free test ETH, see the Contribute page)')
+    throw new Error(`missing env ${name}`)
+  }
   return v
 }
 
